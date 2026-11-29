@@ -324,9 +324,13 @@ class OpenFoodFactsTest {
     }
 
     @Test
-    fun `generic foods library has exactly 120 items and validates spot checks and search queries`() {
+    fun `generic foods library validates spot checks and search queries`() {
         val list = OpenFoodFactsClient.loadGenericFoods()
-        assertEquals("Generic foods library must contain exactly 120 items", 120, list.size)
+        // A floor, not an equality: this is a growing library and pinning the exact
+        // size turned every addition into a test edit (Sam, 2026-11-29: "need to start
+        // expanding the generic foods list"). The floor is the previous size, so the
+        // expansion itself is guarded while further additions are unblocked.
+        assertTrue("Generic foods library must hold at least 120 items (was ${list.size})", list.size >= 120)
 
         // All entries have brand "Generic"
         assertTrue(list.all { it.brands == "Generic" })
@@ -372,6 +376,55 @@ class OpenFoodFactsTest {
         val scaledChicken = scaleNutriments(chickenBreast.basePer100g, 200.0)
         assertEquals(212.0, scaledChicken.kcal, 0.001)
         assertEquals(46.2, scaledChicken.protein, 0.001)
+    }
+
+    @Test
+    fun `sour cream is in the library with full-fat values`() {
+        // The concrete gap that started the expansion (Sam, 2026-11-29).
+        val list = OpenFoodFactsClient.loadGenericFoods()
+        val sour = list.first { it.productName.equals("Sour cream", ignoreCase = true) }
+        assertEquals(198.0, sour.basePer100g.kcal, 0.001)
+        assertEquals(2.4, sour.basePer100g.protein, 0.001)
+        assertEquals(4.6, sour.basePer100g.carbs, 0.001)
+        assertEquals(19.4, sour.basePer100g.fat, 0.001)
+        // 100 g of full-fat sour cream is a tablespoon or two, not a bowl - the unit
+        // has to stay grams so the portion field reads naturally.
+        assertEquals("g", sour.inferredUnit)
+    }
+
+    @Test
+    fun `category makes a food group searchable by name it does not contain`() {
+        // Before categories, every generic item carried "generic", so searching
+        // "cheese" only matched items with "cheese" in the NAME - feta, halloumi and
+        // brie were invisible.
+        val list = OpenFoodFactsClient.loadGenericFoods()
+        val hits = filterFuzzy(list, "cheese", 20, { it.productName }, { it.brands }, { it.categories })
+        val names = hits.mapNotNull { it.productName }
+        assertTrue("cheese search must find Halloumi (got $names)", names.any { it == "Halloumi" })
+        assertTrue("cheese search must find Feta (got $names)", names.any { it == "Feta" })
+        assertTrue("cheese search must still find Cheddar cheese", names.any { it == "Cheddar cheese" })
+    }
+
+    @Test
+    fun `every generic food's stated calories agree with its macros`() {
+        // Atwater guard: a typo in a macro or a kcal figure shows up as energy that
+        // cannot be accounted for by the macros beside it. Tolerance allows for fibre
+        // (2 kcal/g rather than 4) and organic acids, which is why dried fruit, citrus
+        // and vinegar sit outside a naive 4P+4C+9F.
+        val explainedByFibreOrAcid = setOf(
+            "Honey", "Tempeh", "Sun-dried tomatoes", "Lemon", "Lime", "Raisins",
+            "Dates", "Dried apricots", "Prunes", "Balsamic vinegar", "Marmite",
+        )
+        val unexplained = mutableListOf<String>()
+        for (p in OpenFoodFactsClient.loadGenericFoods()) {
+            val n = p.basePer100g
+            val gross = 4 * n.protein + 4 * n.carbs + 9 * n.fat
+            val diff = kotlin.math.abs(gross - n.kcal)
+            if (diff > maxOf(15.0, 0.08 * n.kcal) && p.productName !in explainedByFibreOrAcid) {
+                unexplained += "${p.productName}: ${n.kcal} kcal vs ${"%.1f".format(gross)} gross from macros"
+            }
+        }
+        assertTrue("Generic foods whose kcal cannot be accounted for by their macros:\n" + unexplained.joinToString("\n"), unexplained.isEmpty())
     }
 
     @Test

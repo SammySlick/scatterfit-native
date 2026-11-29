@@ -724,6 +724,15 @@ data class GenericFoodItem(
     val protein: Double,
     val carbs: Double,
     val fat: Double,
+    /**
+     * Coarse food group ("cheese dairy", "vegetables", "meals").
+     *
+     * Load-bearing, not decoration: FoodHomeScreen passes ProductResult.categories
+     * to filterFuzzy as a search selector, so this is what lets "cheese" return
+     * feta, halloumi and brie instead of only items with "cheese" in the name.
+     * Optional so a hand-added JSON entry without one still parses.
+     */
+    val category: String? = null,
 )
 
 object OpenFoodFactsClient {
@@ -740,7 +749,7 @@ object OpenFoodFactsClient {
                     code = codeSafe,
                     productName = item.name,
                     brands = "Generic",
-                    categories = "generic",
+                    categories = item.category?.takeIf { it.isNotBlank() } ?: "generic",
                     servingSize = "100 ${item.unit}",
                     servingQuantity = JsonPrimitive(100.0),
                     nutriments = OffNutriments(
