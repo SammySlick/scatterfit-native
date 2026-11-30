@@ -1,6 +1,7 @@
 package com.scatterbrain.scatterfit.data
 
 import com.scatterbrain.scatterfit.core.DailyData
+import com.scatterbrain.scatterfit.core.Expenditure
 import com.scatterbrain.scatterfit.core.WeekMode
 import com.scatterbrain.scatterfit.core.dayBefore
 import com.scatterbrain.scatterfit.core.previousWeekKeys
@@ -13,6 +14,10 @@ import kotlin.math.roundToInt
 import com.scatterbrain.scatterfit.core.ScoringSettings
 import com.scatterbrain.scatterfit.core.goalLabel
 import com.scatterbrain.scatterfit.core.goalVerdict
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.ZoneId
 
 /**
  * Port of web src/lib/goal-insights.ts — the dashboard insight layer.
@@ -188,15 +193,29 @@ object GoalInsights {
         /** Recommended calorie target (null = keep as is). */
         val recommendation: Int?,
         val reason: String?,
+        /** E1: measured expenditure from energy balance, beside the estimated
+         *  burn. DISPLAY ONLY — no target is derived from it. */
+        val expenditure: Expenditure.Estimate = Expenditure.Estimate(
+            measuredKcal = null, estimatedKcal = null, deltaKcal = null,
+            daysUsed = 0, excludedDays = emptyList(), reason = null,
+        ),
     )
 
     enum class Confidence { HIGH, MEDIUM, LOW }
 
     /** Weekly review — runs on the first visit of a new week covering the week just gone. */
-    fun weeklyCheckIn(data: AssembledDaily, settings: ScoringSettings, today: String): CheckInResult {
-        val prev = previousWeekKeys(settings.weekMode, today)
-        val end = prev.lastOrNull() ?: today
-        val start = prev.firstOrNull() ?: today
+    fun weeklyCheckIn(data: AssembledDaily, settings: ScoringSettings, today: String): CheckInResult =
+        weeklySummary(data, settings, previousWeekKeys(settings.weekMode, today))
+
+    /** The same review over an EXPLICIT list of day keys, so the check-in screen
+     *  can show whatever week it is browsing rather than only the previous one. */
+    fun weeklySummary(
+        data: AssembledDaily,
+        settings: ScoringSettings,
+        prev: List<String>,
+    ): CheckInResult {
+        val end = prev.lastOrNull() ?: ""
+        val start = prev.firstOrNull() ?: ""
         val of = prev.size
         val weigh = prev.count { data.weight[it] != null }
         val logs = prev.count { (data.meals[it]?.size ?: 0) > 0 || (data.caloriesEaten[it] ?: 0.0) > 0 }
@@ -208,19 +227,7 @@ object GoalInsights {
         val avgBurn = if (burns.isEmpty()) null else burns.sum() / burns.size
 
         // weight trend over the check-in window: least-squares slope × 7.
-        // x = actual day offset within the week (index-based regression treated a
-        // Mon/Tue/Sun weigh-in pattern as 3 consecutive days).
-        val pts = prev.mapIndexed { i, k -> i to data.weight[k] }.filter { it.second != null && it.second!! > 0 }
-        var weightTrend: Double? = null
-        if (pts.size >= 3) {
-            val n = pts.size
-            val sx = pts.sumOf { it.first.toDouble() }
-            val sy = pts.sumOf { it.second!! }
-            val sxx = pts.sumOf { (it.first * it.first).toDouble() }
-            val sxy = pts.sumOf { (it.first * it.second!!).toDouble() }
-            val denom = n * sxx - sx * sx
-            if (denom != 0.0) weightTrend = (n * sxy - sx * sy) / denom * 7
-        }
+        val weightTrend = weightTrendKgPerWeek(data, prev)
 
         // confidence from diary consistency (weigh-ins matter most — they anchor TDEE)
         val confidence: Confidence? = when {
@@ -257,7 +264,114 @@ object GoalInsights {
             }
             // small gain (≤0.3%) reads as water/noise — no recommendation.
         }
-        return CheckInResult(WeekRange(start, end), consistency, avgIntake, avgBurn, weightTrend, confidence, recommendation, reason)
+        return CheckInResult(
+            WeekRange(start, end), consistency, avgIntake, avgBurn, weightTrend,
+            confidence, recommendation, reason,
+            expenditure = computeExpenditure(data, settings, prev),
+        )
+    }
+
+    /** Least-squares slope over the window's weigh-ins × 7 = kg/week.
+     *  x = actual day offset within the week (index-based regression treated a
+     *  Mon/Tue/Sun weigh-in pattern as 3 consecutive days). Needs 3 weigh-ins. */
+    fun weightTrendKgPerWeek(data: AssembledDaily, keys: List<String>): Double? {
+        val pts = keys.mapIndexed { i, k -> i to data.weight[k] }.filter { it.second != null && it.second!! > 0 }
+        if (pts.size < 3) return null
+        val n = pts.size
+        val sx = pts.sumOf { it.first.toDouble() }
+        val sy = pts.sumOf { it.second!! }
+        val sxx = pts.sumOf { (it.first * it.first).toDouble() }
+        val sxy = pts.sumOf { (it.first * it.second!!).toDouble() }
+        val denom = n * sxx - sx * sx
+        if (denom == 0.0) return null
+        return (n * sxy - sx * sy) / denom * 7
+    }
+
+    /**
+     * E1 — expenditure solved from energy balance, placed beside the estimated
+     * burn for comparison. Changes NO target and feeds no recommendation.
+     *
+     * Half-logged days are EXCLUDED rather than imputed: a day that reads as a
+     * huge deficit drags measured expenditure down, and every future target
+     * would follow it. This app has no modelling budget to guess the missing
+     * evening, and a guessed day is harder to defend than a missing one.
+     */
+    fun computeExpenditure(
+        data: AssembledDaily,
+        settings: ScoringSettings,
+        weekKeys: List<String>,
+    ): Expenditure.Estimate {
+        val bmr = bmrBase(settings)
+        val medianIntake = Expenditure.median(trailingIntakes(data, weekKeys.lastOrNull(), 28))
+
+        val excluded = mutableListOf<Pair<String, Expenditure.PartialDay>>()
+        val usable = mutableListOf<Double>()
+        for (k in weekKeys) {
+            val intake = data.caloriesEaten[k] ?: continue
+            if (intake <= 0.0) continue
+            val why = Expenditure.partialDayReason(
+                intakeKcal = intake,
+                bmrKcal = bmr,
+                medianIntakeKcal = medianIntake,
+                lastEntryMinute = lastEntryMinute(data.meals[k], data.zone),
+            )
+            if (why != null) excluded += k to why else usable += intake
+        }
+
+        val avgIntake = if (usable.isEmpty()) null else usable.sum() / usable.size
+        val trend = weightTrendKgPerWeek(data, weekKeys)
+        val measured = if (usable.size >= Expenditure.MIN_INTAKE_DAYS) {
+            Expenditure.measured(avgIntake, trend)
+        } else null
+
+        val burns = weekKeys.mapNotNull { data.caloriesBurned[it] }.filter { it > 0 }
+        val estimated = if (burns.isEmpty()) null else burns.sum() / burns.size
+        val delta = if (measured != null && estimated != null) measured - estimated else null
+
+        val why = when {
+            measured != null -> null
+            usable.size < Expenditure.MIN_INTAKE_DAYS ->
+                "${usable.size} fully-logged days — ${Expenditure.MIN_INTAKE_DAYS} needed"
+            trend == null -> "no weight trend — 3 weigh-ins needed in this week"
+            else -> "not enough data"
+        }
+        return Expenditure.Estimate(measured, estimated, delta, usable.size, excluded, why)
+    }
+
+    /** Intake of the [days] days ending at [endDay], for the trailing median. */
+    private fun trailingIntakes(data: AssembledDaily, endDay: String?, days: Int): List<Double> {
+        if (endDay == null) return emptyList()
+        val out = mutableListOf<Double>()
+        var cursor = endDay
+        repeat(days) {
+            data.caloriesEaten[cursor]?.let { if (it > 0.0) out += it }
+            cursor = dayBefore(cursor)
+        }
+        return out
+    }
+
+    /** Minute past local midnight of the day's LAST real-time entry, or null when
+     *  the entries carry no real time. */
+    private fun lastEntryMinute(entries: List<MealEntry>?, zone: ZoneId): Int? {
+        if (entries.isNullOrEmpty()) return null
+        var latest: Int? = null
+        for (e in entries) {
+            val raw = e.time ?: continue
+            val instant = parseIsoInstant(raw) ?: continue
+            val local = instant.atZone(zone)
+            val minute = local.hour * 60 + local.minute
+            if (latest == null || minute > latest) latest = minute
+        }
+        return latest
+    }
+
+    private fun parseIsoInstant(raw: String): Instant? {
+        runCatching { return OffsetDateTime.parse(raw).toInstant() }
+        runCatching { return Instant.parse(raw) }
+        runCatching {
+            return LocalDateTime.parse(raw).atZone(ZoneId.systemDefault()).toInstant()
+        }
+        return null
     }
 
     /** Due any day of a new week until dismissed for that week (the clean slate,

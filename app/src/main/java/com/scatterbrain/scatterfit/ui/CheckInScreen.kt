@@ -55,6 +55,8 @@ import com.scatterbrain.scatterfit.core.formatAverage
 import com.scatterbrain.scatterfit.core.todayKey
 import com.scatterbrain.scatterfit.core.weekKeysFor
 import com.scatterbrain.scatterfit.data.DailyRepository
+import com.scatterbrain.scatterfit.data.GoalInsights
+import com.scatterbrain.scatterfit.data.SettingsStorage
 import com.scatterbrain.scatterfit.data.WeeklyCheckInStorage
 import com.scatterbrain.scatterfit.ui.theme.AccentTeal
 import com.scatterbrain.scatterfit.ui.theme.AppBackground
@@ -75,6 +77,15 @@ private sealed class CheckInDisplayRow {
         val label: String,
         val formatValue: (Double) -> String,
         val getValue: (dayKey: String) -> Double?
+    ) : CheckInDisplayRow()
+
+    /** A week-level figured row: label, optional caption, right-aligned value.
+     *  No per-day squares because the number is about the week as a whole. */
+    data class Weekly(
+        val id: String,
+        val label: String,
+        val caption: String?,
+        val value: String,
     ) : CheckInDisplayRow()
 }
 
@@ -116,6 +127,43 @@ fun CheckInScreen(
 
     val daily by DailyRepository.daily.collectAsState()
     val checkInRecord = remember(weekStart, saveTick) { storage.load(weekStart) }
+
+    // E1 — expenditure from energy balance, shown beside the estimated burn.
+    // DISPLAY ONLY: nothing downstream reads this, and no target moves.
+    val settings = remember(context) { SettingsStorage(context).loadSettings() }
+    val expenditure = remember(daily, days, settings) {
+        daily?.let { GoalInsights.weeklySummary(it, settings, days).expenditure }
+    }
+    val expenditureRows: List<CheckInDisplayRow> = remember(expenditure) {
+        val e = expenditure ?: return@remember emptyList()
+        val out = mutableListOf<CheckInDisplayRow>()
+        fun kcal(v: Double) = String.format(Locale.US, "%,.0f kcal", v)
+        val excludedNote = when {
+            e.excludedDays.isEmpty() -> null
+            e.excludedDays.size == 1 -> "1 day excluded as half-logged"
+            else -> "${e.excludedDays.size} days excluded as half-logged"
+        }
+        if (e.measuredKcal != null) {
+            val caption = listOfNotNull("solved from intake and weight change", excludedNote)
+                .joinToString(" · ")
+            out += CheckInDisplayRow.Weekly("exp_measured", "Expenditure (measured)", caption, kcal(e.measuredKcal))
+        }
+        if (e.estimatedKcal != null) {
+            out += CheckInDisplayRow.Weekly(
+                "exp_estimated", "Expenditure (estimated)", "from daily burn records", kcal(e.estimatedKcal)
+            )
+        }
+        if (e.deltaKcal != null) {
+            out += CheckInDisplayRow.Weekly(
+                "exp_delta", "Difference", "measured minus estimated",
+                String.format(Locale.US, "%+,.0f kcal", e.deltaKcal)
+            )
+        }
+        if (e.measuredKcal == null && e.reason != null) {
+            out += CheckInDisplayRow.Weekly("exp_reason", "Expenditure (measured)", e.reason, "—")
+        }
+        out
+    }
 
     // Navigation helpers
     val onPrevWeek = {
@@ -164,7 +212,7 @@ fun CheckInScreen(
     }
 
     // Sections mapping
-    val sectionsToRender = remember(daily, checkInRecord) {
+    val sectionsToRender = remember(daily, checkInRecord, expenditureRows) {
         listOf(
             CheckInSection.BODY to listOf(
                 autoWeight,
@@ -174,7 +222,8 @@ fun CheckInScreen(
             CheckInSection.NUTRITION to listOf(
                 *CHECK_IN_ROWS.filter { it.section == CheckInSection.NUTRITION }.map { CheckInDisplayRow.Manual(it) }.toTypedArray(),
                 autoCalories,
-                autoProtein
+                autoProtein,
+                *expenditureRows.toTypedArray()
             ),
             CheckInSection.DIGESTION to CHECK_IN_ROWS.filter { it.section == CheckInSection.DIGESTION }.map { CheckInDisplayRow.Manual(it) },
             CheckInSection.TRAINING to listOf(autoSteps),
@@ -459,6 +508,35 @@ fun CheckInScreen(
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (avg == "—" || avg.isEmpty()) TextMuted else TextForeground
+                            )
+                        }
+                    }
+
+                    is CheckInDisplayRow.Weekly -> {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 7.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = displayRow.label,
+                                    fontSize = 15.sp,
+                                    color = TextForeground,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                displayRow.caption?.let {
+                                    Text(text = it, fontSize = 12.sp, color = TextMuted)
+                                }
+                            }
+                            Text(
+                                text = displayRow.value,
+                                textAlign = TextAlign.End,
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (displayRow.value == "—") TextMuted else TextForeground
                             )
                         }
                     }
