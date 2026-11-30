@@ -68,7 +68,7 @@ class ExpenditureTest {
     fun `a day under half the trailing median is excluded`() {
         assertEquals(
             PartialDay.HALF_MEDIAN,
-            partialDayReason(1100.0, bmr = 900, medianIntakeKcal = 2400.0, lastEntryMinute = 20 * 60),
+            partialDayReason(1100.0, bmrKcal = 900, medianIntakeKcal = 2400.0, lastEntryMinute = 20 * 60),
         )
     }
 
@@ -117,7 +117,7 @@ class ExpenditureTest {
 
     @Test
     fun `no median means the half-median rule cannot fire`() {
-        assertNull(partialDayReason(1500.0, bmr = 900, medianIntakeKcal = null, lastEntryMinute = 20 * 60))
+        assertNull(partialDayReason(1500.0, bmrKcal = 900, medianIntakeKcal = null, lastEntryMinute = 20 * 60))
     }
 
     // ---------- median ----------
