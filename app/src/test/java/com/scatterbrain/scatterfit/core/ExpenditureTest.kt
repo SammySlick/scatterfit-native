@@ -36,10 +36,12 @@ class ExpenditureTest {
         // persistent ~80 kcal/day upward drift. Symmetry is the guard: the
         // distance from intake must be identical in both directions.
         val intake = 2400.0
-        val loss = intake - measured(intake, -0.5)!!   // 550
-        val gain = measured(intake, 0.5)!! - intake    // 550
-        assertEquals(loss, gain, 0.0001)
-        assertEquals(550.0, loss, 0.001)
+        // Losing: expenditure sits 550 ABOVE intake.
+        val losing = measured(intake, -0.5)!! - intake
+        // Gaining: intake sits 550 ABOVE expenditure.
+        val gaining = intake - measured(intake, 0.5)!!
+        assertEquals(losing, gaining, 0.0001)
+        assertEquals(550.0, losing, 0.001)
     }
 
     @Test

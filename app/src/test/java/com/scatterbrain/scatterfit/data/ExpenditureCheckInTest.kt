@@ -154,15 +154,8 @@ class ExpenditureCheckInTest {
         assertTrue("a recommendation should fire on a flat weight trend", lowBurn.recommendation != null)
         assertEquals(lowBurn.recommendation, highBurn.recommendation)
         // And the expenditure itself disagrees loudly, proving it was computed.
-        assertEquals(
-            -1300.0,
-            (lowBurn.expenditure.measuredKcal!! - lowBurn.expenditure.estimatedKcal!!),
-            0.5,
-        )
-        assertEquals(
-            200.0,
-            (highBurn.expenditure.measuredKcal!! - highBurn.expenditure.estimatedKcal!!),
-            0.5,
-        )
+        // measured is 2,400 in both (flat weight, 2,400 intake).
+        assertEquals(-100.0, lowBurn.expenditure.deltaKcal!!, 0.5)   // 2,400 vs 2,500
+        assertEquals(-1400.0, highBurn.expenditure.deltaKcal!!, 0.5) // 2,400 vs 3,800
     }
 }
