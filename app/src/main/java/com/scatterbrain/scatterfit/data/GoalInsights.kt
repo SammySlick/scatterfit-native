@@ -342,7 +342,7 @@ object GoalInsights {
     private fun trailingIntakes(data: AssembledDaily, endDay: String?, days: Int): List<Double> {
         if (endDay == null) return emptyList()
         val out = mutableListOf<Double>()
-        var cursor = endDay
+        var cursor: String = endDay
         repeat(days) {
             data.caloriesEaten[cursor]?.let { if (it > 0.0) out += it }
             cursor = dayBefore(cursor)
