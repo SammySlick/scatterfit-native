@@ -112,6 +112,10 @@ object RestaurantMenu {
         "m&s" to "M&S Food",
         "marks" to "M&S Food",
         "spoons" to "Wetherspoon",
+        // "pizza" alone stays out on purpose: it is a food, not a chain, so a
+        // bare "pizza" search must still find every chain's pizza.
+        "pizzagogo" to "Pizza GoGo",
+        "gogo" to "Pizza GoGo",
     )
 
     /**

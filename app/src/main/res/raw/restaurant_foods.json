@@ -1,2812 +1,4364 @@
 {
-  "version": 1,
-  "note": "Chain menus for the places Sam actually eats. Figures are per portion as the chain publishes them; macro columns are null where the chain doesn't publish that value, never 0, so a day's totals can't be quietly wrong.",
-  "items": [
-    {
-      "brand": "Costa",
-      "name": "All Day Breakfast Wrap",
-      "serving": "1 wrap",
-      "kcal": 604,
-      "protein": 23,
-      "carbs": 53,
-      "fat": 33,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-all-day-breakfast-wrap"
-    },
-    {
-      "brand": "Costa",
-      "name": "Almond Croissant",
-      "serving": "1 croissant",
-      "kcal": 318,
-      "protein": 7.9,
-      "carbs": 35,
-      "fat": 16,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-almond-croissant"
-    },
-    {
-      "brand": "Costa",
-      "name": "Americano",
-      "serving": "1 medium",
-      "kcal": 18,
-      "protein": 1.2,
-      "carbs": 3,
-      "fat": 0.2,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-americano"
-    },
-    {
-      "brand": "Costa",
-      "name": "BLT Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 419,
-      "protein": 21,
-      "carbs": 45,
-      "fat": 16,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-blt-sandwich"
-    },
-    {
-      "brand": "Costa",
-      "name": "Blueberry Muffin",
-      "serving": "1 muffin",
-      "kcal": 403,
-      "protein": 4.8,
-      "carbs": 53,
-      "fat": 19,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-blueberry-muffin"
-    },
-    {
-      "brand": "Costa",
-      "name": "Cappuccino",
-      "serving": "1 medium",
-      "kcal": 190,
-      "protein": 9.6,
-      "carbs": 16,
-      "fat": 10,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-cappuccino"
-    },
-    {
-      "brand": "Costa",
-      "name": "Chai Latte",
-      "serving": "1 medium",
-      "kcal": 276,
-      "protein": 11,
-      "carbs": 28,
-      "fat": 13,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-chai-latte"
-    },
-    {
-      "brand": "Costa",
-      "name": "Chicken Gyros Style Flatbread",
-      "serving": "1 flatbread",
-      "kcal": 339,
-      "protein": 20,
-      "carbs": 43,
-      "fat": 9.4,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-chicken-gyros-style-flatbread"
-    },
-    {
-      "brand": "Costa",
-      "name": "Chicken Salad Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 386,
-      "protein": 20,
-      "carbs": 40,
-      "fat": 13,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-chicken-salad-sandwich"
-    },
-    {
-      "brand": "Costa",
-      "name": "Cinnamon Bun",
-      "serving": "1 bun",
-      "kcal": 447,
-      "protein": 7.2,
-      "carbs": 64.6,
-      "fat": 17.2,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-cinnamon-bun"
-    },
-    {
-      "brand": "Costa",
-      "name": "Croissant",
-      "serving": "1 croissant",
-      "kcal": 246,
-      "protein": 5.4,
-      "carbs": 25,
-      "fat": 15,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-croissant"
-    },
-    {
-      "brand": "Costa",
-      "name": "Egg & Mushroom Bap",
-      "serving": "1 bap",
-      "kcal": 339,
-      "protein": 12,
-      "carbs": 46,
-      "fat": 11,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-egg-and-mushroom-bap"
-    },
-    {
-      "brand": "Costa",
-      "name": "Flat White",
-      "serving": "1 regular",
-      "kcal": 164,
-      "protein": 8.4,
-      "carbs": 12,
-      "fat": 9.2,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-flat-white"
-    },
-    {
-      "brand": "Costa",
-      "name": "Free Range Egg Mayo Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 400,
-      "protein": 15,
-      "carbs": 46,
-      "fat": 16,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-free-range-egg-mayo-sandwich"
-    },
-    {
-      "brand": "Costa",
-      "name": "Greek Style Yogurt with Mixed Berry Compote",
-      "serving": "1 pot",
-      "kcal": 249,
-      "protein": 9.8,
-      "carbs": 36,
-      "fat": 6.9,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-greek-style-yogurt-with-mixed-berry-compote"
-    },
-    {
-      "brand": "Costa",
-      "name": "Ham & Cheese Toastie",
-      "serving": "1 toastie",
-      "kcal": 356,
-      "protein": 19,
-      "carbs": 44,
-      "fat": 11,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-ham-and-cheese-toastie"
-    },
-    {
-      "brand": "Costa",
-      "name": "Heinz Beanz & Cheese Toastie",
-      "serving": "1 toastie",
-      "kcal": 321,
-      "protein": 14,
-      "carbs": 46,
-      "fat": 7.6,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-heinz-beanz-and-cheese-toastie"
-    },
-    {
-      "brand": "Costa",
-      "name": "Hot Chocolate",
-      "serving": "1 medium",
-      "kcal": 305,
-      "protein": 11,
-      "carbs": 36,
-      "fat": 12,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-hot-chocolate"
-    },
-    {
-      "brand": "Costa",
-      "name": "Iced Latte",
-      "serving": "1 medium",
-      "kcal": 167,
-      "protein": 8.5,
-      "carbs": 12,
-      "fat": 9.3,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-iced-latte"
-    },
-    {
-      "brand": "Costa",
-      "name": "Latte",
-      "serving": "1 medium",
-      "kcal": 204,
-      "protein": 10,
-      "carbs": 15,
-      "fat": 12,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-latte"
-    },
-    {
-      "brand": "Costa",
-      "name": "Lemon Drizzle Loaf Cake",
-      "serving": "1 slice",
-      "kcal": 402,
-      "protein": 4.8,
-      "carbs": 53.3,
-      "fat": 18.7,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-lemon-drizzle-loaf-cake"
-    },
-    {
-      "brand": "Costa",
-      "name": "Matcha Latte",
-      "serving": "1 medium",
-      "kcal": 207,
-      "protein": 11,
-      "carbs": 15,
-      "fat": 12,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-matcha-latte"
-    },
-    {
-      "brand": "Costa",
-      "name": "Mature Cheddar & Roasted Tomato Toastie",
-      "serving": "1 toastie",
-      "kcal": 430,
-      "protein": 19,
-      "carbs": 46,
-      "fat": 18,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-mature-cheddar-and-roasted-tomato-toastie"
-    },
-    {
-      "brand": "Costa",
-      "name": "Millionaire's Shortbread",
-      "serving": "1 piece",
-      "kcal": 279,
-      "protein": 1.5,
-      "carbs": 36,
-      "fat": 14,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-millionaires-shortbread"
-    },
-    {
-      "brand": "Costa",
-      "name": "Mocha",
-      "serving": "1 medium",
-      "kcal": 329,
-      "protein": 12,
-      "carbs": 41,
-      "fat": 12,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-mocha"
-    },
-    {
-      "brand": "Costa",
-      "name": "Mozzarella & Tomato Panini",
-      "serving": "1 panini",
-      "kcal": 493,
-      "protein": 21,
-      "carbs": 54,
-      "fat": 21,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-mozzarella-and-tomato-panini"
-    },
-    {
-      "brand": "Costa",
-      "name": "Oaty Flapjack",
-      "serving": "1 flapjack",
-      "kcal": 256,
-      "protein": 3,
-      "carbs": 34,
-      "fat": 11,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-oaty-flapjack"
-    },
-    {
-      "brand": "Costa",
-      "name": "Pain aux Raisins",
-      "serving": "1 pain",
-      "kcal": 324,
-      "protein": 6.5,
-      "carbs": 42,
-      "fat": 14,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-pain-aux-raisins"
-    },
-    {
-      "brand": "Costa",
-      "name": "Pork & Apple Sausage Roll",
-      "serving": "1 roll",
-      "kcal": 384,
-      "protein": 13,
-      "carbs": 28,
-      "fat": 23,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-pork-and-apple-sausage-roll"
-    },
-    {
-      "brand": "Costa",
-      "name": "Pork Sausage Bap",
-      "serving": "1 bap",
-      "kcal": 515,
-      "protein": 18,
-      "carbs": 45,
-      "fat": 29,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-pork-sausage-bap"
-    },
-    {
-      "brand": "Costa",
-      "name": "Prawn Mayo Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 280,
-      "protein": 19,
-      "carbs": 36,
-      "fat": 5.8,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-prawn-mayo-sandwich"
-    },
-    {
-      "brand": "Costa",
-      "name": "Salted Caramel Brownie",
-      "serving": "1 brownie",
-      "kcal": 352,
-      "protein": 3.8,
-      "carbs": 39,
-      "fat": 20,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-salted-caramel-brownie"
-    },
-    {
-      "brand": "Costa",
-      "name": "Smoked Bacon Bap",
-      "serving": "1 bap",
-      "kcal": 343,
-      "protein": 18,
-      "carbs": 41,
-      "fat": 12,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-smoked-bacon-bap"
-    },
-    {
-      "brand": "Costa",
-      "name": "Tuna Melt Panini",
-      "serving": "1 panini",
-      "kcal": 462,
-      "protein": 26,
-      "carbs": 51,
-      "fat": 16,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-tuna-melt-panini"
-    },
-    {
-      "brand": "Costa",
-      "name": "Wiltshire Ham & Mature Cheddar Toastie",
-      "serving": "1 toastie",
-      "kcal": 393,
-      "protein": 22,
-      "carbs": 44,
-      "fat": 13,
-      "source": "Costa Coffee nutrition (official)",
-      "id": "costa-wiltshire-ham-and-mature-cheddar-toastie"
-    },
-    {
-      "brand": "Greggs",
-      "name": "All Butter Croissant",
-      "serving": "1 croissant",
-      "kcal": 292,
-      "protein": 7.1,
-      "carbs": 35,
-      "fat": 13,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-all-butter-croissant"
-    },
-    {
-      "brand": "Greggs",
-      "name": "All Day Breakfast Baguette",
-      "serving": "1 baguette",
-      "kcal": 535,
-      "protein": 27,
-      "carbs": 65,
-      "fat": 18,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-all-day-breakfast-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Americano Regular",
-      "serving": "1 regular",
-      "kcal": 11,
-      "protein": 0.6,
-      "carbs": 1.7,
-      "fat": 0,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-americano-regular"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Apple & Cinnamon Porridge",
-      "serving": "1 pot",
-      "kcal": 232,
-      "protein": 8,
-      "carbs": 37,
-      "fat": 4.4,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-apple-and-cinnamon-porridge"
-    },
-    {
-      "brand": "Greggs",
-      "name": "BLT",
-      "serving": "1 sandwich",
-      "kcal": 406,
-      "protein": 19,
-      "carbs": 45,
-      "fat": 16,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-blt"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Bacon & Lorne Breakfast Baguette",
-      "serving": "1 baguette",
-      "kcal": 607,
-      "protein": 33,
-      "carbs": 66,
-      "fat": 22,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-bacon-and-lorne-breakfast-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Bacon & Omelette Breakfast Roll",
-      "serving": "1 roll",
-      "kcal": 363,
-      "protein": 22,
-      "carbs": 34,
-      "fat": 15,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-bacon-and-omelette-breakfast-roll"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Bacon & Sausage Breakfast Roll",
-      "serving": "1 roll",
-      "kcal": 405,
-      "protein": 22,
-      "carbs": 39,
-      "fat": 17,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-bacon-and-sausage-breakfast-roll"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Bacon Breakfast Baguette",
-      "serving": "1 baguette",
-      "kcal": 462,
-      "protein": 26,
-      "carbs": 56,
-      "fat": 14,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-bacon-breakfast-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Bacon Breakfast Roll",
-      "serving": "1 roll",
-      "kcal": 321,
-      "protein": 19,
-      "carbs": 33,
-      "fat": 12,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-bacon-breakfast-roll"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Big Breakfast Wrap",
-      "serving": "1 wrap",
-      "kcal": 607,
-      "protein": 24,
-      "carbs": 67,
-      "fat": 26,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-big-breakfast-wrap"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Cappuccino Large",
-      "serving": "1 large",
-      "kcal": 114,
-      "protein": 8.2,
-      "carbs": 13,
-      "fat": 3.3,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-cappuccino-large"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Cappuccino Regular",
-      "serving": "1 regular",
-      "kcal": 94,
-      "protein": 6.6,
-      "carbs": 12,
-      "fat": 2.2,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-cappuccino-regular"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Caramel Latte Regular",
-      "serving": "1 regular",
-      "kcal": 204,
-      "protein": 8,
-      "carbs": 26,
-      "fat": 7.3,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-caramel-latte-regular"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Cheese & Onion Bake",
-      "serving": "1 bake",
-      "kcal": 436,
-      "protein": 8.6,
-      "carbs": 33,
-      "fat": 30,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-cheese-and-onion-bake"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Cheese & Onion Roll",
-      "serving": "1 roll",
-      "kcal": 359,
-      "protein": 15,
-      "carbs": 42,
-      "fat": 13,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-cheese-and-onion-roll"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Cheese Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 308,
-      "protein": 14,
-      "carbs": 36,
-      "fat": 11,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-cheese-sandwich"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Chicken Bake",
-      "serving": "1 bake",
-      "kcal": 426,
-      "protein": 13,
-      "carbs": 32,
-      "fat": 27,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-chicken-bake"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Chicken and Cheese Baguette",
-      "serving": "1 baguette",
-      "kcal": 618,
-      "protein": 31,
-      "carbs": 82,
-      "fat": 18,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-chicken-and-cheese-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Corned Beef Bake",
-      "serving": "1 bake",
-      "kcal": 417,
-      "protein": 11,
-      "carbs": 32,
-      "fat": 27,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-corned-beef-bake"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Crispy Chicken Bites (6 pieces)",
-      "serving": "6 pieces",
-      "kcal": 256,
-      "protein": 19,
-      "carbs": 19,
-      "fat": 11,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-crispy-chicken-bites-6-pieces"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Double-Up Mayo Crispy Chicken Burger",
-      "serving": "1 burger",
-      "kcal": 873,
-      "protein": 56,
-      "carbs": 99,
-      "fat": 27,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-double-up-mayo-crispy-chicken-burger"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Egg Mayonnaise Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 317,
-      "protein": 15,
-      "carbs": 39,
-      "fat": 10,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-egg-mayonnaise-sandwich"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Flat White",
-      "serving": "1 regular",
-      "kcal": 71,
-      "protein": 5.3,
-      "carbs": 8.7,
-      "fat": 1.8,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-flat-white"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Fruit Scones",
-      "serving": "1 scone",
-      "kcal": 299,
-      "protein": 6.3,
-      "carbs": 48,
-      "fat": 8.6,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-fruit-scones"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Glazed Ring Doughnut",
-      "serving": "1 doughnut",
-      "kcal": 201,
-      "protein": 1.9,
-      "carbs": 35,
-      "fat": 5.8,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-glazed-ring-doughnut"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Ham & Cheese Baguette",
-      "serving": "1 baguette",
-      "kcal": 482,
-      "protein": 27,
-      "carbs": 57,
-      "fat": 15,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-ham-and-cheese-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Ham Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 258,
-      "protein": 15,
-      "carbs": 37,
-      "fat": 4.9,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-ham-sandwich"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Hash Browns",
-      "serving": "1 portion",
-      "kcal": 154,
-      "protein": 1.1,
-      "carbs": 22,
-      "fat": 6.3,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-hash-browns"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Hot & Spicy Chicken Wrap",
-      "serving": "1 wrap",
-      "kcal": 537,
-      "protein": 21,
-      "carbs": 75,
-      "fat": 16,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-hot-and-spicy-chicken-wrap"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Hot Chocolate Regular",
-      "serving": "1 regular",
-      "kcal": 219,
-      "protein": 6.7,
-      "carbs": 36,
-      "fat": 5.2,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-hot-chocolate-regular"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Jam Doughnut",
-      "serving": "1 doughnut",
-      "kcal": 236,
-      "protein": 4,
-      "carbs": 37,
-      "fat": 7.6,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-jam-doughnut"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Latte Large",
-      "serving": "1 large",
-      "kcal": 133,
-      "protein": 9.9,
-      "carbs": 14,
-      "fat": 3.8,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-latte-large"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Latte Regular",
-      "serving": "1 regular",
-      "kcal": 114,
-      "protein": 7.8,
-      "carbs": 13,
-      "fat": 3.3,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-latte-regular"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Lorne Breakfast Roll",
-      "serving": "1 roll",
-      "kcal": 369,
-      "protein": 17,
-      "carbs": 42,
-      "fat": 14,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-lorne-breakfast-roll"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Mac & Cheese",
-      "serving": "1 pot",
-      "kcal": 616,
-      "protein": 27,
-      "carbs": 45,
-      "fat": 36,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-mac-and-cheese"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Mayo Chicken Wrap",
-      "serving": "1 wrap",
-      "kcal": 533,
-      "protein": 21,
-      "carbs": 63,
-      "fat": 20,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-mayo-chicken-wrap"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Mayo Crispy Chicken Burger",
-      "serving": "1 burger",
-      "kcal": 566,
-      "protein": 31,
-      "carbs": 68,
-      "fat": 18,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-mayo-crispy-chicken-burger"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Mexican Chicken Baguette",
-      "serving": "1 baguette",
-      "kcal": 492,
-      "protein": 28,
-      "carbs": 73,
-      "fat": 8.7,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-mexican-chicken-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Mocha Regular",
-      "serving": "1 regular",
-      "kcal": 233,
-      "protein": 7.1,
-      "carbs": 39,
-      "fat": 5.3,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-mocha-regular"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Overnight Oats with Seeds & Dried Fruit",
-      "serving": "1 pot",
-      "kcal": 285,
-      "protein": 12,
-      "carbs": 41,
-      "fat": 7.4,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-overnight-oats-with-seeds-and-dried-fruit"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Pain au Chocolat",
-      "serving": "1 pain au chocolat",
-      "kcal": 299,
-      "protein": 6.6,
-      "carbs": 35,
-      "fat": 14,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-pain-au-chocolat"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Roast Chicken & Bacon Club Baguette",
-      "serving": "1 baguette",
-      "kcal": 457,
-      "protein": 24,
-      "carbs": 62,
-      "fat": 12,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-roast-chicken-and-bacon-club-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Roast Chicken Mayonnaise Baguette",
-      "serving": "1 baguette",
-      "kcal": 458,
-      "protein": 24,
-      "carbs": 62,
-      "fat": 12,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-roast-chicken-mayonnaise-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Roast Chicken Salad",
-      "serving": "1 salad",
-      "kcal": 349,
-      "protein": 19,
-      "carbs": 45,
-      "fat": 9.5,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-roast-chicken-salad"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Sausage Breakfast Baguette",
-      "serving": "1 baguette",
-      "kcal": 543,
-      "protein": 24,
-      "carbs": 67,
-      "fat": 19,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-sausage-breakfast-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Sausage Breakfast Roll",
-      "serving": "1 roll",
-      "kcal": 377,
-      "protein": 17,
-      "carbs": 42,
-      "fat": 15,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-sausage-breakfast-roll"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Sausage Roll",
-      "serving": "1 roll",
-      "kcal": 348,
-      "protein": 9.2,
-      "carbs": 24,
-      "fat": 24,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-sausage-roll"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Sausage, Bean & Cheese Melt",
-      "serving": "1 melt",
-      "kcal": 456,
-      "protein": 11,
-      "carbs": 37,
-      "fat": 28,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-sausage-bean-and-cheese-melt"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Savoury Mince Pie",
-      "serving": "1 pie",
-      "kcal": 860,
-      "protein": 11,
-      "carbs": 61,
-      "fat": 56,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-savoury-mince-pie"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Side Salad",
-      "serving": "1 side",
-      "kcal": 16,
-      "protein": 1.1,
-      "carbs": 1.7,
-      "fat": 0,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-side-salad"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Southern Fried Chicken Baguette",
-      "serving": "1 baguette",
-      "kcal": 557,
-      "protein": 25,
-      "carbs": 83,
-      "fat": 13,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-southern-fried-chicken-baguette"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Southern Fried Chicken Goujons",
-      "serving": "1 portion",
-      "kcal": 400,
-      "protein": 27,
-      "carbs": 32,
-      "fat": 18,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-southern-fried-chicken-goujons"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Southern Fried Potato Wedges",
-      "serving": "1 portion",
-      "kcal": 279,
-      "protein": 4.1,
-      "carbs": 42,
-      "fat": 9.6,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-southern-fried-potato-wedges"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Spicy Crispy Chicken Burger",
-      "serving": "1 burger",
-      "kcal": 571,
-      "protein": 31,
-      "carbs": 67,
-      "fat": 19,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-spicy-crispy-chicken-burger"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Steak Bake",
-      "serving": "1 bake",
-      "kcal": 428,
-      "protein": 15,
-      "carbs": 30,
-      "fat": 27,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-steak-bake"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Sweet Chilli Chicken Wrap",
-      "serving": "1 wrap",
-      "kcal": 503,
-      "protein": 21,
-      "carbs": 68,
-      "fat": 15,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-sweet-chilli-chicken-wrap"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Tandoori Chicken",
-      "serving": "1 portion",
-      "kcal": 350,
-      "protein": 18,
-      "carbs": 47,
-      "fat": 8.9,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-tandoori-chicken"
-    },
-    {
-      "brand": "Greggs",
-      "name": "Tandoori Chicken Baguette",
-      "serving": "1 baguette",
-      "kcal": 459,
-      "protein": 25,
-      "carbs": 65,
-      "fat": 11,
-      "source": "Greggs nutrition (official, Apr 2026)",
-      "id": "greggs-tandoori-chicken-baguette"
-    },
-    {
-      "brand": "KFC",
-      "name": "BBQ Fillet Tower Burger",
-      "serving": "1 burger",
-      "kcal": 612,
-      "protein": 32.1,
-      "carbs": 57,
-      "fat": 27.2,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-bbq-fillet-tower-burger"
-    },
-    {
-      "brand": "KFC",
-      "name": "BBQ Mini Wrap",
-      "serving": "1 wrap",
-      "kcal": 294,
-      "protein": 17.6,
-      "carbs": 30.9,
-      "fat": 10.8,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-bbq-mini-wrap"
-    },
-    {
-      "brand": "KFC",
-      "name": "Corn Cob (1 pc)",
-      "serving": "1 cob",
-      "kcal": 57,
-      "protein": 2.2,
-      "carbs": 8.1,
-      "fat": 1.3,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-corn-cob-1-pc"
-    },
-    {
-      "brand": "KFC",
-      "name": "Dirty Loaded Fries",
-      "serving": "1 portion",
-      "kcal": 485,
-      "protein": 12,
-      "carbs": 53,
-      "fat": 24,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-dirty-loaded-fries"
-    },
-    {
-      "brand": "KFC",
-      "name": "Fillet Burger",
-      "serving": "1 burger",
-      "kcal": 463,
-      "protein": 28.8,
-      "carbs": 43,
-      "fat": 18.7,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-fillet-burger"
-    },
-    {
-      "brand": "KFC",
-      "name": "Fillet Tower Burger",
-      "serving": "1 burger",
-      "kcal": 604,
-      "protein": 32.1,
-      "carbs": 55.5,
-      "fat": 27,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-fillet-tower-burger"
-    },
-    {
-      "brand": "KFC",
-      "name": "Flamin' Mini Wrap",
-      "serving": "1 wrap",
-      "kcal": 325,
-      "protein": 17.6,
-      "carbs": 28.5,
-      "fat": 15.3,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-flamin-mini-wrap"
-    },
-    {
-      "brand": "KFC",
-      "name": "Garlic Parmesan Loaded Fries",
-      "serving": "1 portion",
-      "kcal": 535,
-      "protein": 11.8,
-      "carbs": 49.5,
-      "fat": 31.1,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-garlic-parmesan-loaded-fries"
-    },
-    {
-      "brand": "KFC",
-      "name": "Garlic Parmesan Sub",
-      "serving": "1 sub",
-      "kcal": 668,
-      "protein": 36.8,
-      "carbs": 60.2,
-      "fat": 30.2,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-garlic-parmesan-sub"
-    },
-    {
-      "brand": "KFC",
-      "name": "Kansas BBQ Drip'd Bites",
-      "serving": "1 portion",
-      "kcal": 301,
-      "protein": 15.8,
-      "carbs": 34.7,
-      "fat": 10.8,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-kansas-bbq-dripd-bites"
-    },
-    {
-      "brand": "KFC",
-      "name": "Large Popcorn Chicken",
-      "serving": "1 large",
-      "kcal": 478,
-      "protein": 28,
-      "carbs": 28,
-      "fat": 28,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-large-popcorn-chicken"
-    },
-    {
-      "brand": "KFC",
-      "name": "Large Signature Fries",
-      "serving": "1 large",
-      "kcal": 372,
-      "protein": 4.4,
-      "carbs": 54,
-      "fat": 14,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-large-signature-fries"
-    },
-    {
-      "brand": "KFC",
-      "name": "Mini Fillet",
-      "serving": "1 fillet",
-      "kcal": 125,
-      "protein": 13.1,
-      "carbs": 5.8,
-      "fat": 5.4,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-mini-fillet"
-    },
-    {
-      "brand": "KFC",
-      "name": "Mini Fillet Burger",
-      "serving": "1 burger",
-      "kcal": 277,
-      "protein": 18,
-      "carbs": 28,
-      "fat": 10,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-mini-fillet-burger"
-    },
-    {
-      "brand": "KFC",
-      "name": "Original Ranch Rice Bowl",
-      "serving": "1 bowl",
-      "kcal": 558,
-      "protein": 28.8,
-      "carbs": 62.8,
-      "fat": 19.7,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-original-ranch-rice-bowl"
-    },
-    {
-      "brand": "KFC",
-      "name": "Regular Beans",
-      "serving": "1 regular",
-      "kcal": 93,
-      "protein": 4.7,
-      "carbs": 15,
-      "fat": 0.6,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-regular-beans"
-    },
-    {
-      "brand": "KFC",
-      "name": "Regular Cajun Rice",
-      "serving": "1 regular",
-      "kcal": 217,
-      "protein": 3.8,
-      "carbs": 43,
-      "fat": 2.6,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-regular-cajun-rice"
-    },
-    {
-      "brand": "KFC",
-      "name": "Regular Coleslaw",
-      "serving": "1 regular",
-      "kcal": 150,
-      "protein": 1.1,
-      "carbs": 6.1,
-      "fat": 13,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-regular-coleslaw"
-    },
-    {
-      "brand": "KFC",
-      "name": "Regular Creamy Mash",
-      "serving": "1 regular",
-      "kcal": 124,
-      "protein": 2.4,
-      "carbs": 20,
-      "fat": 3.4,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-regular-creamy-mash"
-    },
-    {
-      "brand": "KFC",
-      "name": "Regular Gravy",
-      "serving": "1 regular",
-      "kcal": 73,
-      "protein": 1.7,
-      "carbs": 8.4,
-      "fat": 3.5,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-regular-gravy"
-    },
-    {
-      "brand": "KFC",
-      "name": "Regular Popcorn Chicken",
-      "serving": "1 regular",
-      "kcal": 307,
-      "protein": 18,
-      "carbs": 18,
-      "fat": 18,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-regular-popcorn-chicken"
-    },
-    {
-      "brand": "KFC",
-      "name": "Regular Side Salad",
-      "serving": "1 regular",
-      "kcal": 56,
-      "protein": 0.8,
-      "carbs": 4.7,
-      "fat": 3.6,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-regular-side-salad"
-    },
-    {
-      "brand": "KFC",
-      "name": "Regular Signature Fries",
-      "serving": "1 regular",
-      "kcal": 261,
-      "protein": 3.1,
-      "carbs": 38,
-      "fat": 9.8,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-regular-signature-fries"
-    },
-    {
-      "brand": "KFC",
-      "name": "Supercharger Sub",
-      "serving": "1 sub",
-      "kcal": 664,
-      "protein": 36.8,
-      "carbs": 61,
-      "fat": 29.4,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-supercharger-sub"
-    },
-    {
-      "brand": "KFC",
-      "name": "Sweet Chilli Drip'd Bites",
-      "serving": "1 portion",
-      "kcal": 348,
-      "protein": 19.1,
-      "carbs": 36.8,
-      "fat": 13.5,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-sweet-chilli-dripd-bites"
-    },
-    {
-      "brand": "KFC",
-      "name": "Vegan Burger",
-      "serving": "1 burger",
-      "kcal": 396,
-      "protein": 15,
-      "carbs": 41,
-      "fat": 17,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-vegan-burger"
-    },
-    {
-      "brand": "KFC",
-      "name": "White Chocolate Cookie",
-      "serving": "1 cookie",
-      "kcal": 283,
-      "protein": 2.7,
-      "carbs": 36,
-      "fat": 14,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-white-chocolate-cookie"
-    },
-    {
-      "brand": "KFC",
-      "name": "Zinger Burger",
-      "serving": "1 burger",
-      "kcal": 468,
-      "protein": 23,
-      "carbs": 43,
-      "fat": 22,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-zinger-burger"
-    },
-    {
-      "brand": "KFC",
-      "name": "Zinger Ranch Rice Bowl",
-      "serving": "1 bowl",
-      "kcal": 543,
-      "protein": 23,
-      "carbs": 61.6,
-      "fat": 21.3,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-zinger-ranch-rice-bowl"
-    },
-    {
-      "brand": "KFC",
-      "name": "Zinger Stacker",
-      "serving": "1 burger",
-      "kcal": 813,
-      "protein": 45.1,
-      "carbs": 60.9,
-      "fat": 42.3,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-zinger-stacker"
-    },
-    {
-      "brand": "KFC",
-      "name": "Zinger Supercharger Tower Burger",
-      "serving": "1 burger",
-      "kcal": 652,
-      "protein": 26.2,
-      "carbs": 53.5,
-      "fat": 35.9,
-      "source": "KFC UK nutrition (official)",
-      "id": "kfc-zinger-supercharger-tower-burger"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "9 Chicken McNuggets",
-      "serving": "9 pieces",
-      "kcal": 391,
-      "protein": 22,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-9-chicken-mcnuggets"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Bacon & Egg McMuffin",
-      "serving": "1 muffin",
-      "kcal": 336,
-      "protein": 19,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-bacon-and-egg-mcmuffin"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Big Mac",
-      "serving": "1 burger",
-      "kcal": 509,
-      "protein": 27,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-big-mac"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Breakfast Wrap with Brown Sauce",
-      "serving": "1 wrap",
-      "kcal": 666,
-      "protein": 35,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-breakfast-wrap-with-brown-sauce"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Cheeseburger",
-      "serving": "1 burger",
-      "kcal": 303,
-      "protein": 15,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-cheeseburger"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Cheesy Bacon Flatbread",
-      "serving": "1 flatbread",
-      "kcal": 280,
-      "protein": 14,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-cheesy-bacon-flatbread"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Chicken Big Tasty with Bacon",
-      "serving": "1 burger",
-      "kcal": 652,
-      "protein": 34,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-chicken-big-tasty-with-bacon"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Chicken McNuggets (4 pieces)",
-      "serving": "4 pieces",
-      "kcal": 174,
-      "protein": 10,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-chicken-mcnuggets-4-pieces"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Crispy BBQ & Bacon Wrap",
-      "serving": "1 wrap",
-      "kcal": 477,
-      "protein": 23,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-crispy-bbq-and-bacon-wrap"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Crispy Sweet Chilli Chicken Wrap",
-      "serving": "1 wrap",
-      "kcal": 453,
-      "protein": 21,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-crispy-sweet-chilli-chicken-wrap"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Double Cheeseburger",
-      "serving": "1 burger",
-      "kcal": 452,
-      "protein": 25,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-double-cheeseburger"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Double Quarter Pounder with Cheese",
-      "serving": "1 burger",
-      "kcal": 749,
-      "protein": 48,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-double-quarter-pounder-with-cheese"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Double Sausage & Egg McMuffin",
-      "serving": "1 muffin",
-      "kcal": 552,
-      "protein": 36,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-double-sausage-and-egg-mcmuffin"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Egg McMuffin",
-      "serving": "1 muffin",
-      "kcal": 296,
-      "protein": 17,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-egg-mcmuffin"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Filet-O-Fish",
-      "serving": "1 burger",
-      "kcal": 316,
-      "protein": 14,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-filet-o-fish"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Flat White",
-      "serving": "1 regular",
-      "kcal": 86,
-      "protein": 6.3,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-flat-white"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Grilled BBQ & Bacon Wrap",
-      "serving": "1 wrap",
-      "kcal": 364,
-      "protein": 32,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-grilled-bbq-and-bacon-wrap"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Grilled Chicken & Bacon Salad",
-      "serving": "1 salad",
-      "kcal": 245,
-      "protein": 26,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-grilled-chicken-and-bacon-salad"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Grilled Sweet Chilli Chicken Wrap",
-      "serving": "1 wrap",
-      "kcal": 340,
-      "protein": 29,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-grilled-sweet-chilli-chicken-wrap"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Hamburger",
-      "serving": "1 burger",
-      "kcal": 255,
-      "protein": 13,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-hamburger"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Hash Brown",
-      "serving": "1 hash brown",
-      "kcal": 127,
-      "protein": 1.4,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-hash-brown"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Hot Honey McCrispy",
-      "serving": "1 burger",
-      "kcal": 624,
-      "protein": 36,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-hot-honey-mccrispy"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Large Fries",
-      "serving": "1 large",
-      "kcal": 444,
-      "protein": 5,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-large-fries"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Latte Large",
-      "serving": "1 large",
-      "kcal": 197,
-      "protein": 14,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-latte-large"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Latte Regular",
-      "serving": "1 regular",
-      "kcal": 145,
-      "protein": 11,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-latte-regular"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Mayo Chicken",
-      "serving": "1 burger",
-      "kcal": 282,
-      "protein": 12,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-mayo-chicken"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "McChicken Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 371,
-      "protein": 17,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-mcchicken-sandwich"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "McCrispy",
-      "serving": "1 burger",
-      "kcal": 484,
-      "protein": 26,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-mccrispy"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "McPlant",
-      "serving": "1 burger",
-      "kcal": 426,
-      "protein": 19,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-mcplant"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Medium Fries",
-      "serving": "1 medium",
-      "kcal": 337,
-      "protein": 4,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-medium-fries"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Porridge",
-      "serving": "1 pot",
-      "kcal": 154,
-      "protein": 5,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-porridge"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Quarter Pounder with Cheese",
-      "serving": "1 burger",
-      "kcal": 514,
-      "protein": 30,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-quarter-pounder-with-cheese"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Regular Americano",
-      "serving": "1 regular",
-      "kcal": 6,
-      "protein": 0.4,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-regular-americano"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Regular Cappuccino",
-      "serving": "1 regular",
-      "kcal": 97,
-      "protein": 6,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-regular-cappuccino"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Regular Hot Chocolate",
-      "serving": "1 regular",
-      "kcal": 173,
-      "protein": 4,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-regular-hot-chocolate"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Regular Mango & Pineapple Smoothie",
-      "serving": "1 regular",
-      "kcal": 200,
-      "protein": 1,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-regular-mango-and-pineapple-smoothie"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Sausage & Egg McMuffin",
-      "serving": "1 muffin",
-      "kcal": 424,
-      "protein": 25,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-sausage-and-egg-mcmuffin"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Shaker Side Salad",
-      "serving": "1 side",
-      "kcal": 58,
-      "protein": 1.2,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-shaker-side-salad"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Small Fries",
-      "serving": "1 small",
-      "kcal": 237,
-      "protein": 2.3,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-small-fries"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Smarties McFlurry",
-      "serving": "1 McFlurry",
-      "kcal": 273,
-      "protein": 5.2,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-smarties-mcflurry"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Spicy McCrispy",
-      "serving": "1 burger",
-      "kcal": 486,
-      "protein": 26,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-spicy-mccrispy"
-    },
-    {
-      "brand": "McDonald's",
-      "name": "Triple Chocolate Cookie",
-      "serving": "1 cookie",
-      "kcal": 320,
-      "protein": 3.9,
-      "carbs": null,
-      "fat": null,
-      "source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
-      "id": "mcdonalds-triple-chocolate-cookie"
-    },
-    {
-      "id": "nandos-1-2-avocado",
-      "brand": "Nando's",
-      "name": "1/2 Avocado",
-      "serving": "1 portion",
-      "kcal": 149.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-1-2-chicken",
-      "brand": "Nando's",
-      "name": "1/2 Chicken",
-      "serving": "1 portion",
-      "kcal": 579.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-1-4-chicken",
-      "brand": "Nando's",
-      "name": "1/4 Chicken",
-      "serving": "1 portion",
-      "kcal": 289.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-10-chicken-wings",
-      "brand": "Nando's",
-      "name": "10 Chicken Wings",
-      "serving": "serves 2-3",
-      "kcal": 786.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-10-extra-saucy-wings",
-      "brand": "Nando's",
-      "name": "10 Extra Saucy Wings",
-      "serving": "serves 2-3",
-      "kcal": 958.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-2-boneless-chicken-thighs",
-      "brand": "Nando's",
-      "name": "2 Boneless Chicken Thighs",
-      "serving": "1 portion",
-      "kcal": 353.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-3-chicken-wings",
-      "brand": "Nando's",
-      "name": "3 Chicken Wings",
-      "serving": "1 portion",
-      "kcal": 236.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-3-extra-saucy-wings",
-      "brand": "Nando's",
-      "name": "3 Extra Saucy Wings",
-      "serving": "1 portion",
-      "kcal": 299.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-4-boneless-chicken-thighs",
-      "brand": "Nando's",
-      "name": "4 Boneless Chicken Thighs",
-      "serving": "1 portion",
-      "kcal": 706.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-5-chicken-wings",
-      "brand": "Nando's",
-      "name": "5 Chicken Wings",
-      "serving": "1 portion",
-      "kcal": 393.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-5-extra-saucy-wings",
-      "brand": "Nando's",
-      "name": "5 Extra Saucy Wings",
-      "serving": "1 portion",
-      "kcal": 513.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-beanie-burger",
-      "brand": "Nando's",
-      "name": "Beanie Burger",
-      "serving": "1 portion",
-      "kcal": 562.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-beanie-patty",
-      "brand": "Nando's",
-      "name": "Beanie Patty",
-      "serving": "1 portion",
-      "kcal": 261.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-beanie-pitta",
-      "brand": "Nando's",
-      "name": "Beanie Pitta",
-      "serving": "1 portion",
-      "kcal": 632.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-beanie-wrap",
-      "brand": "Nando's",
-      "name": "Beanie Wrap",
-      "serving": "1 portion",
-      "kcal": 644.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-butterfly-burger",
-      "brand": "Nando's",
-      "name": "Butterfly Burger",
-      "serving": "1 portion",
-      "kcal": 651.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-caesar-salad",
-      "brand": "Nando's",
-      "name": "Caesar Salad",
-      "serving": "1 portion",
-      "kcal": 477.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-charred-corn",
-      "brand": "Nando's",
-      "name": "Charred Corn",
-      "serving": "1 portion",
-      "kcal": 255.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-cheddar-cheese",
-      "brand": "Nando's",
-      "name": "Cheddar Cheese",
-      "serving": "1 portion",
-      "kcal": 79.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-cheesy-garlic-pitta",
-      "brand": "Nando's",
-      "name": "Cheesy Garlic Pitta",
-      "serving": "serves 2",
-      "kcal": 597.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-chicken-breast",
-      "brand": "Nando's",
-      "name": "Chicken Breast",
-      "serving": "1 portion",
-      "kcal": 138.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-chicken-butterfly",
-      "brand": "Nando's",
-      "name": "Chicken Butterfly",
-      "serving": "1 portion",
-      "kcal": 332.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-chicken-chorizo",
-      "brand": "Nando's",
-      "name": "Chicken Chorizo",
-      "serving": "serves 2",
-      "kcal": 340.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-chicken-livers-rustic-portuguese-roll",
-      "brand": "Nando's",
-      "name": "Chicken Livers & Rustic Portuguese Roll",
-      "serving": "1 portion",
-      "kcal": 653.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-chilli-jam",
-      "brand": "Nando's",
-      "name": "Chilli Jam",
-      "serving": "1 portion",
-      "kcal": 61.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-chips",
-      "brand": "Nando's",
-      "name": "Chips",
-      "serving": "1 portion",
-      "kcal": 248.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-choc-a-lot-cake",
-      "brand": "Nando's",
-      "name": "Choc-A-Lot Cake",
-      "serving": "1 portion",
-      "kcal": 425.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-cloudy-lemonade",
-      "brand": "Nando's",
-      "name": "Cloudy Lemonade",
-      "serving": "1 portion",
-      "kcal": 51.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-coca-cola-classic",
-      "brand": "Nando's",
-      "name": "Coca-Cola Classic",
-      "serving": "1 portion",
-      "kcal": 126.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-coleslaw",
-      "brand": "Nando's",
-      "name": "Coleslaw",
-      "serving": "1 portion",
-      "kcal": 233.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-corn-on-the-cob",
-      "brand": "Nando's",
-      "name": "Corn on the Cob",
-      "serving": "1 portion",
-      "kcal": 46.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-creamy-mash",
-      "brand": "Nando's",
-      "name": "Creamy Mash",
-      "serving": "1 portion",
-      "kcal": 308.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-double-chicken-burger",
-      "brand": "Nando's",
-      "name": "Double Chicken Burger",
-      "serving": "1 portion",
-      "kcal": 586.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-double-chicken-pitta",
-      "brand": "Nando's",
-      "name": "Double Chicken Pitta",
-      "serving": "1 portion",
-      "kcal": 691.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-double-chicken-wrap",
-      "brand": "Nando's",
-      "name": "Double Chicken Wrap",
-      "serving": "1 portion",
-      "kcal": 742.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-fino-pitta",
-      "brand": "Nando's",
-      "name": "Fino Pitta",
-      "serving": "1 portion",
-      "kcal": 838.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-four-toffee-apple-pastel-de-natas",
-      "brand": "Nando's",
-      "name": "Four Toffee Apple Pastel de Natas",
-      "serving": "1 portion",
-      "kcal": 912.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-fully-loaded-chips",
-      "brand": "Nando's",
-      "name": "Fully Loaded Chips",
-      "serving": "serves 2-3",
-      "kcal": 1174.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-garlic-bread",
-      "brand": "Nando's",
-      "name": "Garlic Bread",
-      "serving": "1 portion",
-      "kcal": 372.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-garlic-churrasco-burger",
-      "brand": "Nando's",
-      "name": "Garlic Churrasco Burger",
-      "serving": "1 portion",
-      "kcal": 787.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-garlic-perinaise",
-      "brand": "Nando's",
-      "name": "Garlic PERinaise",
-      "serving": "1 portion",
-      "kcal": 176.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-gooey-caramel-cheesecake",
-      "brand": "Nando's",
-      "name": "Gooey Caramel Cheesecake",
-      "serving": "1 portion",
-      "kcal": 464.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-grilled-chicken-breast",
-      "brand": "Nando's",
-      "name": "Grilled Chicken Breast",
-      "serving": "1 portion",
-      "kcal": 138.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-grilled-chicken-burger",
-      "brand": "Nando's",
-      "name": "Grilled Chicken Burger",
-      "serving": "1 portion",
-      "kcal": 448.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-grilled-chicken-pitta",
-      "brand": "Nando's",
-      "name": "Grilled Chicken Pitta",
-      "serving": "1 portion",
-      "kcal": 508.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-grilled-chicken-wrap",
-      "brand": "Nando's",
-      "name": "Grilled Chicken Wrap",
-      "serving": "1 portion",
-      "kcal": 514.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-grilled-halloumi-cheese",
-      "brand": "Nando's",
-      "name": "Grilled Halloumi Cheese",
-      "serving": "1 portion",
-      "kcal": 267.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-grilled-pineapple",
-      "brand": "Nando's",
-      "name": "Grilled Pineapple",
-      "serving": "1 portion",
-      "kcal": 39.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-halloumi-sticks-chilli-jam",
-      "brand": "Nando's",
-      "name": "Halloumi Sticks & Chilli Jam",
-      "serving": "serves 2",
-      "kcal": 458.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-halloumi-sticks-peri-honey",
-      "brand": "Nando's",
-      "name": "Halloumi Sticks & PERi-Honey",
-      "serving": "serves 2",
-      "kcal": 526.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-hearty-bowl",
-      "brand": "Nando's",
-      "name": "Hearty Bowl",
-      "serving": "1 portion",
-      "kcal": 432.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-hearty-grains",
-      "brand": "Nando's",
-      "name": "Hearty Grains",
-      "serving": "1 portion",
-      "kcal": 245.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-herby-pickle-bowl",
-      "brand": "Nando's",
-      "name": "Herby Pickle Bowl",
-      "serving": "1 portion",
-      "kcal": 33.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-houmous-with-peri-peri-drizzle",
-      "brand": "Nando's",
-      "name": "Houmous with PERi-PERi Drizzle",
-      "serving": "serves 2-3",
-      "kcal": 792.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-irn-bru",
-      "brand": "Nando's",
-      "name": "Irn Bru",
-      "serving": "1 portion",
-      "kcal": 95.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-karma-drinks-gingerella",
-      "brand": "Nando's",
-      "name": "Karma Drinks Gingerella",
-      "serving": "1 portion",
-      "kcal": 60.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-little-pitta",
-      "brand": "Nando's",
-      "name": "Little Pitta",
-      "serving": "1 portion",
-      "kcal": 302.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-loaded-peri-mac",
-      "brand": "Nando's",
-      "name": "Loaded PERi-Mac",
-      "serving": "1 portion",
-      "kcal": 621.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-momo-elderflower-kombucha",
-      "brand": "Nando's",
-      "name": "MOMO Elderflower Kombucha",
-      "serving": "1 portion",
-      "kcal": 63.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-mac-cheese",
-      "brand": "Nando's",
-      "name": "Mac & Cheese",
-      "serving": "1 portion",
-      "kcal": 435.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-macho-peas",
-      "brand": "Nando's",
-      "name": "Macho Peas",
-      "serving": "1 portion",
-      "kcal": 155.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-mango-gelado",
-      "brand": "Nando's",
-      "name": "Mango Gelado",
-      "serving": "1 portion",
-      "kcal": 93.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-mediterranean-salad",
-      "brand": "Nando's",
-      "name": "Mediterranean Salad",
-      "serving": "1 portion",
-      "kcal": 350.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-nandino-burger",
-      "brand": "Nando's",
-      "name": "Nandino Burger",
-      "serving": "1 portion",
-      "kcal": 285.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-peri-chicken-gravy",
-      "brand": "Nando's",
-      "name": "PERi-Chicken Gravy",
-      "serving": "1 portion",
-      "kcal": 39.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-peri-honey",
-      "brand": "Nando's",
-      "name": "PERi-Honey",
-      "serving": "1 portion",
-      "kcal": 132.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-peri-mac-cheese",
-      "brand": "Nando's",
-      "name": "PERi-Mac & Cheese",
-      "serving": "1 portion",
-      "kcal": 494.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-peri-peri-drizzle",
-      "brand": "Nando's",
-      "name": "PERi-PERi Drizzle",
-      "serving": "1 portion",
-      "kcal": 97.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-peri-peri-nuts",
-      "brand": "Nando's",
-      "name": "PERi-PERi Nuts",
-      "serving": "serves 2-3",
-      "kcal": 793.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-peri-plant-fillet",
-      "brand": "Nando's",
-      "name": "PERi-Plant Fillet",
-      "serving": "1 portion",
-      "kcal": 100.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-peri-salted-chips",
-      "brand": "Nando's",
-      "name": "PERi-Salted Chips",
-      "serving": "1 portion",
-      "kcal": 498.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-perinaise",
-      "brand": "Nando's",
-      "name": "PERinaise",
-      "serving": "1 portion",
-      "kcal": 159.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-pip-organic-cloudy-apple-juice",
-      "brand": "Nando's",
-      "name": "Pip Organic Cloudy Apple Juice",
-      "serving": "1 portion",
-      "kcal": 77.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-pip-organic-pineapple-mango-smoothie",
-      "brand": "Nando's",
-      "name": "Pip Organic Pineapple & Mango Smoothie",
-      "serving": "1 portion",
-      "kcal": 95.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-portuguese-roll",
-      "brand": "Nando's",
-      "name": "Portuguese Roll",
-      "serving": "1 portion",
-      "kcal": 278.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-portuguese-tomato-salad",
-      "brand": "Nando's",
-      "name": "Portuguese Tomato Salad",
-      "serving": "1 portion",
-      "kcal": 136.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-rubro-berry-iced-tea",
-      "brand": "Nando's",
-      "name": "RUBRO Berry Iced Tea",
-      "serving": "1 portion",
-      "kcal": 51.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-rubro-lemon-iced-tea",
-      "brand": "Nando's",
-      "name": "RUBRO Lemon Iced Tea",
-      "serving": "1 portion",
-      "kcal": 51.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-rubro-peach-iced-tea",
-      "brand": "Nando's",
-      "name": "RUBRO Peach Iced Tea",
-      "serving": "1 portion",
-      "kcal": 51.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-rainbow-slaw",
-      "brand": "Nando's",
-      "name": "Rainbow Slaw",
-      "serving": "1 portion",
-      "kcal": 132.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-sol-bowl",
-      "brand": "Nando's",
-      "name": "Sol Bowl",
-      "serving": "1 portion",
-      "kcal": 583.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-spicy-mixed-olives",
-      "brand": "Nando's",
-      "name": "Spicy Mixed Olives",
-      "serving": "serves 2",
-      "kcal": 138.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-spicy-rice",
-      "brand": "Nando's",
-      "name": "Spicy Rice",
-      "serving": "1 portion",
-      "kcal": 123.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-spicy-rice-bowl",
-      "brand": "Nando's",
-      "name": "Spicy Rice Bowl",
-      "serving": "1 portion",
-      "kcal": 600.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-sunset-burger",
-      "brand": "Nando's",
-      "name": "Sunset Burger",
-      "serving": "1 portion",
-      "kcal": 723.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-sweet-potato-wedges",
-      "brand": "Nando's",
-      "name": "Sweet Potato Wedges",
-      "serving": "serves 2",
-      "kcal": 398.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-tenderstem-broccoli",
-      "brand": "Nando's",
-      "name": "Tenderstem® Broccoli",
-      "serving": "1 portion",
-      "kcal": 32.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-the-big-cheese",
-      "brand": "Nando's",
-      "name": "The Big Cheese",
-      "serving": "1 portion",
-      "kcal": 748.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-the-great-imitator-wrap",
-      "brand": "Nando's",
-      "name": "The Great Imitator Wrap",
-      "serving": "1 portion",
-      "kcal": 486.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-toasted-pitta",
-      "brand": "Nando's",
-      "name": "Toasted Pitta",
-      "serving": "1 portion",
-      "kcal": 246.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-toffee-apple-pastel-de-nata",
-      "brand": "Nando's",
-      "name": "Toffee Apple Pastel de Nata",
-      "serving": "1 portion",
-      "kcal": 228.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-tortilla-wrap",
-      "brand": "Nando's",
-      "name": "Tortilla Wrap",
-      "serving": "1 portion",
-      "kcal": 275.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-ultimate-chocolate-brownie",
-      "brand": "Nando's",
-      "name": "Ultimate Chocolate Brownie",
-      "serving": "1 portion",
-      "kcal": 635.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-whole-chicken",
-      "brand": "Nando's",
-      "name": "Whole Chicken",
-      "serving": "serves 2-3",
-      "kcal": 1159.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "id": "nandos-wing-roulette",
-      "brand": "Nando's",
-      "name": "Wing Roulette",
-      "serving": "serves 2-3",
-      "kcal": 893.0,
-      "source": "Nando's menu (official, nandos.co.uk)"
-    },
-    {
-      "brand": "Pret",
-      "name": "All Butter Croissant",
-      "serving": "1 croissant",
-      "kcal": 340,
-      "protein": 6,
-      "carbs": 34,
-      "fat": 20,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-all-butter-croissant"
-    },
-    {
-      "brand": "Pret",
-      "name": "Almond Croissant",
-      "serving": "1 croissant",
-      "kcal": 183,
-      "protein": 4,
-      "carbs": 17,
-      "fat": 11,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-almond-croissant"
-    },
-    {
-      "brand": "Pret",
-      "name": "BLT Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 493,
-      "protein": 21,
-      "carbs": 38,
-      "fat": 29,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-blt-sandwich"
-    },
-    {
-      "brand": "Pret",
-      "name": "Cappuccino",
-      "serving": "1 regular",
-      "kcal": 102,
-      "protein": 6,
-      "carbs": 7,
-      "fat": 6,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-cappuccino"
-    },
-    {
-      "brand": "Pret",
-      "name": "Chicken & Avocado Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 456,
-      "protein": 22,
-      "carbs": 40,
-      "fat": 24,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-chicken-and-avocado-sandwich"
-    },
-    {
-      "brand": "Pret",
-      "name": "Chicken Caesar Baguette",
-      "serving": "1 baguette",
-      "kcal": 517,
-      "protein": 25,
-      "carbs": 50,
-      "fat": 24,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-chicken-caesar-baguette"
-    },
-    {
-      "brand": "Pret",
-      "name": "Chicken Caesar Salad",
-      "serving": "1 salad",
-      "kcal": 319,
-      "protein": 25,
-      "carbs": 4,
-      "fat": 22,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-chicken-caesar-salad"
-    },
-    {
-      "brand": "Pret",
-      "name": "Egg Florentine Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 504,
-      "protein": 23,
-      "carbs": 40,
-      "fat": 28,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-egg-florentine-sandwich"
-    },
-    {
-      "brand": "Pret",
-      "name": "Egg Mayo Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 360,
-      "protein": 17,
-      "carbs": 37,
-      "fat": 16,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-egg-mayo-sandwich"
-    },
-    {
-      "brand": "Pret",
-      "name": "Fruit Salad",
-      "serving": "1 pot",
-      "kcal": 98,
-      "protein": 2,
-      "carbs": 22,
-      "fat": 1,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-fruit-salad"
-    },
-    {
-      "brand": "Pret",
-      "name": "Hot Chocolate",
-      "serving": "1 regular",
-      "kcal": 296,
-      "protein": 10,
-      "carbs": 38,
-      "fat": 12,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-hot-chocolate"
-    },
-    {
-      "brand": "Pret",
-      "name": "Latte",
-      "serving": "1 regular",
-      "kcal": 194,
-      "protein": 11,
-      "carbs": 13,
-      "fat": 11,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-latte"
-    },
-    {
-      "brand": "Pret",
-      "name": "Mocha",
-      "serving": "1 regular",
-      "kcal": 233,
-      "protein": 9,
-      "carbs": 25,
-      "fat": 11,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-mocha"
-    },
-    {
-      "brand": "Pret",
-      "name": "Posh Bacon Baguette",
-      "serving": "1 baguette",
-      "kcal": 579,
-      "protein": 31,
-      "carbs": 68,
-      "fat": 20,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-posh-bacon-baguette"
-    },
-    {
-      "brand": "Pret",
-      "name": "Posh Cheddar & Pickle Baguette",
-      "serving": "1 baguette",
-      "kcal": 779,
-      "protein": 30,
-      "carbs": 77,
-      "fat": 39,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-posh-cheddar-and-pickle-baguette"
-    },
-    {
-      "brand": "Pret",
-      "name": "Sausage Roll",
-      "serving": "1 roll",
-      "kcal": 482,
-      "protein": 19,
-      "carbs": 29,
-      "fat": 32,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-sausage-roll"
-    },
-    {
-      "brand": "Pret",
-      "name": "Super Club Sandwich",
-      "serving": "1 sandwich",
-      "kcal": 542,
-      "protein": 32,
-      "carbs": 47,
-      "fat": 25,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-super-club-sandwich"
-    },
-    {
-      "brand": "Pret",
-      "name": "Tuna Baguette",
-      "serving": "1 baguette",
-      "kcal": 474,
-      "protein": 20,
-      "carbs": 48,
-      "fat": 22,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-tuna-baguette"
-    },
-    {
-      "brand": "Pret",
-      "name": "Tuna Nicoise Salad",
-      "serving": "1 salad",
-      "kcal": 381,
-      "protein": 24,
-      "carbs": 11,
-      "fat": 27,
-      "source": "Pret nutrition (Pret published values)",
-      "id": "pret-tuna-nicoise-salad"
-    }
-  ]
+"version": 1,
+"note": "Chain menus for the places Sam actually eats. Figures are per portion as the chain publishes them; macro columns are null where the chain doesn't publish that value, never 0, so a day's totals can't be quietly wrong. Pizza GoGo publishes ONLY calories (no macros) and publishes them PER SLICE - the whole-pizza figures here are per-slice x slices, where slice counts are 6/8/10 for the 10/12/15 inch sizes, taken from the chain's own product pages. XL is per slice only because its diameter and slice count are not published.",
+"items": [
+{
+"brand": "Costa",
+"name": "All Day Breakfast Wrap",
+"serving": "1 wrap",
+"kcal": 604,
+"protein": 23,
+"carbs": 53,
+"fat": 33,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-all-day-breakfast-wrap"
+},
+{
+"brand": "Costa",
+"name": "Almond Croissant",
+"serving": "1 croissant",
+"kcal": 318,
+"protein": 7.9,
+"carbs": 35,
+"fat": 16,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-almond-croissant"
+},
+{
+"brand": "Costa",
+"name": "Americano",
+"serving": "1 medium",
+"kcal": 18,
+"protein": 1.2,
+"carbs": 3,
+"fat": 0.2,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-americano"
+},
+{
+"brand": "Costa",
+"name": "BLT Sandwich",
+"serving": "1 sandwich",
+"kcal": 419,
+"protein": 21,
+"carbs": 45,
+"fat": 16,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-blt-sandwich"
+},
+{
+"brand": "Costa",
+"name": "Blueberry Muffin",
+"serving": "1 muffin",
+"kcal": 403,
+"protein": 4.8,
+"carbs": 53,
+"fat": 19,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-blueberry-muffin"
+},
+{
+"brand": "Costa",
+"name": "Cappuccino",
+"serving": "1 medium",
+"kcal": 190,
+"protein": 9.6,
+"carbs": 16,
+"fat": 10,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-cappuccino"
+},
+{
+"brand": "Costa",
+"name": "Chai Latte",
+"serving": "1 medium",
+"kcal": 276,
+"protein": 11,
+"carbs": 28,
+"fat": 13,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-chai-latte"
+},
+{
+"brand": "Costa",
+"name": "Chicken Gyros Style Flatbread",
+"serving": "1 flatbread",
+"kcal": 339,
+"protein": 20,
+"carbs": 43,
+"fat": 9.4,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-chicken-gyros-style-flatbread"
+},
+{
+"brand": "Costa",
+"name": "Chicken Salad Sandwich",
+"serving": "1 sandwich",
+"kcal": 386,
+"protein": 20,
+"carbs": 40,
+"fat": 13,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-chicken-salad-sandwich"
+},
+{
+"brand": "Costa",
+"name": "Cinnamon Bun",
+"serving": "1 bun",
+"kcal": 447,
+"protein": 7.2,
+"carbs": 64.6,
+"fat": 17.2,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-cinnamon-bun"
+},
+{
+"brand": "Costa",
+"name": "Croissant",
+"serving": "1 croissant",
+"kcal": 246,
+"protein": 5.4,
+"carbs": 25,
+"fat": 15,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-croissant"
+},
+{
+"brand": "Costa",
+"name": "Egg & Mushroom Bap",
+"serving": "1 bap",
+"kcal": 339,
+"protein": 12,
+"carbs": 46,
+"fat": 11,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-egg-and-mushroom-bap"
+},
+{
+"brand": "Costa",
+"name": "Flat White",
+"serving": "1 regular",
+"kcal": 164,
+"protein": 8.4,
+"carbs": 12,
+"fat": 9.2,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-flat-white"
+},
+{
+"brand": "Costa",
+"name": "Free Range Egg Mayo Sandwich",
+"serving": "1 sandwich",
+"kcal": 400,
+"protein": 15,
+"carbs": 46,
+"fat": 16,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-free-range-egg-mayo-sandwich"
+},
+{
+"brand": "Costa",
+"name": "Greek Style Yogurt with Mixed Berry Compote",
+"serving": "1 pot",
+"kcal": 249,
+"protein": 9.8,
+"carbs": 36,
+"fat": 6.9,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-greek-style-yogurt-with-mixed-berry-compote"
+},
+{
+"brand": "Costa",
+"name": "Ham & Cheese Toastie",
+"serving": "1 toastie",
+"kcal": 356,
+"protein": 19,
+"carbs": 44,
+"fat": 11,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-ham-and-cheese-toastie"
+},
+{
+"brand": "Costa",
+"name": "Heinz Beanz & Cheese Toastie",
+"serving": "1 toastie",
+"kcal": 321,
+"protein": 14,
+"carbs": 46,
+"fat": 7.6,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-heinz-beanz-and-cheese-toastie"
+},
+{
+"brand": "Costa",
+"name": "Hot Chocolate",
+"serving": "1 medium",
+"kcal": 305,
+"protein": 11,
+"carbs": 36,
+"fat": 12,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-hot-chocolate"
+},
+{
+"brand": "Costa",
+"name": "Iced Latte",
+"serving": "1 medium",
+"kcal": 167,
+"protein": 8.5,
+"carbs": 12,
+"fat": 9.3,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-iced-latte"
+},
+{
+"brand": "Costa",
+"name": "Latte",
+"serving": "1 medium",
+"kcal": 204,
+"protein": 10,
+"carbs": 15,
+"fat": 12,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-latte"
+},
+{
+"brand": "Costa",
+"name": "Lemon Drizzle Loaf Cake",
+"serving": "1 slice",
+"kcal": 402,
+"protein": 4.8,
+"carbs": 53.3,
+"fat": 18.7,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-lemon-drizzle-loaf-cake"
+},
+{
+"brand": "Costa",
+"name": "Matcha Latte",
+"serving": "1 medium",
+"kcal": 207,
+"protein": 11,
+"carbs": 15,
+"fat": 12,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-matcha-latte"
+},
+{
+"brand": "Costa",
+"name": "Mature Cheddar & Roasted Tomato Toastie",
+"serving": "1 toastie",
+"kcal": 430,
+"protein": 19,
+"carbs": 46,
+"fat": 18,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-mature-cheddar-and-roasted-tomato-toastie"
+},
+{
+"brand": "Costa",
+"name": "Millionaire's Shortbread",
+"serving": "1 piece",
+"kcal": 279,
+"protein": 1.5,
+"carbs": 36,
+"fat": 14,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-millionaires-shortbread"
+},
+{
+"brand": "Costa",
+"name": "Mocha",
+"serving": "1 medium",
+"kcal": 329,
+"protein": 12,
+"carbs": 41,
+"fat": 12,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-mocha"
+},
+{
+"brand": "Costa",
+"name": "Mozzarella & Tomato Panini",
+"serving": "1 panini",
+"kcal": 493,
+"protein": 21,
+"carbs": 54,
+"fat": 21,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-mozzarella-and-tomato-panini"
+},
+{
+"brand": "Costa",
+"name": "Oaty Flapjack",
+"serving": "1 flapjack",
+"kcal": 256,
+"protein": 3,
+"carbs": 34,
+"fat": 11,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-oaty-flapjack"
+},
+{
+"brand": "Costa",
+"name": "Pain aux Raisins",
+"serving": "1 pain",
+"kcal": 324,
+"protein": 6.5,
+"carbs": 42,
+"fat": 14,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-pain-aux-raisins"
+},
+{
+"brand": "Costa",
+"name": "Pork & Apple Sausage Roll",
+"serving": "1 roll",
+"kcal": 384,
+"protein": 13,
+"carbs": 28,
+"fat": 23,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-pork-and-apple-sausage-roll"
+},
+{
+"brand": "Costa",
+"name": "Pork Sausage Bap",
+"serving": "1 bap",
+"kcal": 515,
+"protein": 18,
+"carbs": 45,
+"fat": 29,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-pork-sausage-bap"
+},
+{
+"brand": "Costa",
+"name": "Prawn Mayo Sandwich",
+"serving": "1 sandwich",
+"kcal": 280,
+"protein": 19,
+"carbs": 36,
+"fat": 5.8,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-prawn-mayo-sandwich"
+},
+{
+"brand": "Costa",
+"name": "Salted Caramel Brownie",
+"serving": "1 brownie",
+"kcal": 352,
+"protein": 3.8,
+"carbs": 39,
+"fat": 20,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-salted-caramel-brownie"
+},
+{
+"brand": "Costa",
+"name": "Smoked Bacon Bap",
+"serving": "1 bap",
+"kcal": 343,
+"protein": 18,
+"carbs": 41,
+"fat": 12,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-smoked-bacon-bap"
+},
+{
+"brand": "Costa",
+"name": "Tuna Melt Panini",
+"serving": "1 panini",
+"kcal": 462,
+"protein": 26,
+"carbs": 51,
+"fat": 16,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-tuna-melt-panini"
+},
+{
+"brand": "Costa",
+"name": "Wiltshire Ham & Mature Cheddar Toastie",
+"serving": "1 toastie",
+"kcal": 393,
+"protein": 22,
+"carbs": 44,
+"fat": 13,
+"source": "Costa Coffee nutrition (official)",
+"id": "costa-wiltshire-ham-and-mature-cheddar-toastie"
+},
+{
+"brand": "Greggs",
+"name": "All Butter Croissant",
+"serving": "1 croissant",
+"kcal": 292,
+"protein": 7.1,
+"carbs": 35,
+"fat": 13,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-all-butter-croissant"
+},
+{
+"brand": "Greggs",
+"name": "All Day Breakfast Baguette",
+"serving": "1 baguette",
+"kcal": 535,
+"protein": 27,
+"carbs": 65,
+"fat": 18,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-all-day-breakfast-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Americano Regular",
+"serving": "1 regular",
+"kcal": 11,
+"protein": 0.6,
+"carbs": 1.7,
+"fat": 0,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-americano-regular"
+},
+{
+"brand": "Greggs",
+"name": "Apple & Cinnamon Porridge",
+"serving": "1 pot",
+"kcal": 232,
+"protein": 8,
+"carbs": 37,
+"fat": 4.4,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-apple-and-cinnamon-porridge"
+},
+{
+"brand": "Greggs",
+"name": "BLT",
+"serving": "1 sandwich",
+"kcal": 406,
+"protein": 19,
+"carbs": 45,
+"fat": 16,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-blt"
+},
+{
+"brand": "Greggs",
+"name": "Bacon & Lorne Breakfast Baguette",
+"serving": "1 baguette",
+"kcal": 607,
+"protein": 33,
+"carbs": 66,
+"fat": 22,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-bacon-and-lorne-breakfast-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Bacon & Omelette Breakfast Roll",
+"serving": "1 roll",
+"kcal": 363,
+"protein": 22,
+"carbs": 34,
+"fat": 15,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-bacon-and-omelette-breakfast-roll"
+},
+{
+"brand": "Greggs",
+"name": "Bacon & Sausage Breakfast Roll",
+"serving": "1 roll",
+"kcal": 405,
+"protein": 22,
+"carbs": 39,
+"fat": 17,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-bacon-and-sausage-breakfast-roll"
+},
+{
+"brand": "Greggs",
+"name": "Bacon Breakfast Baguette",
+"serving": "1 baguette",
+"kcal": 462,
+"protein": 26,
+"carbs": 56,
+"fat": 14,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-bacon-breakfast-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Bacon Breakfast Roll",
+"serving": "1 roll",
+"kcal": 321,
+"protein": 19,
+"carbs": 33,
+"fat": 12,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-bacon-breakfast-roll"
+},
+{
+"brand": "Greggs",
+"name": "Big Breakfast Wrap",
+"serving": "1 wrap",
+"kcal": 607,
+"protein": 24,
+"carbs": 67,
+"fat": 26,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-big-breakfast-wrap"
+},
+{
+"brand": "Greggs",
+"name": "Cappuccino Large",
+"serving": "1 large",
+"kcal": 114,
+"protein": 8.2,
+"carbs": 13,
+"fat": 3.3,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-cappuccino-large"
+},
+{
+"brand": "Greggs",
+"name": "Cappuccino Regular",
+"serving": "1 regular",
+"kcal": 94,
+"protein": 6.6,
+"carbs": 12,
+"fat": 2.2,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-cappuccino-regular"
+},
+{
+"brand": "Greggs",
+"name": "Caramel Latte Regular",
+"serving": "1 regular",
+"kcal": 204,
+"protein": 8,
+"carbs": 26,
+"fat": 7.3,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-caramel-latte-regular"
+},
+{
+"brand": "Greggs",
+"name": "Cheese & Onion Bake",
+"serving": "1 bake",
+"kcal": 436,
+"protein": 8.6,
+"carbs": 33,
+"fat": 30,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-cheese-and-onion-bake"
+},
+{
+"brand": "Greggs",
+"name": "Cheese & Onion Roll",
+"serving": "1 roll",
+"kcal": 359,
+"protein": 15,
+"carbs": 42,
+"fat": 13,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-cheese-and-onion-roll"
+},
+{
+"brand": "Greggs",
+"name": "Cheese Sandwich",
+"serving": "1 sandwich",
+"kcal": 308,
+"protein": 14,
+"carbs": 36,
+"fat": 11,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-cheese-sandwich"
+},
+{
+"brand": "Greggs",
+"name": "Chicken Bake",
+"serving": "1 bake",
+"kcal": 426,
+"protein": 13,
+"carbs": 32,
+"fat": 27,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-chicken-bake"
+},
+{
+"brand": "Greggs",
+"name": "Chicken and Cheese Baguette",
+"serving": "1 baguette",
+"kcal": 618,
+"protein": 31,
+"carbs": 82,
+"fat": 18,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-chicken-and-cheese-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Corned Beef Bake",
+"serving": "1 bake",
+"kcal": 417,
+"protein": 11,
+"carbs": 32,
+"fat": 27,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-corned-beef-bake"
+},
+{
+"brand": "Greggs",
+"name": "Crispy Chicken Bites (6 pieces)",
+"serving": "6 pieces",
+"kcal": 256,
+"protein": 19,
+"carbs": 19,
+"fat": 11,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-crispy-chicken-bites-6-pieces"
+},
+{
+"brand": "Greggs",
+"name": "Double-Up Mayo Crispy Chicken Burger",
+"serving": "1 burger",
+"kcal": 873,
+"protein": 56,
+"carbs": 99,
+"fat": 27,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-double-up-mayo-crispy-chicken-burger"
+},
+{
+"brand": "Greggs",
+"name": "Egg Mayonnaise Sandwich",
+"serving": "1 sandwich",
+"kcal": 317,
+"protein": 15,
+"carbs": 39,
+"fat": 10,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-egg-mayonnaise-sandwich"
+},
+{
+"brand": "Greggs",
+"name": "Flat White",
+"serving": "1 regular",
+"kcal": 71,
+"protein": 5.3,
+"carbs": 8.7,
+"fat": 1.8,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-flat-white"
+},
+{
+"brand": "Greggs",
+"name": "Fruit Scones",
+"serving": "1 scone",
+"kcal": 299,
+"protein": 6.3,
+"carbs": 48,
+"fat": 8.6,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-fruit-scones"
+},
+{
+"brand": "Greggs",
+"name": "Glazed Ring Doughnut",
+"serving": "1 doughnut",
+"kcal": 201,
+"protein": 1.9,
+"carbs": 35,
+"fat": 5.8,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-glazed-ring-doughnut"
+},
+{
+"brand": "Greggs",
+"name": "Ham & Cheese Baguette",
+"serving": "1 baguette",
+"kcal": 482,
+"protein": 27,
+"carbs": 57,
+"fat": 15,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-ham-and-cheese-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Ham Sandwich",
+"serving": "1 sandwich",
+"kcal": 258,
+"protein": 15,
+"carbs": 37,
+"fat": 4.9,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-ham-sandwich"
+},
+{
+"brand": "Greggs",
+"name": "Hash Browns",
+"serving": "1 portion",
+"kcal": 154,
+"protein": 1.1,
+"carbs": 22,
+"fat": 6.3,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-hash-browns"
+},
+{
+"brand": "Greggs",
+"name": "Hot & Spicy Chicken Wrap",
+"serving": "1 wrap",
+"kcal": 537,
+"protein": 21,
+"carbs": 75,
+"fat": 16,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-hot-and-spicy-chicken-wrap"
+},
+{
+"brand": "Greggs",
+"name": "Hot Chocolate Regular",
+"serving": "1 regular",
+"kcal": 219,
+"protein": 6.7,
+"carbs": 36,
+"fat": 5.2,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-hot-chocolate-regular"
+},
+{
+"brand": "Greggs",
+"name": "Jam Doughnut",
+"serving": "1 doughnut",
+"kcal": 236,
+"protein": 4,
+"carbs": 37,
+"fat": 7.6,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-jam-doughnut"
+},
+{
+"brand": "Greggs",
+"name": "Latte Large",
+"serving": "1 large",
+"kcal": 133,
+"protein": 9.9,
+"carbs": 14,
+"fat": 3.8,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-latte-large"
+},
+{
+"brand": "Greggs",
+"name": "Latte Regular",
+"serving": "1 regular",
+"kcal": 114,
+"protein": 7.8,
+"carbs": 13,
+"fat": 3.3,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-latte-regular"
+},
+{
+"brand": "Greggs",
+"name": "Lorne Breakfast Roll",
+"serving": "1 roll",
+"kcal": 369,
+"protein": 17,
+"carbs": 42,
+"fat": 14,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-lorne-breakfast-roll"
+},
+{
+"brand": "Greggs",
+"name": "Mac & Cheese",
+"serving": "1 pot",
+"kcal": 616,
+"protein": 27,
+"carbs": 45,
+"fat": 36,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-mac-and-cheese"
+},
+{
+"brand": "Greggs",
+"name": "Mayo Chicken Wrap",
+"serving": "1 wrap",
+"kcal": 533,
+"protein": 21,
+"carbs": 63,
+"fat": 20,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-mayo-chicken-wrap"
+},
+{
+"brand": "Greggs",
+"name": "Mayo Crispy Chicken Burger",
+"serving": "1 burger",
+"kcal": 566,
+"protein": 31,
+"carbs": 68,
+"fat": 18,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-mayo-crispy-chicken-burger"
+},
+{
+"brand": "Greggs",
+"name": "Mexican Chicken Baguette",
+"serving": "1 baguette",
+"kcal": 492,
+"protein": 28,
+"carbs": 73,
+"fat": 8.7,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-mexican-chicken-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Mocha Regular",
+"serving": "1 regular",
+"kcal": 233,
+"protein": 7.1,
+"carbs": 39,
+"fat": 5.3,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-mocha-regular"
+},
+{
+"brand": "Greggs",
+"name": "Overnight Oats with Seeds & Dried Fruit",
+"serving": "1 pot",
+"kcal": 285,
+"protein": 12,
+"carbs": 41,
+"fat": 7.4,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-overnight-oats-with-seeds-and-dried-fruit"
+},
+{
+"brand": "Greggs",
+"name": "Pain au Chocolat",
+"serving": "1 pain au chocolat",
+"kcal": 299,
+"protein": 6.6,
+"carbs": 35,
+"fat": 14,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-pain-au-chocolat"
+},
+{
+"brand": "Greggs",
+"name": "Roast Chicken & Bacon Club Baguette",
+"serving": "1 baguette",
+"kcal": 457,
+"protein": 24,
+"carbs": 62,
+"fat": 12,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-roast-chicken-and-bacon-club-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Roast Chicken Mayonnaise Baguette",
+"serving": "1 baguette",
+"kcal": 458,
+"protein": 24,
+"carbs": 62,
+"fat": 12,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-roast-chicken-mayonnaise-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Roast Chicken Salad",
+"serving": "1 salad",
+"kcal": 349,
+"protein": 19,
+"carbs": 45,
+"fat": 9.5,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-roast-chicken-salad"
+},
+{
+"brand": "Greggs",
+"name": "Sausage Breakfast Baguette",
+"serving": "1 baguette",
+"kcal": 543,
+"protein": 24,
+"carbs": 67,
+"fat": 19,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-sausage-breakfast-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Sausage Breakfast Roll",
+"serving": "1 roll",
+"kcal": 377,
+"protein": 17,
+"carbs": 42,
+"fat": 15,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-sausage-breakfast-roll"
+},
+{
+"brand": "Greggs",
+"name": "Sausage Roll",
+"serving": "1 roll",
+"kcal": 348,
+"protein": 9.2,
+"carbs": 24,
+"fat": 24,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-sausage-roll"
+},
+{
+"brand": "Greggs",
+"name": "Sausage, Bean & Cheese Melt",
+"serving": "1 melt",
+"kcal": 456,
+"protein": 11,
+"carbs": 37,
+"fat": 28,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-sausage-bean-and-cheese-melt"
+},
+{
+"brand": "Greggs",
+"name": "Savoury Mince Pie",
+"serving": "1 pie",
+"kcal": 860,
+"protein": 11,
+"carbs": 61,
+"fat": 56,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-savoury-mince-pie"
+},
+{
+"brand": "Greggs",
+"name": "Side Salad",
+"serving": "1 side",
+"kcal": 16,
+"protein": 1.1,
+"carbs": 1.7,
+"fat": 0,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-side-salad"
+},
+{
+"brand": "Greggs",
+"name": "Southern Fried Chicken Baguette",
+"serving": "1 baguette",
+"kcal": 557,
+"protein": 25,
+"carbs": 83,
+"fat": 13,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-southern-fried-chicken-baguette"
+},
+{
+"brand": "Greggs",
+"name": "Southern Fried Chicken Goujons",
+"serving": "1 portion",
+"kcal": 400,
+"protein": 27,
+"carbs": 32,
+"fat": 18,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-southern-fried-chicken-goujons"
+},
+{
+"brand": "Greggs",
+"name": "Southern Fried Potato Wedges",
+"serving": "1 portion",
+"kcal": 279,
+"protein": 4.1,
+"carbs": 42,
+"fat": 9.6,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-southern-fried-potato-wedges"
+},
+{
+"brand": "Greggs",
+"name": "Spicy Crispy Chicken Burger",
+"serving": "1 burger",
+"kcal": 571,
+"protein": 31,
+"carbs": 67,
+"fat": 19,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-spicy-crispy-chicken-burger"
+},
+{
+"brand": "Greggs",
+"name": "Steak Bake",
+"serving": "1 bake",
+"kcal": 428,
+"protein": 15,
+"carbs": 30,
+"fat": 27,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-steak-bake"
+},
+{
+"brand": "Greggs",
+"name": "Sweet Chilli Chicken Wrap",
+"serving": "1 wrap",
+"kcal": 503,
+"protein": 21,
+"carbs": 68,
+"fat": 15,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-sweet-chilli-chicken-wrap"
+},
+{
+"brand": "Greggs",
+"name": "Tandoori Chicken",
+"serving": "1 portion",
+"kcal": 350,
+"protein": 18,
+"carbs": 47,
+"fat": 8.9,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-tandoori-chicken"
+},
+{
+"brand": "Greggs",
+"name": "Tandoori Chicken Baguette",
+"serving": "1 baguette",
+"kcal": 459,
+"protein": 25,
+"carbs": 65,
+"fat": 11,
+"source": "Greggs nutrition (official, Apr 2026)",
+"id": "greggs-tandoori-chicken-baguette"
+},
+{
+"brand": "KFC",
+"name": "BBQ Fillet Tower Burger",
+"serving": "1 burger",
+"kcal": 612,
+"protein": 32.1,
+"carbs": 57,
+"fat": 27.2,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-bbq-fillet-tower-burger"
+},
+{
+"brand": "KFC",
+"name": "BBQ Mini Wrap",
+"serving": "1 wrap",
+"kcal": 294,
+"protein": 17.6,
+"carbs": 30.9,
+"fat": 10.8,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-bbq-mini-wrap"
+},
+{
+"brand": "KFC",
+"name": "Corn Cob (1 pc)",
+"serving": "1 cob",
+"kcal": 57,
+"protein": 2.2,
+"carbs": 8.1,
+"fat": 1.3,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-corn-cob-1-pc"
+},
+{
+"brand": "KFC",
+"name": "Dirty Loaded Fries",
+"serving": "1 portion",
+"kcal": 485,
+"protein": 12,
+"carbs": 53,
+"fat": 24,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-dirty-loaded-fries"
+},
+{
+"brand": "KFC",
+"name": "Fillet Burger",
+"serving": "1 burger",
+"kcal": 463,
+"protein": 28.8,
+"carbs": 43,
+"fat": 18.7,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-fillet-burger"
+},
+{
+"brand": "KFC",
+"name": "Fillet Tower Burger",
+"serving": "1 burger",
+"kcal": 604,
+"protein": 32.1,
+"carbs": 55.5,
+"fat": 27,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-fillet-tower-burger"
+},
+{
+"brand": "KFC",
+"name": "Flamin' Mini Wrap",
+"serving": "1 wrap",
+"kcal": 325,
+"protein": 17.6,
+"carbs": 28.5,
+"fat": 15.3,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-flamin-mini-wrap"
+},
+{
+"brand": "KFC",
+"name": "Garlic Parmesan Loaded Fries",
+"serving": "1 portion",
+"kcal": 535,
+"protein": 11.8,
+"carbs": 49.5,
+"fat": 31.1,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-garlic-parmesan-loaded-fries"
+},
+{
+"brand": "KFC",
+"name": "Garlic Parmesan Sub",
+"serving": "1 sub",
+"kcal": 668,
+"protein": 36.8,
+"carbs": 60.2,
+"fat": 30.2,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-garlic-parmesan-sub"
+},
+{
+"brand": "KFC",
+"name": "Kansas BBQ Drip'd Bites",
+"serving": "1 portion",
+"kcal": 301,
+"protein": 15.8,
+"carbs": 34.7,
+"fat": 10.8,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-kansas-bbq-dripd-bites"
+},
+{
+"brand": "KFC",
+"name": "Large Popcorn Chicken",
+"serving": "1 large",
+"kcal": 478,
+"protein": 28,
+"carbs": 28,
+"fat": 28,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-large-popcorn-chicken"
+},
+{
+"brand": "KFC",
+"name": "Large Signature Fries",
+"serving": "1 large",
+"kcal": 372,
+"protein": 4.4,
+"carbs": 54,
+"fat": 14,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-large-signature-fries"
+},
+{
+"brand": "KFC",
+"name": "Mini Fillet",
+"serving": "1 fillet",
+"kcal": 125,
+"protein": 13.1,
+"carbs": 5.8,
+"fat": 5.4,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-mini-fillet"
+},
+{
+"brand": "KFC",
+"name": "Mini Fillet Burger",
+"serving": "1 burger",
+"kcal": 277,
+"protein": 18,
+"carbs": 28,
+"fat": 10,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-mini-fillet-burger"
+},
+{
+"brand": "KFC",
+"name": "Original Ranch Rice Bowl",
+"serving": "1 bowl",
+"kcal": 558,
+"protein": 28.8,
+"carbs": 62.8,
+"fat": 19.7,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-original-ranch-rice-bowl"
+},
+{
+"brand": "KFC",
+"name": "Regular Beans",
+"serving": "1 regular",
+"kcal": 93,
+"protein": 4.7,
+"carbs": 15,
+"fat": 0.6,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-regular-beans"
+},
+{
+"brand": "KFC",
+"name": "Regular Cajun Rice",
+"serving": "1 regular",
+"kcal": 217,
+"protein": 3.8,
+"carbs": 43,
+"fat": 2.6,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-regular-cajun-rice"
+},
+{
+"brand": "KFC",
+"name": "Regular Coleslaw",
+"serving": "1 regular",
+"kcal": 150,
+"protein": 1.1,
+"carbs": 6.1,
+"fat": 13,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-regular-coleslaw"
+},
+{
+"brand": "KFC",
+"name": "Regular Creamy Mash",
+"serving": "1 regular",
+"kcal": 124,
+"protein": 2.4,
+"carbs": 20,
+"fat": 3.4,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-regular-creamy-mash"
+},
+{
+"brand": "KFC",
+"name": "Regular Gravy",
+"serving": "1 regular",
+"kcal": 73,
+"protein": 1.7,
+"carbs": 8.4,
+"fat": 3.5,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-regular-gravy"
+},
+{
+"brand": "KFC",
+"name": "Regular Popcorn Chicken",
+"serving": "1 regular",
+"kcal": 307,
+"protein": 18,
+"carbs": 18,
+"fat": 18,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-regular-popcorn-chicken"
+},
+{
+"brand": "KFC",
+"name": "Regular Side Salad",
+"serving": "1 regular",
+"kcal": 56,
+"protein": 0.8,
+"carbs": 4.7,
+"fat": 3.6,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-regular-side-salad"
+},
+{
+"brand": "KFC",
+"name": "Regular Signature Fries",
+"serving": "1 regular",
+"kcal": 261,
+"protein": 3.1,
+"carbs": 38,
+"fat": 9.8,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-regular-signature-fries"
+},
+{
+"brand": "KFC",
+"name": "Supercharger Sub",
+"serving": "1 sub",
+"kcal": 664,
+"protein": 36.8,
+"carbs": 61,
+"fat": 29.4,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-supercharger-sub"
+},
+{
+"brand": "KFC",
+"name": "Sweet Chilli Drip'd Bites",
+"serving": "1 portion",
+"kcal": 348,
+"protein": 19.1,
+"carbs": 36.8,
+"fat": 13.5,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-sweet-chilli-dripd-bites"
+},
+{
+"brand": "KFC",
+"name": "Vegan Burger",
+"serving": "1 burger",
+"kcal": 396,
+"protein": 15,
+"carbs": 41,
+"fat": 17,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-vegan-burger"
+},
+{
+"brand": "KFC",
+"name": "White Chocolate Cookie",
+"serving": "1 cookie",
+"kcal": 283,
+"protein": 2.7,
+"carbs": 36,
+"fat": 14,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-white-chocolate-cookie"
+},
+{
+"brand": "KFC",
+"name": "Zinger Burger",
+"serving": "1 burger",
+"kcal": 468,
+"protein": 23,
+"carbs": 43,
+"fat": 22,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-zinger-burger"
+},
+{
+"brand": "KFC",
+"name": "Zinger Ranch Rice Bowl",
+"serving": "1 bowl",
+"kcal": 543,
+"protein": 23,
+"carbs": 61.6,
+"fat": 21.3,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-zinger-ranch-rice-bowl"
+},
+{
+"brand": "KFC",
+"name": "Zinger Stacker",
+"serving": "1 burger",
+"kcal": 813,
+"protein": 45.1,
+"carbs": 60.9,
+"fat": 42.3,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-zinger-stacker"
+},
+{
+"brand": "KFC",
+"name": "Zinger Supercharger Tower Burger",
+"serving": "1 burger",
+"kcal": 652,
+"protein": 26.2,
+"carbs": 53.5,
+"fat": 35.9,
+"source": "KFC UK nutrition (official)",
+"id": "kfc-zinger-supercharger-tower-burger"
+},
+{
+"brand": "McDonald's",
+"name": "9 Chicken McNuggets",
+"serving": "9 pieces",
+"kcal": 391,
+"protein": 22,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-9-chicken-mcnuggets"
+},
+{
+"brand": "McDonald's",
+"name": "Bacon & Egg McMuffin",
+"serving": "1 muffin",
+"kcal": 336,
+"protein": 19,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-bacon-and-egg-mcmuffin"
+},
+{
+"brand": "McDonald's",
+"name": "Big Mac",
+"serving": "1 burger",
+"kcal": 509,
+"protein": 27,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-big-mac"
+},
+{
+"brand": "McDonald's",
+"name": "Breakfast Wrap with Brown Sauce",
+"serving": "1 wrap",
+"kcal": 666,
+"protein": 35,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-breakfast-wrap-with-brown-sauce"
+},
+{
+"brand": "McDonald's",
+"name": "Cheeseburger",
+"serving": "1 burger",
+"kcal": 303,
+"protein": 15,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-cheeseburger"
+},
+{
+"brand": "McDonald's",
+"name": "Cheesy Bacon Flatbread",
+"serving": "1 flatbread",
+"kcal": 280,
+"protein": 14,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-cheesy-bacon-flatbread"
+},
+{
+"brand": "McDonald's",
+"name": "Chicken Big Tasty with Bacon",
+"serving": "1 burger",
+"kcal": 652,
+"protein": 34,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-chicken-big-tasty-with-bacon"
+},
+{
+"brand": "McDonald's",
+"name": "Chicken McNuggets (4 pieces)",
+"serving": "4 pieces",
+"kcal": 174,
+"protein": 10,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-chicken-mcnuggets-4-pieces"
+},
+{
+"brand": "McDonald's",
+"name": "Crispy BBQ & Bacon Wrap",
+"serving": "1 wrap",
+"kcal": 477,
+"protein": 23,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-crispy-bbq-and-bacon-wrap"
+},
+{
+"brand": "McDonald's",
+"name": "Crispy Sweet Chilli Chicken Wrap",
+"serving": "1 wrap",
+"kcal": 453,
+"protein": 21,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-crispy-sweet-chilli-chicken-wrap"
+},
+{
+"brand": "McDonald's",
+"name": "Double Cheeseburger",
+"serving": "1 burger",
+"kcal": 452,
+"protein": 25,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-double-cheeseburger"
+},
+{
+"brand": "McDonald's",
+"name": "Double Quarter Pounder with Cheese",
+"serving": "1 burger",
+"kcal": 749,
+"protein": 48,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-double-quarter-pounder-with-cheese"
+},
+{
+"brand": "McDonald's",
+"name": "Double Sausage & Egg McMuffin",
+"serving": "1 muffin",
+"kcal": 552,
+"protein": 36,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-double-sausage-and-egg-mcmuffin"
+},
+{
+"brand": "McDonald's",
+"name": "Egg McMuffin",
+"serving": "1 muffin",
+"kcal": 296,
+"protein": 17,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-egg-mcmuffin"
+},
+{
+"brand": "McDonald's",
+"name": "Filet-O-Fish",
+"serving": "1 burger",
+"kcal": 316,
+"protein": 14,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-filet-o-fish"
+},
+{
+"brand": "McDonald's",
+"name": "Flat White",
+"serving": "1 regular",
+"kcal": 86,
+"protein": 6.3,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-flat-white"
+},
+{
+"brand": "McDonald's",
+"name": "Grilled BBQ & Bacon Wrap",
+"serving": "1 wrap",
+"kcal": 364,
+"protein": 32,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-grilled-bbq-and-bacon-wrap"
+},
+{
+"brand": "McDonald's",
+"name": "Grilled Chicken & Bacon Salad",
+"serving": "1 salad",
+"kcal": 245,
+"protein": 26,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-grilled-chicken-and-bacon-salad"
+},
+{
+"brand": "McDonald's",
+"name": "Grilled Sweet Chilli Chicken Wrap",
+"serving": "1 wrap",
+"kcal": 340,
+"protein": 29,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-grilled-sweet-chilli-chicken-wrap"
+},
+{
+"brand": "McDonald's",
+"name": "Hamburger",
+"serving": "1 burger",
+"kcal": 255,
+"protein": 13,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-hamburger"
+},
+{
+"brand": "McDonald's",
+"name": "Hash Brown",
+"serving": "1 hash brown",
+"kcal": 127,
+"protein": 1.4,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-hash-brown"
+},
+{
+"brand": "McDonald's",
+"name": "Hot Honey McCrispy",
+"serving": "1 burger",
+"kcal": 624,
+"protein": 36,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-hot-honey-mccrispy"
+},
+{
+"brand": "McDonald's",
+"name": "Large Fries",
+"serving": "1 large",
+"kcal": 444,
+"protein": 5,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-large-fries"
+},
+{
+"brand": "McDonald's",
+"name": "Latte Large",
+"serving": "1 large",
+"kcal": 197,
+"protein": 14,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-latte-large"
+},
+{
+"brand": "McDonald's",
+"name": "Latte Regular",
+"serving": "1 regular",
+"kcal": 145,
+"protein": 11,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-latte-regular"
+},
+{
+"brand": "McDonald's",
+"name": "Mayo Chicken",
+"serving": "1 burger",
+"kcal": 282,
+"protein": 12,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-mayo-chicken"
+},
+{
+"brand": "McDonald's",
+"name": "McChicken Sandwich",
+"serving": "1 sandwich",
+"kcal": 371,
+"protein": 17,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-mcchicken-sandwich"
+},
+{
+"brand": "McDonald's",
+"name": "McCrispy",
+"serving": "1 burger",
+"kcal": 484,
+"protein": 26,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-mccrispy"
+},
+{
+"brand": "McDonald's",
+"name": "McPlant",
+"serving": "1 burger",
+"kcal": 426,
+"protein": 19,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-mcplant"
+},
+{
+"brand": "McDonald's",
+"name": "Medium Fries",
+"serving": "1 medium",
+"kcal": 337,
+"protein": 4,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-medium-fries"
+},
+{
+"brand": "McDonald's",
+"name": "Porridge",
+"serving": "1 pot",
+"kcal": 154,
+"protein": 5,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-porridge"
+},
+{
+"brand": "McDonald's",
+"name": "Quarter Pounder with Cheese",
+"serving": "1 burger",
+"kcal": 514,
+"protein": 30,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-quarter-pounder-with-cheese"
+},
+{
+"brand": "McDonald's",
+"name": "Regular Americano",
+"serving": "1 regular",
+"kcal": 6,
+"protein": 0.4,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-regular-americano"
+},
+{
+"brand": "McDonald's",
+"name": "Regular Cappuccino",
+"serving": "1 regular",
+"kcal": 97,
+"protein": 6,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-regular-cappuccino"
+},
+{
+"brand": "McDonald's",
+"name": "Regular Hot Chocolate",
+"serving": "1 regular",
+"kcal": 173,
+"protein": 4,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-regular-hot-chocolate"
+},
+{
+"brand": "McDonald's",
+"name": "Regular Mango & Pineapple Smoothie",
+"serving": "1 regular",
+"kcal": 200,
+"protein": 1,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-regular-mango-and-pineapple-smoothie"
+},
+{
+"brand": "McDonald's",
+"name": "Sausage & Egg McMuffin",
+"serving": "1 muffin",
+"kcal": 424,
+"protein": 25,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-sausage-and-egg-mcmuffin"
+},
+{
+"brand": "McDonald's",
+"name": "Shaker Side Salad",
+"serving": "1 side",
+"kcal": 58,
+"protein": 1.2,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-shaker-side-salad"
+},
+{
+"brand": "McDonald's",
+"name": "Small Fries",
+"serving": "1 small",
+"kcal": 237,
+"protein": 2.3,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-small-fries"
+},
+{
+"brand": "McDonald's",
+"name": "Smarties McFlurry",
+"serving": "1 McFlurry",
+"kcal": 273,
+"protein": 5.2,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-smarties-mcflurry"
+},
+{
+"brand": "McDonald's",
+"name": "Spicy McCrispy",
+"serving": "1 burger",
+"kcal": 486,
+"protein": 26,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-spicy-mccrispy"
+},
+{
+"brand": "McDonald's",
+"name": "Triple Chocolate Cookie",
+"serving": "1 cookie",
+"kcal": 320,
+"protein": 3.9,
+"carbs": null,
+"fat": null,
+"source": "McDonald's UK nutrition (official; fat/carbs not stated in source)",
+"id": "mcdonalds-triple-chocolate-cookie"
+},
+{
+"id": "nandos-1-2-avocado",
+"brand": "Nando's",
+"name": "1/2 Avocado",
+"serving": "1 portion",
+"kcal": 149.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-1-2-chicken",
+"brand": "Nando's",
+"name": "1/2 Chicken",
+"serving": "1 portion",
+"kcal": 579.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-1-4-chicken",
+"brand": "Nando's",
+"name": "1/4 Chicken",
+"serving": "1 portion",
+"kcal": 289.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-10-chicken-wings",
+"brand": "Nando's",
+"name": "10 Chicken Wings",
+"serving": "serves 2-3",
+"kcal": 786.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-10-extra-saucy-wings",
+"brand": "Nando's",
+"name": "10 Extra Saucy Wings",
+"serving": "serves 2-3",
+"kcal": 958.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-2-boneless-chicken-thighs",
+"brand": "Nando's",
+"name": "2 Boneless Chicken Thighs",
+"serving": "1 portion",
+"kcal": 353.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-3-chicken-wings",
+"brand": "Nando's",
+"name": "3 Chicken Wings",
+"serving": "1 portion",
+"kcal": 236.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-3-extra-saucy-wings",
+"brand": "Nando's",
+"name": "3 Extra Saucy Wings",
+"serving": "1 portion",
+"kcal": 299.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-4-boneless-chicken-thighs",
+"brand": "Nando's",
+"name": "4 Boneless Chicken Thighs",
+"serving": "1 portion",
+"kcal": 706.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-5-chicken-wings",
+"brand": "Nando's",
+"name": "5 Chicken Wings",
+"serving": "1 portion",
+"kcal": 393.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-5-extra-saucy-wings",
+"brand": "Nando's",
+"name": "5 Extra Saucy Wings",
+"serving": "1 portion",
+"kcal": 513.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-beanie-burger",
+"brand": "Nando's",
+"name": "Beanie Burger",
+"serving": "1 portion",
+"kcal": 562.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-beanie-patty",
+"brand": "Nando's",
+"name": "Beanie Patty",
+"serving": "1 portion",
+"kcal": 261.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-beanie-pitta",
+"brand": "Nando's",
+"name": "Beanie Pitta",
+"serving": "1 portion",
+"kcal": 632.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-beanie-wrap",
+"brand": "Nando's",
+"name": "Beanie Wrap",
+"serving": "1 portion",
+"kcal": 644.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-butterfly-burger",
+"brand": "Nando's",
+"name": "Butterfly Burger",
+"serving": "1 portion",
+"kcal": 651.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-caesar-salad",
+"brand": "Nando's",
+"name": "Caesar Salad",
+"serving": "1 portion",
+"kcal": 477.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-charred-corn",
+"brand": "Nando's",
+"name": "Charred Corn",
+"serving": "1 portion",
+"kcal": 255.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-cheddar-cheese",
+"brand": "Nando's",
+"name": "Cheddar Cheese",
+"serving": "1 portion",
+"kcal": 79.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-cheesy-garlic-pitta",
+"brand": "Nando's",
+"name": "Cheesy Garlic Pitta",
+"serving": "serves 2",
+"kcal": 597.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-chicken-breast",
+"brand": "Nando's",
+"name": "Chicken Breast",
+"serving": "1 portion",
+"kcal": 138.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-chicken-butterfly",
+"brand": "Nando's",
+"name": "Chicken Butterfly",
+"serving": "1 portion",
+"kcal": 332.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-chicken-chorizo",
+"brand": "Nando's",
+"name": "Chicken Chorizo",
+"serving": "serves 2",
+"kcal": 340.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-chicken-livers-rustic-portuguese-roll",
+"brand": "Nando's",
+"name": "Chicken Livers & Rustic Portuguese Roll",
+"serving": "1 portion",
+"kcal": 653.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-chilli-jam",
+"brand": "Nando's",
+"name": "Chilli Jam",
+"serving": "1 portion",
+"kcal": 61.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-chips",
+"brand": "Nando's",
+"name": "Chips",
+"serving": "1 portion",
+"kcal": 248.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-choc-a-lot-cake",
+"brand": "Nando's",
+"name": "Choc-A-Lot Cake",
+"serving": "1 portion",
+"kcal": 425.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-cloudy-lemonade",
+"brand": "Nando's",
+"name": "Cloudy Lemonade",
+"serving": "1 portion",
+"kcal": 51.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-coca-cola-classic",
+"brand": "Nando's",
+"name": "Coca-Cola Classic",
+"serving": "1 portion",
+"kcal": 126.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-coleslaw",
+"brand": "Nando's",
+"name": "Coleslaw",
+"serving": "1 portion",
+"kcal": 233.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-corn-on-the-cob",
+"brand": "Nando's",
+"name": "Corn on the Cob",
+"serving": "1 portion",
+"kcal": 46.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-creamy-mash",
+"brand": "Nando's",
+"name": "Creamy Mash",
+"serving": "1 portion",
+"kcal": 308.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-double-chicken-burger",
+"brand": "Nando's",
+"name": "Double Chicken Burger",
+"serving": "1 portion",
+"kcal": 586.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-double-chicken-pitta",
+"brand": "Nando's",
+"name": "Double Chicken Pitta",
+"serving": "1 portion",
+"kcal": 691.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-double-chicken-wrap",
+"brand": "Nando's",
+"name": "Double Chicken Wrap",
+"serving": "1 portion",
+"kcal": 742.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-fino-pitta",
+"brand": "Nando's",
+"name": "Fino Pitta",
+"serving": "1 portion",
+"kcal": 838.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-four-toffee-apple-pastel-de-natas",
+"brand": "Nando's",
+"name": "Four Toffee Apple Pastel de Natas",
+"serving": "1 portion",
+"kcal": 912.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-fully-loaded-chips",
+"brand": "Nando's",
+"name": "Fully Loaded Chips",
+"serving": "serves 2-3",
+"kcal": 1174.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-garlic-bread",
+"brand": "Nando's",
+"name": "Garlic Bread",
+"serving": "1 portion",
+"kcal": 372.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-garlic-churrasco-burger",
+"brand": "Nando's",
+"name": "Garlic Churrasco Burger",
+"serving": "1 portion",
+"kcal": 787.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-garlic-perinaise",
+"brand": "Nando's",
+"name": "Garlic PERinaise",
+"serving": "1 portion",
+"kcal": 176.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-gooey-caramel-cheesecake",
+"brand": "Nando's",
+"name": "Gooey Caramel Cheesecake",
+"serving": "1 portion",
+"kcal": 464.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-grilled-chicken-breast",
+"brand": "Nando's",
+"name": "Grilled Chicken Breast",
+"serving": "1 portion",
+"kcal": 138.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-grilled-chicken-burger",
+"brand": "Nando's",
+"name": "Grilled Chicken Burger",
+"serving": "1 portion",
+"kcal": 448.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-grilled-chicken-pitta",
+"brand": "Nando's",
+"name": "Grilled Chicken Pitta",
+"serving": "1 portion",
+"kcal": 508.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-grilled-chicken-wrap",
+"brand": "Nando's",
+"name": "Grilled Chicken Wrap",
+"serving": "1 portion",
+"kcal": 514.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-grilled-halloumi-cheese",
+"brand": "Nando's",
+"name": "Grilled Halloumi Cheese",
+"serving": "1 portion",
+"kcal": 267.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-grilled-pineapple",
+"brand": "Nando's",
+"name": "Grilled Pineapple",
+"serving": "1 portion",
+"kcal": 39.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-halloumi-sticks-chilli-jam",
+"brand": "Nando's",
+"name": "Halloumi Sticks & Chilli Jam",
+"serving": "serves 2",
+"kcal": 458.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-halloumi-sticks-peri-honey",
+"brand": "Nando's",
+"name": "Halloumi Sticks & PERi-Honey",
+"serving": "serves 2",
+"kcal": 526.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-hearty-bowl",
+"brand": "Nando's",
+"name": "Hearty Bowl",
+"serving": "1 portion",
+"kcal": 432.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-hearty-grains",
+"brand": "Nando's",
+"name": "Hearty Grains",
+"serving": "1 portion",
+"kcal": 245.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-herby-pickle-bowl",
+"brand": "Nando's",
+"name": "Herby Pickle Bowl",
+"serving": "1 portion",
+"kcal": 33.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-houmous-with-peri-peri-drizzle",
+"brand": "Nando's",
+"name": "Houmous with PERi-PERi Drizzle",
+"serving": "serves 2-3",
+"kcal": 792.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-irn-bru",
+"brand": "Nando's",
+"name": "Irn Bru",
+"serving": "1 portion",
+"kcal": 95.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-karma-drinks-gingerella",
+"brand": "Nando's",
+"name": "Karma Drinks Gingerella",
+"serving": "1 portion",
+"kcal": 60.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-little-pitta",
+"brand": "Nando's",
+"name": "Little Pitta",
+"serving": "1 portion",
+"kcal": 302.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-loaded-peri-mac",
+"brand": "Nando's",
+"name": "Loaded PERi-Mac",
+"serving": "1 portion",
+"kcal": 621.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-momo-elderflower-kombucha",
+"brand": "Nando's",
+"name": "MOMO Elderflower Kombucha",
+"serving": "1 portion",
+"kcal": 63.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-mac-cheese",
+"brand": "Nando's",
+"name": "Mac & Cheese",
+"serving": "1 portion",
+"kcal": 435.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-macho-peas",
+"brand": "Nando's",
+"name": "Macho Peas",
+"serving": "1 portion",
+"kcal": 155.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-mango-gelado",
+"brand": "Nando's",
+"name": "Mango Gelado",
+"serving": "1 portion",
+"kcal": 93.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-mediterranean-salad",
+"brand": "Nando's",
+"name": "Mediterranean Salad",
+"serving": "1 portion",
+"kcal": 350.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-nandino-burger",
+"brand": "Nando's",
+"name": "Nandino Burger",
+"serving": "1 portion",
+"kcal": 285.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-peri-chicken-gravy",
+"brand": "Nando's",
+"name": "PERi-Chicken Gravy",
+"serving": "1 portion",
+"kcal": 39.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-peri-honey",
+"brand": "Nando's",
+"name": "PERi-Honey",
+"serving": "1 portion",
+"kcal": 132.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-peri-mac-cheese",
+"brand": "Nando's",
+"name": "PERi-Mac & Cheese",
+"serving": "1 portion",
+"kcal": 494.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-peri-peri-drizzle",
+"brand": "Nando's",
+"name": "PERi-PERi Drizzle",
+"serving": "1 portion",
+"kcal": 97.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-peri-peri-nuts",
+"brand": "Nando's",
+"name": "PERi-PERi Nuts",
+"serving": "serves 2-3",
+"kcal": 793.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-peri-plant-fillet",
+"brand": "Nando's",
+"name": "PERi-Plant Fillet",
+"serving": "1 portion",
+"kcal": 100.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-peri-salted-chips",
+"brand": "Nando's",
+"name": "PERi-Salted Chips",
+"serving": "1 portion",
+"kcal": 498.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-perinaise",
+"brand": "Nando's",
+"name": "PERinaise",
+"serving": "1 portion",
+"kcal": 159.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-pip-organic-cloudy-apple-juice",
+"brand": "Nando's",
+"name": "Pip Organic Cloudy Apple Juice",
+"serving": "1 portion",
+"kcal": 77.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-pip-organic-pineapple-mango-smoothie",
+"brand": "Nando's",
+"name": "Pip Organic Pineapple & Mango Smoothie",
+"serving": "1 portion",
+"kcal": 95.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-portuguese-roll",
+"brand": "Nando's",
+"name": "Portuguese Roll",
+"serving": "1 portion",
+"kcal": 278.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-portuguese-tomato-salad",
+"brand": "Nando's",
+"name": "Portuguese Tomato Salad",
+"serving": "1 portion",
+"kcal": 136.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-rubro-berry-iced-tea",
+"brand": "Nando's",
+"name": "RUBRO Berry Iced Tea",
+"serving": "1 portion",
+"kcal": 51.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-rubro-lemon-iced-tea",
+"brand": "Nando's",
+"name": "RUBRO Lemon Iced Tea",
+"serving": "1 portion",
+"kcal": 51.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-rubro-peach-iced-tea",
+"brand": "Nando's",
+"name": "RUBRO Peach Iced Tea",
+"serving": "1 portion",
+"kcal": 51.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-rainbow-slaw",
+"brand": "Nando's",
+"name": "Rainbow Slaw",
+"serving": "1 portion",
+"kcal": 132.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-sol-bowl",
+"brand": "Nando's",
+"name": "Sol Bowl",
+"serving": "1 portion",
+"kcal": 583.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-spicy-mixed-olives",
+"brand": "Nando's",
+"name": "Spicy Mixed Olives",
+"serving": "serves 2",
+"kcal": 138.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-spicy-rice",
+"brand": "Nando's",
+"name": "Spicy Rice",
+"serving": "1 portion",
+"kcal": 123.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-spicy-rice-bowl",
+"brand": "Nando's",
+"name": "Spicy Rice Bowl",
+"serving": "1 portion",
+"kcal": 600.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-sunset-burger",
+"brand": "Nando's",
+"name": "Sunset Burger",
+"serving": "1 portion",
+"kcal": 723.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-sweet-potato-wedges",
+"brand": "Nando's",
+"name": "Sweet Potato Wedges",
+"serving": "serves 2",
+"kcal": 398.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-tenderstem-broccoli",
+"brand": "Nando's",
+"name": "Tenderstem® Broccoli",
+"serving": "1 portion",
+"kcal": 32.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-the-big-cheese",
+"brand": "Nando's",
+"name": "The Big Cheese",
+"serving": "1 portion",
+"kcal": 748.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-the-great-imitator-wrap",
+"brand": "Nando's",
+"name": "The Great Imitator Wrap",
+"serving": "1 portion",
+"kcal": 486.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-toasted-pitta",
+"brand": "Nando's",
+"name": "Toasted Pitta",
+"serving": "1 portion",
+"kcal": 246.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-toffee-apple-pastel-de-nata",
+"brand": "Nando's",
+"name": "Toffee Apple Pastel de Nata",
+"serving": "1 portion",
+"kcal": 228.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-tortilla-wrap",
+"brand": "Nando's",
+"name": "Tortilla Wrap",
+"serving": "1 portion",
+"kcal": 275.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-ultimate-chocolate-brownie",
+"brand": "Nando's",
+"name": "Ultimate Chocolate Brownie",
+"serving": "1 portion",
+"kcal": 635.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-whole-chicken",
+"brand": "Nando's",
+"name": "Whole Chicken",
+"serving": "serves 2-3",
+"kcal": 1159.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"id": "nandos-wing-roulette",
+"brand": "Nando's",
+"name": "Wing Roulette",
+"serving": "serves 2-3",
+"kcal": 893.0,
+"source": "Nando's menu (official, nandos.co.uk)"
+},
+{
+"brand": "Pret",
+"name": "All Butter Croissant",
+"serving": "1 croissant",
+"kcal": 340,
+"protein": 6,
+"carbs": 34,
+"fat": 20,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-all-butter-croissant"
+},
+{
+"brand": "Pret",
+"name": "Almond Croissant",
+"serving": "1 croissant",
+"kcal": 183,
+"protein": 4,
+"carbs": 17,
+"fat": 11,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-almond-croissant"
+},
+{
+"brand": "Pret",
+"name": "BLT Sandwich",
+"serving": "1 sandwich",
+"kcal": 493,
+"protein": 21,
+"carbs": 38,
+"fat": 29,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-blt-sandwich"
+},
+{
+"brand": "Pret",
+"name": "Cappuccino",
+"serving": "1 regular",
+"kcal": 102,
+"protein": 6,
+"carbs": 7,
+"fat": 6,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-cappuccino"
+},
+{
+"brand": "Pret",
+"name": "Chicken & Avocado Sandwich",
+"serving": "1 sandwich",
+"kcal": 456,
+"protein": 22,
+"carbs": 40,
+"fat": 24,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-chicken-and-avocado-sandwich"
+},
+{
+"brand": "Pret",
+"name": "Chicken Caesar Baguette",
+"serving": "1 baguette",
+"kcal": 517,
+"protein": 25,
+"carbs": 50,
+"fat": 24,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-chicken-caesar-baguette"
+},
+{
+"brand": "Pret",
+"name": "Chicken Caesar Salad",
+"serving": "1 salad",
+"kcal": 319,
+"protein": 25,
+"carbs": 4,
+"fat": 22,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-chicken-caesar-salad"
+},
+{
+"brand": "Pret",
+"name": "Egg Florentine Sandwich",
+"serving": "1 sandwich",
+"kcal": 504,
+"protein": 23,
+"carbs": 40,
+"fat": 28,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-egg-florentine-sandwich"
+},
+{
+"brand": "Pret",
+"name": "Egg Mayo Sandwich",
+"serving": "1 sandwich",
+"kcal": 360,
+"protein": 17,
+"carbs": 37,
+"fat": 16,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-egg-mayo-sandwich"
+},
+{
+"brand": "Pret",
+"name": "Fruit Salad",
+"serving": "1 pot",
+"kcal": 98,
+"protein": 2,
+"carbs": 22,
+"fat": 1,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-fruit-salad"
+},
+{
+"brand": "Pret",
+"name": "Hot Chocolate",
+"serving": "1 regular",
+"kcal": 296,
+"protein": 10,
+"carbs": 38,
+"fat": 12,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-hot-chocolate"
+},
+{
+"brand": "Pret",
+"name": "Latte",
+"serving": "1 regular",
+"kcal": 194,
+"protein": 11,
+"carbs": 13,
+"fat": 11,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-latte"
+},
+{
+"brand": "Pret",
+"name": "Mocha",
+"serving": "1 regular",
+"kcal": 233,
+"protein": 9,
+"carbs": 25,
+"fat": 11,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-mocha"
+},
+{
+"brand": "Pret",
+"name": "Posh Bacon Baguette",
+"serving": "1 baguette",
+"kcal": 579,
+"protein": 31,
+"carbs": 68,
+"fat": 20,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-posh-bacon-baguette"
+},
+{
+"brand": "Pret",
+"name": "Posh Cheddar & Pickle Baguette",
+"serving": "1 baguette",
+"kcal": 779,
+"protein": 30,
+"carbs": 77,
+"fat": 39,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-posh-cheddar-and-pickle-baguette"
+},
+{
+"brand": "Pret",
+"name": "Sausage Roll",
+"serving": "1 roll",
+"kcal": 482,
+"protein": 19,
+"carbs": 29,
+"fat": 32,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-sausage-roll"
+},
+{
+"brand": "Pret",
+"name": "Super Club Sandwich",
+"serving": "1 sandwich",
+"kcal": 542,
+"protein": 32,
+"carbs": 47,
+"fat": 25,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-super-club-sandwich"
+},
+{
+"brand": "Pret",
+"name": "Tuna Baguette",
+"serving": "1 baguette",
+"kcal": 474,
+"protein": 20,
+"carbs": 48,
+"fat": 22,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-tuna-baguette"
+},
+{
+"brand": "Pret",
+"name": "Tuna Nicoise Salad",
+"serving": "1 salad",
+"kcal": 381,
+"protein": 24,
+"carbs": 11,
+"fat": 27,
+"source": "Pret nutrition (Pret published values)",
+"id": "pret-tuna-nicoise-salad"
+},
+{
+"id": "pizzagogo-gogo-special-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Gogo Special - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1446.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-gogo-special-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Gogo Special - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1960.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-gogo-special-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Gogo Special - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2800.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-gogo-special-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Gogo Special - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 252.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-gogo-special-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Gogo Special - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 996.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-gogo-special-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Gogo Special - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1384.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-gogo-special-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Gogo Special - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1810.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-gogo-special-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Gogo Special - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 186.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-flaming-torch-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Flaming Torch - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1470.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-flaming-torch-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Flaming Torch - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1960.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-flaming-torch-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Flaming Torch - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2780.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-flaming-torch-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Flaming Torch - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 251.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-flaming-torch-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Flaming Torch - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1020.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-flaming-torch-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Flaming Torch - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1392.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-flaming-torch-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Flaming Torch - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1790.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-flaming-torch-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Flaming Torch - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 185.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-meatball-feast-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Meatball Feast - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1434.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meatball-feast-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Meatball Feast - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1920.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meatball-feast-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Meatball Feast - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2740.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meatball-feast-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Meatball Feast - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 246.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-meatball-feast-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Meatball Feast - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 984.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meatball-feast-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Meatball Feast - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1352.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meatball-feast-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Meatball Feast - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1750.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meatball-feast-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Meatball Feast - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 179.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-garlic-sizzler-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Garlic Sizzler - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1452.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-garlic-sizzler-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Garlic Sizzler - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 2000.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-garlic-sizzler-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Garlic Sizzler - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2870.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-garlic-sizzler-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Garlic Sizzler - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 262.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-garlic-sizzler-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Garlic Sizzler - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1002.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-garlic-sizzler-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Garlic Sizzler - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1432.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-garlic-sizzler-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Garlic Sizzler - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1880.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-garlic-sizzler-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Garlic Sizzler - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 197.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-alligator-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Alligator - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1626.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-alligator-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Alligator - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 2136.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-alligator-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Alligator - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 3010.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-alligator-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Alligator - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 269.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-alligator-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Alligator - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1176.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-alligator-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Alligator - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1568.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-alligator-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Alligator - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2010.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-alligator-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Alligator - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 205.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-double-pepperoni-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Double Pepperoni - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1386.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-double-pepperoni-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Double Pepperoni - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1896.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-double-pepperoni-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Double Pepperoni - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2730.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-double-pepperoni-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Double Pepperoni - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 254.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-double-pepperoni-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Double Pepperoni - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 936.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-double-pepperoni-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Double Pepperoni - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1320.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-double-pepperoni-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Double Pepperoni - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1740.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-double-pepperoni-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Double Pepperoni - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 188.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-vegetarian-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Vegetarian - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1122.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Vegetarian - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1496.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Vegetarian - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2210.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Vegetarian - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 200.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-vegetarian-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Vegetarian - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 672.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Vegetarian - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 928.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Vegetarian - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1210.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Vegetarian - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 125.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-american-hot-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "American Hot - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1254.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-american-hot-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "American Hot - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1680.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-american-hot-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "American Hot - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2440.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-american-hot-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "American Hot - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 220.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-american-hot-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "American Hot - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 804.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-american-hot-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "American Hot - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1112.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-american-hot-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "American Hot - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1450.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-american-hot-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "American Hot - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 149.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-bbq-original-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "BBQ Original - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1164.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-bbq-original-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "BBQ Original - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1544.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-bbq-original-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "BBQ Original - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2260.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-bbq-original-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "BBQ Original - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 204.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-bbq-original-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "BBQ Original - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 714.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-bbq-original-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "BBQ Original - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 976.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-bbq-original-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "BBQ Original - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1260.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-bbq-original-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "BBQ Original - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 130.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-meaty-one-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Meaty One - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1554.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meaty-one-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Meaty One - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 2112.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meaty-one-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Meaty One - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 3000.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meaty-one-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Meaty One - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 269.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-meaty-one-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Meaty One - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1104.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meaty-one-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Meaty One - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1536.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meaty-one-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Meaty One - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2000.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-meaty-one-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Meaty One - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 205.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-vegetarian-hot-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Vegetarian Hot - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1110.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-hot-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Vegetarian Hot - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1472.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-hot-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Vegetarian Hot - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2180.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-hot-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Vegetarian Hot - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 197.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-vegetarian-hot-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Vegetarian Hot - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 660.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-hot-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Vegetarian Hot - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 904.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-hot-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Vegetarian Hot - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1180.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-vegetarian-hot-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Vegetarian Hot - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 122.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-chicken-hot-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Chicken Hot - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1170.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-chicken-hot-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Chicken Hot - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1552.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-chicken-hot-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Chicken Hot - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2260.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-chicken-hot-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Chicken Hot - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 205.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-chicken-hot-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Chicken Hot - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 720.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-chicken-hot-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Chicken Hot - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 976.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-chicken-hot-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Chicken Hot - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1270.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-chicken-hot-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Chicken Hot - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 130.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-hawaiian-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Hawaiian - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1194.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-hawaiian-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Hawaiian - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1600.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-hawaiian-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Hawaiian - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2350.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-hawaiian-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Hawaiian - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 211.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-hawaiian-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Hawaiian - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 744.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-hawaiian-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Hawaiian - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1032.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-hawaiian-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Hawaiian - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1350.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-hawaiian-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Hawaiian - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 137.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-cheese-and-tomato-small-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Cheese & Tomato - Small Deep Pan",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 1116.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-cheese-and-tomato-medium-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Cheese & Tomato - Medium Deep Pan",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 1512.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-cheese-and-tomato-large-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Cheese & Tomato - Large Deep Pan",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 2240.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-cheese-and-tomato-xl-deep-pan",
+"brand": "Pizza GoGo",
+"name": "Cheese & Tomato - XL Deep Pan",
+"serving": "1 slice",
+"kcal": 198.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-cheese-and-tomato-small-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Cheese & Tomato - Small Thin Crust",
+"serving": "1 pizza, 10\" (6 slices)",
+"kcal": 666.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-cheese-and-tomato-medium-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Cheese & Tomato - Medium Thin Crust",
+"serving": "1 pizza, 12\" (8 slices)",
+"kcal": 936.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-cheese-and-tomato-large-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Cheese & Tomato - Large Thin Crust",
+"serving": "1 pizza, 15\" (10 slices)",
+"kcal": 1240.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-cheese-and-tomato-xl-thin-crust",
+"brand": "Pizza GoGo",
+"name": "Cheese & Tomato - XL Thin Crust",
+"serving": "1 slice",
+"kcal": 123.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); XL diameter and slice count not published, so this is per slice only"
+},
+{
+"id": "pizzagogo-stuffed-edge-cheese-small",
+"brand": "Pizza GoGo",
+"name": "Stuffed Edge Cheese - Small",
+"serving": "add on to 1 deep pan pizza, 10\" (6 slices)",
+"kcal": 300.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-stuffed-edge-cheese-medium",
+"brand": "Pizza GoGo",
+"name": "Stuffed Edge Cheese - Medium",
+"serving": "add on to 1 deep pan pizza, 12\" (8 slices)",
+"kcal": 368.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-stuffed-edge-cheese-large",
+"brand": "Pizza GoGo",
+"name": "Stuffed Edge Cheese - Large",
+"serving": "add on to 1 deep pan pizza, 15\" (10 slices)",
+"kcal": 470.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-stuffed-edge-hot-dog-small",
+"brand": "Pizza GoGo",
+"name": "Stuffed Edge Hot Dog - Small",
+"serving": "add on to 1 deep pan pizza, 10\" (6 slices)",
+"kcal": 426.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-stuffed-edge-hot-dog-medium",
+"brand": "Pizza GoGo",
+"name": "Stuffed Edge Hot Dog - Medium",
+"serving": "add on to 1 deep pan pizza, 12\" (8 slices)",
+"kcal": 528.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-stuffed-edge-hot-dog-large",
+"brand": "Pizza GoGo",
+"name": "Stuffed Edge Hot Dog - Large",
+"serving": "add on to 1 deep pan pizza, 15\" (10 slices)",
+"kcal": 620.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-side-potato-twisters-200g",
+"brand": "Pizza GoGo",
+"name": "Potato Twisters (200g)",
+"serving": "1 portion (sides serve 2)",
+"kcal": 378.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-side-potato-wedges-200g",
+"brand": "Pizza GoGo",
+"name": "Potato Wedges (200g)",
+"serving": "1 portion (sides serve 2)",
+"kcal": 318.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-side-chicken-bites-6",
+"brand": "Pizza GoGo",
+"name": "Chicken Bites (6)",
+"serving": "1 portion (sides serve 2)",
+"kcal": 250.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-side-cheesy-garlic-pizza-bread-7",
+"brand": "Pizza GoGo",
+"name": "Cheesy Garlic Pizza Bread (7\")",
+"serving": "1 portion (sides serve 2)",
+"kcal": 745.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-side-garlic-bread-with-cheese-4",
+"brand": "Pizza GoGo",
+"name": "Garlic Bread with Cheese (4)",
+"serving": "1 portion (sides serve 2)",
+"kcal": 439.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-side-garlic-bread-4",
+"brand": "Pizza GoGo",
+"name": "Garlic Bread (4)",
+"serving": "1 portion (sides serve 2)",
+"kcal": 326.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-starter-dragon-wings-6",
+"brand": "Pizza GoGo",
+"name": "Dragon Wings (6)",
+"serving": "1 portion (starters serve 2)",
+"kcal": 803.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-starter-bbq-wings-6",
+"brand": "Pizza GoGo",
+"name": "BBQ Wings (6)",
+"serving": "1 portion (starters serve 2)",
+"kcal": 418.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-starter-flaming-wings-6",
+"brand": "Pizza GoGo",
+"name": "Flaming Wings (6)",
+"serving": "1 portion (starters serve 2)",
+"kcal": 675.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-starter-breaded-mozzarella-sticks-6",
+"brand": "Pizza GoGo",
+"name": "Breaded Mozzarella Sticks (6)",
+"serving": "1 portion (starters serve 2)",
+"kcal": 504.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-starter-chicken-strips-5",
+"brand": "Pizza GoGo",
+"name": "Chicken Strips (5)",
+"serving": "1 portion (starters serve 2)",
+"kcal": 410.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-pasta-spaghetti-bolognese",
+"brand": "Pizza GoGo",
+"name": "Spaghetti Bolognese",
+"serving": "1 portion",
+"kcal": 1180.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-pasta-vegetable-lasagne",
+"brand": "Pizza GoGo",
+"name": "Vegetable Lasagne",
+"serving": "1 portion",
+"kcal": 545.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-pasta-meat-lasagne",
+"brand": "Pizza GoGo",
+"name": "Meat Lasagne",
+"serving": "1 portion",
+"kcal": 685.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-pasta-chicken-and-mushroom-pasta",
+"brand": "Pizza GoGo",
+"name": "Chicken & Mushroom Pasta",
+"serving": "1 portion",
+"kcal": 840.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-dip-garlic-and-herb",
+"brand": "Pizza GoGo",
+"name": "Garlic & Herb",
+"serving": "1 pot",
+"kcal": 177.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-dip-bbq",
+"brand": "Pizza GoGo",
+"name": "BBQ",
+"serving": "1 pot",
+"kcal": 51.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-dip-sour-cream-and-chive",
+"brand": "Pizza GoGo",
+"name": "Sour Cream & Chive",
+"serving": "1 pot",
+"kcal": 156.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-dip-honey-mustard",
+"brand": "Pizza GoGo",
+"name": "Honey Mustard",
+"serving": "1 pot",
+"kcal": 123.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-dip-hot-shot",
+"brand": "Pizza GoGo",
+"name": "Hot Shot",
+"serving": "1 pot",
+"kcal": 122.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-dessert-warm-gooey-cookies-4",
+"brand": "Pizza GoGo",
+"name": "Warm Gooey Cookies (4)",
+"serving": "1 portion (serves 1 to 2)",
+"kcal": 887.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-dessert-chockie-churros-4",
+"brand": "Pizza GoGo",
+"name": "Chockie Churros (4)",
+"serving": "1 portion (serves 1 to 2)",
+"kcal": 705.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-dessert-chocolate-pudding",
+"brand": "Pizza GoGo",
+"name": "Chocolate Pudding",
+"serving": "1 portion (serves 1 to 2)",
+"kcal": 684.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-icecream-ben-and-jerrys-caramel-chew-chew",
+"brand": "Pizza GoGo",
+"name": "Ben & Jerry's Caramel Chew Chew",
+"serving": "1 tub (serves 4 to 5)",
+"kcal": 1237.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-icecream-ben-and-jerrys-phish-food",
+"brand": "Pizza GoGo",
+"name": "Ben & Jerry's Phish Food",
+"serving": "1 tub (serves 4 to 5)",
+"kcal": 1349.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-icecream-ben-and-jerrys-cookie-dough",
+"brand": "Pizza GoGo",
+"name": "Ben & Jerry's Cookie Dough",
+"serving": "1 tub (serves 4 to 5)",
+"kcal": 1256.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-icecream-ben-and-jerrys-chocolate-fudge-brownie",
+"brand": "Pizza GoGo",
+"name": "Ben & Jerry's Chocolate Fudge Brownie",
+"serving": "1 tub (serves 4 to 5)",
+"kcal": 1209.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-icecream-haagen-dazs-vanilla",
+"brand": "Pizza GoGo",
+"name": "Haagen Dazs Vanilla",
+"serving": "1 tub (serves 4 to 5)",
+"kcal": 1155.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-icecream-haagen-dazs-strawberry-cheesecake",
+"brand": "Pizza GoGo",
+"name": "Haagen Dazs Strawberry Cheesecake",
+"serving": "1 tub (serves 4 to 5)",
+"kcal": 1205.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-icecream-haagen-dazs-belgian-chocolate",
+"brand": "Pizza GoGo",
+"name": "Haagen Dazs Belgian Chocolate",
+"serving": "1 tub (serves 4 to 5)",
+"kcal": 1440.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-icecream-haagen-dazs-cookies-and-cream",
+"brand": "Pizza GoGo",
+"name": "Haagen Dazs Cookies & Cream",
+"serving": "1 tub (serves 4 to 5)",
+"kcal": 1210.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-icecream-haagen-dazs-salted-caramel",
+"brand": "Pizza GoGo",
+"name": "Haagen Dazs Salted Caramel",
+"serving": "1 tub (serves 4 to 5)",
+"kcal": 1297.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-coke-can",
+"brand": "Pizza GoGo",
+"name": "Coke Can",
+"serving": "1 can",
+"kcal": 139.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-7up-can",
+"brand": "Pizza GoGo",
+"name": "7UP Can",
+"serving": "1 can",
+"kcal": 20.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-diet-coke-can",
+"brand": "Pizza GoGo",
+"name": "Diet Coke Can",
+"serving": "1 can",
+"kcal": 1.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-fanta-can",
+"brand": "Pizza GoGo",
+"name": "Fanta Can",
+"serving": "1 can",
+"kcal": 63.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-coke-zero-can",
+"brand": "Pizza GoGo",
+"name": "Coke Zero Can",
+"serving": "1 can",
+"kcal": 1.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-still-water-500ml",
+"brand": "Pizza GoGo",
+"name": "Still Water (500ml)",
+"serving": "1 can",
+"kcal": 0.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-7up-bottle",
+"brand": "Pizza GoGo",
+"name": "7UP Bottle",
+"serving": "1 bottle (serves 4)",
+"kcal": 90.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-coke-bottle",
+"brand": "Pizza GoGo",
+"name": "Coke Bottle",
+"serving": "1 bottle (serves 4)",
+"kcal": 630.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-diet-coke-bottle",
+"brand": "Pizza GoGo",
+"name": "Diet Coke Bottle",
+"serving": "1 bottle (serves 4)",
+"kcal": 6.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-drink-fanta-bottle",
+"brand": "Pizza GoGo",
+"name": "Fanta Bottle",
+"serving": "1 bottle (serves 4)",
+"kcal": 285.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022)"
+},
+{
+"id": "pizzagogo-extra-pineapple",
+"brand": "Pizza GoGo",
+"name": "Extra Pineapple (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 46.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-mushrooms",
+"brand": "Pizza GoGo",
+"name": "Extra Mushrooms (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 6.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-sweetcorn",
+"brand": "Pizza GoGo",
+"name": "Extra Sweetcorn (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 55.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-green-peppers",
+"brand": "Pizza GoGo",
+"name": "Extra Green Peppers (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 11.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-red-peppers",
+"brand": "Pizza GoGo",
+"name": "Extra Red Peppers (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 15.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-fresh-tomato",
+"brand": "Pizza GoGo",
+"name": "Extra Fresh Tomato (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 8.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-green-chillies",
+"brand": "Pizza GoGo",
+"name": "Extra Green Chillies (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 3.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-fresh-garlic",
+"brand": "Pizza GoGo",
+"name": "Extra Fresh Garlic (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 98.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-jalapeno-peppers",
+"brand": "Pizza GoGo",
+"name": "Extra Jalapeno Peppers (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 19.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-black-olives",
+"brand": "Pizza GoGo",
+"name": "Extra Black Olives (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 74.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-onion",
+"brand": "Pizza GoGo",
+"name": "Extra Onion (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 30.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-mixed-pepper",
+"brand": "Pizza GoGo",
+"name": "Extra Mixed Pepper (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 13.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-gherkins",
+"brand": "Pizza GoGo",
+"name": "Extra Gherkins (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 5.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-garlic-sauce-on-top",
+"brand": "Pizza GoGo",
+"name": "Extra Garlic Sauce (on top) (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 589.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-burger-sauce-on-top",
+"brand": "Pizza GoGo",
+"name": "Extra Burger Sauce (on top) (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 404.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-cheese",
+"brand": "Pizza GoGo",
+"name": "Extra Cheese (veg)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 506.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-tandoori-chicken",
+"brand": "Pizza GoGo",
+"name": "Extra Tandoori Chicken (chicken)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 155.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-chinese-chicken",
+"brand": "Pizza GoGo",
+"name": "Extra Chinese Chicken (chicken)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 117.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-roast-chicken",
+"brand": "Pizza GoGo",
+"name": "Extra Roast Chicken (chicken)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 125.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-mexican-chicken",
+"brand": "Pizza GoGo",
+"name": "Extra Mexican Chicken (chicken)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 106.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-southern-fried-chicken-strips",
+"brand": "Pizza GoGo",
+"name": "Extra Southern Fried Chicken Strips (chicken)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 376.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-pepperoni",
+"brand": "Pizza GoGo",
+"name": "Extra Pepperoni (meat)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 346.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-salami",
+"brand": "Pizza GoGo",
+"name": "Extra Salami (meat)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 193.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-meatballs",
+"brand": "Pizza GoGo",
+"name": "Extra Meatballs (meat)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 261.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-sausage",
+"brand": "Pizza GoGo",
+"name": "Extra Sausage (meat)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 87.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-beef",
+"brand": "Pizza GoGo",
+"name": "Extra Beef (meat)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 274.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-bacon",
+"brand": "Pizza GoGo",
+"name": "Extra Bacon (meat)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 288.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-ham",
+"brand": "Pizza GoGo",
+"name": "Extra Ham (meat)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 110.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-hot-dog",
+"brand": "Pizza GoGo",
+"name": "Extra Hot Dog (meat)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 282.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-anchovies",
+"brand": "Pizza GoGo",
+"name": "Extra Anchovies (seafood)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 9.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-tuna",
+"brand": "Pizza GoGo",
+"name": "Extra Tuna (seafood)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 254.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-tomato-sauce-base",
+"brand": "Pizza GoGo",
+"name": "Extra Tomato Sauce Base (base sauce)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 83.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-bbq-sauce-base",
+"brand": "Pizza GoGo",
+"name": "Extra BBQ Sauce Base (base sauce)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 254.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+},
+{
+"id": "pizzagogo-extra-garlic-sauce-base",
+"brand": "Pizza GoGo",
+"name": "Extra Garlic Sauce Base (base sauce)",
+"serving": "1 topping portion, LARGE pizza",
+"kcal": 884.0,
+"source": "Pizza GoGo nutrition guide (official, pizzagogo.co.uk, April 2022); topping figures are for one Large pizza"
+}
+]
 }

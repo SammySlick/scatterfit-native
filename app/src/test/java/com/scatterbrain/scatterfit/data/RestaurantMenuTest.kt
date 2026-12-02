@@ -2,6 +2,7 @@ package com.scatterbrain.scatterfit.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -169,7 +170,11 @@ class RestaurantMenuTest {
         bundled.forEach { i ->
             assertTrue("${i.id} needs a brand", i.brand.isNotBlank())
             assertTrue("${i.id} needs a name", i.name.isNotBlank())
-            assertTrue("${i.id} kcal out of range: ${i.kcal}", i.kcal in 1.0..3000.0)
+            // Upper bound raised from 3,000 for Pizza GoGo: a 15" five-meat deep pan is
+            // 3,010 kcal, which is a real thing you can order, not a transposed digit.
+            // Lower bound is 0 because Still Water is a real menu item with no energy -
+            // keeping the old floor of 1 would have meant dropping it from the menu.
+            assertTrue("${i.id} kcal out of range: ${i.kcal}", i.kcal in 0.0..4000.0)
             i.protein?.let { assertTrue("${i.id} protein absurd: $it", it in 0.0..200.0) }
             i.carbs?.let { assertTrue("${i.id} carbs absurd: $it", it in 0.0..400.0) }
             i.fat?.let { assertTrue("${i.id} fat absurd: $it", it in 0.0..200.0) }
@@ -239,6 +244,99 @@ class RestaurantMenuTest {
         ).forEach { (query, brand) ->
             val brands = RestaurantMenu.search(bundled, query).map { it.brand }.toSet()
             assertTrue("'$query' leaked ${brands - brand}", brands.all { it == brand })
+        }
+    }
+
+    // ---- Pizza GoGo -------------------------------------------------------------
+    //
+    // Their guide publishes kcal PER SLICE for four sizes and two crusts, and no
+    // macros at all. Everything here guards one of the three things that made this
+    // menu hard to add: the slice conversion, the missing macros, and the toppings.
+
+    private val gogo: List<RestaurantMenuItem> by lazy {
+        bundled.filter { it.brand == "Pizza GoGo" }
+    }
+
+    @Test
+    fun `pizza gogo is in the bundled library and findable by its own name`() {
+        org.junit.Assume.assumeTrue(bundled.isNotEmpty())
+        assertTrue("Pizza GoGo items missing", gogo.isNotEmpty())
+        val hits = RestaurantMenu.search(bundled, "pizzagogo double pepperoni")
+        assertFalse("Pizza GoGo must answer its own name", hits.isEmpty())
+        assertTrue("typed brand must not leak", hits.all { it.brand == "Pizza GoGo" })
+    }
+
+    @Test
+    fun `a whole pizza is per-slice times the slice count, not one slice`() {
+        org.junit.Assume.assumeTrue(gogo.isNotEmpty())
+        // Their reference page: Double Pepperoni Deep Pan is 237 kcal a slice at
+        // Medium, and a 12" is cut into 8. Shipping 237 would be one slice labelled
+        // as a whole pizza - the exact trap Pizza Hut and Domino's set.
+        val medium = gogo.single { it.id == "pizzagogo-double-pepperoni-medium-deep-pan" }
+        assertEquals(1896.0, medium.kcal, 0.001)
+        assertTrue("serving must say how many slices", medium.serving.contains("8 slices"))
+        assertTrue("serving must say the diameter", medium.serving.contains("12\""))
+    }
+
+    @Test
+    fun `a bigger pizza never has fewer calories than the size below it`() {
+        org.junit.Assume.assumeTrue(gogo.isNotEmpty())
+        // Whole-pizza ids all look like pizzagogo-<pizza>-<size>-<crust>.
+        val pattern = Regex("^pizzagogo-(.+)-(small|medium|large)-(deep-pan|thin-crust)$")
+        val byPizza = gogo.mapNotNull { item ->
+            pattern.find(item.id)?.let { m -> Triple(m.groupValues[1], m.groupValues[3], item) }
+        }.groupBy { it.first to it.second }
+        assertTrue("expected the full range of pizzas", byPizza.size >= 28)
+
+        byPizza.forEach { (key, entries) ->
+            val (pizza, crust) = key
+            val sizes = listOf("small", "medium", "large").map { size ->
+                entries.single { it.third.id == "pizzagogo-$pizza-$size-$crust" }.third.kcal
+            }
+            assertTrue("$pizza $crust does not grow: $sizes", sizes[0] < sizes[1])
+            assertTrue("$pizza $crust does not grow: $sizes", sizes[1] < sizes[2])
+        }
+    }
+
+    @Test
+    fun `pizza gogo macros are absent, not zero - they publish calories only`() {
+        org.junit.Assume.assumeTrue(gogo.isNotEmpty())
+        gogo.forEach { i ->
+            assertNull("${i.id} must not invent protein", i.protein)
+            assertNull("${i.id} must not invent carbs", i.carbs)
+            assertNull("${i.id} must not invent fat", i.fat)
+        }
+    }
+
+    @Test
+    fun `the XL pizza is per slice because its size is not published`() {
+        org.junit.Assume.assumeTrue(gogo.isNotEmpty())
+        val xl = gogo.filter { it.id.contains("-xl-") }
+        assertTrue("XL pizzas missing", xl.isNotEmpty())
+        // Guessing a slice count for XL would be inventing a whole-pizza figure.
+        xl.forEach { assertEquals("${it.id} must stay per slice", "1 slice", it.serving) }
+    }
+
+    @Test
+    fun `a topping cannot outrank the pizza it goes on`() {
+        org.junit.Assume.assumeTrue(gogo.isNotEmpty())
+        // 34 extra-topping rows share words with the pizzas they top, and the
+        // restaurant list only shows five. "Chicken Hot" must still win.
+        val hits = RestaurantMenu.search(bundled, "pizzagogo chicken hot")
+        assertFalse(hits.isEmpty())
+        assertTrue(
+            "expected a Chicken Hot pizza first, got ${hits.first().name}",
+            hits.first().name.startsWith("Chicken Hot")
+        )
+    }
+
+    @Test
+    fun `every pizza gogo extra says it is an extra for a large pizza`() {
+        org.junit.Assume.assumeTrue(gogo.isNotEmpty())
+        val extras = gogo.filter { it.name.startsWith("Extra ") }
+        assertTrue("toppings missing", extras.size >= 30)
+        extras.forEach {
+            assertTrue("${it.id} must name the portion", it.serving.contains("LARGE pizza"))
         }
     }
 }
