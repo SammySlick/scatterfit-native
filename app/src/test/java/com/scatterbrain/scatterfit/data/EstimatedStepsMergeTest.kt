@@ -2,7 +2,6 @@ package com.scatterbrain.scatterfit.data
 
 import com.scatterbrain.scatterfit.core.MetricId
 import com.scatterbrain.scatterfit.core.MetricRegistry
-import com.scatterbrain.scatterfit.ui.StoreDailySource
 import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
