@@ -140,7 +140,10 @@ fun DayCard(
     // The pill shows an em dash for null and "0 g" for a real zero.
     consumedCarbs: Double? = null,
     consumedFat: Double? = null,
-    deviceSteps: Double? = null,
+    // Steps arrive as a TOTAL, because DailyRepository already folds hand-entered
+    // entries in. estimatedSteps is here only to explain the total in the breakdown
+    // line ("8,412 device + 3,000 estimated") — it is NOT added to it again.
+    stepsTotal: Double? = null,
     estimatedSteps: Int = 0,
     onAdjustStepsClick: (() -> Unit)? = null,
 ) {
@@ -150,8 +153,8 @@ fun DayCard(
     }
 
     val isTrainingDay = planName != null && !planName.equals("Rest day", ignoreCase = true)
-    val deviceStepsVal = deviceSteps ?: daily?.steps?.get(dayKey) ?: 0.0
-    val totalSteps = deviceStepsVal + estimatedSteps.toDouble()
+    val totalSteps = stepsTotal ?: daily?.steps?.get(dayKey) ?: 0.0
+    val deviceStepsVal = (totalSteps - estimatedSteps.toDouble()).coerceAtLeast(0.0)
 
     val isCurrentToday = dayKey == remember { todayKey() }
 

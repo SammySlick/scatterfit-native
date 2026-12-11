@@ -187,27 +187,10 @@ fun MyDayScreen(
     val dayEstimatedSteps = remember(dayEstimatedEntries) {
         dayEstimatedEntries.sumOf { it.steps }
     }
-    val allEstimatedTotals = remember(estimatedStepsRefreshKey) {
-        estimatedStepsStorage.getAllEstimatedTotals()
-    }
-
-    val combinedDaily = remember(repoDaily, allEstimatedTotals) {
-        repoDaily?.let { d ->
-            if (allEstimatedTotals.isEmpty()) d
-            else {
-                val mergedSteps = d.steps.toMutableMap()
-                allEstimatedTotals.forEach { (day, est) ->
-                    if (est > 0) {
-                        mergedSteps[day] = (mergedSteps[day] ?: 0.0) + est
-                    }
-                }
-                d.copy(steps = mergedSteps)
-            }
-        }
-    }
-
-    val momentumSource: MomentumSource? = remember(combinedDaily, settings) {
-        combinedDaily?.let {
+    // No local merge any more: DailyRepository publishes steps with the hand-entered
+    // estimates already folded in, so the card, the charts and the spider agree.
+    val momentumSource: MomentumSource? = remember(repoDaily, settings) {
+        repoDaily?.let {
             TodayFacadeMomentumSource(it, settings)
         }
     }
@@ -390,12 +373,17 @@ fun MyDayScreen(
                     )
                 )
                 estimatedStepsRefreshKey++
+                // Publish through the repository, not just this screen. Everything
+                // that reads DailyRepository.daily (the Metrix charts, the metric
+                // pages, the squares) was seeing the device count alone.
+                DailyRepository.refreshEstimatedSteps()
                 showAdjustStepsSheet = false
             },
             existingEntries = dayEstimatedEntries,
             onDeleteEntry = { id ->
                 estimatedStepsStorage.removeEntry(selectedDay, id)
                 estimatedStepsRefreshKey++
+                DailyRepository.refreshEstimatedSteps()
             }
         )
     }
@@ -553,7 +541,7 @@ fun MyDayScreen(
             consumedProtein = consumedProtein,
             consumedCarbs = consumedCarbs,
             consumedFat = consumedFat,
-            deviceSteps = repoDaily?.steps?.get(selectedDay),
+            stepsTotal = repoDaily?.steps?.get(selectedDay),
             estimatedSteps = dayEstimatedSteps,
             onAdjustStepsClick = { showAdjustStepsSheet = true },
             modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth()

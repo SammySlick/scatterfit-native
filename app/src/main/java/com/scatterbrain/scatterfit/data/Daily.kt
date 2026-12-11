@@ -420,6 +420,34 @@ object Daily {
         }
         return daily.copy(trainingMinutes = mergedTrainingMinutes)
     }
+
+    /**
+     * Add manually entered / estimated step counts to the device total.
+     *
+     * Sam, 2026-12-11: "On the metric tab, estimated steps/manual entry steps are
+     * not counted." They WERE counted, but only on My Day, because only My Day
+     * knew they existed: EstimatedStepsStorage keeps its entries in
+     * SharedPreferences and nothing ever put them into AssembledDaily. So the
+     * charts, the metric pages, the squares, the streak and the spider all scored
+     * the Health Connect count alone, and a day with 9,000 steps walked and 4,000
+     * entered by hand read as 9,000 everywhere except the card that showed it.
+     *
+     * Same shape as mergeSessionRecordsIntoDaily: a local, non-Health-Connect
+     * source folded into the day at build time, so every reader sees one number
+     * and no screen has to remember to add it.
+     *
+     * Addition, not replacement: a phone left at home records 0 steps for a walk,
+     * and the entry is the part the phone missed.
+     */
+    fun mergeEstimatedStepsIntoDaily(daily: AssembledDaily, totals: Map<String, Int>): AssembledDaily {
+        val positive = totals.filterValues { it > 0 }
+        if (positive.isEmpty()) return daily
+        val merged = daily.steps.toMutableMap()
+        for ((dayKey, steps) in positive) {
+            merged[dayKey] = (merged[dayKey] ?: 0.0) + steps
+        }
+        return daily.copy(steps = merged)
+    }
 }
 
 /** Tiny tuple helpers (kotlin stdlib caps at 5 with Pair/Triple). */
