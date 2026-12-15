@@ -1838,6 +1838,9 @@ fun ConfirmProductCard(
                 Button(
                     onClick = {
                         val mealId = existingMealId ?: UUID.randomUUID().toString()
+                        // Same day rule as every other log path: noon on the chosen
+                        // day, not 'now', so the Daily pipeline files it on that day.
+                        val timestamp = timestampForDay(dayKey)
                         val meal = if (isManualEntry) {
                             LoggedMeal(
                                 id = mealId,
@@ -1846,6 +1849,7 @@ fun ConfirmProductCard(
                                 protein = manualProtein.toDoubleOrNull(),
                                 carbs = manualCarbs.toDoubleOrNull(),
                                 fat = manualFat.toDoubleOrNull(),
+                                timestamp = timestamp,
                                 mealType = selectedMealType,
                                 isLocal = true,
                                 dayKey = dayKey,
@@ -1873,6 +1877,7 @@ fun ConfirmProductCard(
                                 protein = scaled.protein,
                                 carbs = scaled.carbs,
                                 fat = scaled.fat,
+                                timestamp = timestamp,
                                 mealType = selectedMealType,
                                 isLocal = true,
                                 dayKey = dayKey,

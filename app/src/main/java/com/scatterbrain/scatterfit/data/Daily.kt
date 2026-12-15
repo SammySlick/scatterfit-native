@@ -148,9 +148,16 @@ object Daily {
                 ?.takeIf { it.isString }?.content?.trim().orEmpty().ifEmpty { "Food entry" }
             val meal = ((data["meal"] ?: data["mealType"] ?: data["mealName"]) as? JsonPrimitive)
                 ?.takeIf { it.isString }?.content?.trim().orEmpty()
+            // A local food record carries its day explicitly. Prefer it over the
+            // start stamp so a record can never be filed on a different day from
+            // the one it was logged on (the Food tab reads by day; this used to
+            // disagree with it whenever a timestamp was stamped 'now').
+            val recordedDay = (data["dayKey"] as? JsonPrimitive)
+                ?.takeIf { it.isString }?.content?.trim().orEmpty()
+            val day = if (recordedDay.isNotEmpty()) recordedDay else dayKeyFromIso(r.start, zone)
             foods.add(
                 Food(
-                    dayKeyFromIso(r.start, zone), name, meal,
+                    day, name, meal,
                     kcal, p, c, f, r.app ?: "", startMs,
                     startMs >= 0 && !midnightStamp && !wideWindow,
                     r.start, precision,
@@ -160,6 +167,11 @@ object Daily {
         fun isDup(a: Food, b: Food): Boolean {
             if (a.day != b.day) return false
             if (a.meal.isEmpty() || !a.meal.equals(b.meal, ignoreCase = true)) return false
+            // Same meal + similar kcal is not enough: two different foods eaten
+            // together can easily land within 20% of each other. Names must match
+            // too (this becomes load-bearing once local records carry the meal
+            // type instead of the food name).
+            if (!a.name.trim().equals(b.name.trim(), ignoreCase = true)) return false
             if (a.kcal == null || b.kcal == null) return false
             val hi = maxOf(a.kcal, b.kcal)
             if (hi > 0 && Math.abs(a.kcal - b.kcal) > hi * 0.2) return false

@@ -367,6 +367,53 @@ class FoodLoggerTest {
     }
 
     @Test
+    fun `a meal whose stamp says today but whose dayKey says yesterday counts on yesterday`() {
+        // The confirm card built its LoggedMeal without a timestamp, so a food
+        // added while viewing another day carried 'now' and the Daily pipeline
+        // (which files by start stamp) counted it on today - Metrix/Check-in
+        // showed 2,884 kcal while the Food tab, which reads by day, showed 1,986.
+        val yesterday = "2026-10-13"
+        val meal = LoggedMeal(
+            id = "meal-late",
+            name = "9 Chicken McNuggets",
+            kcal = 391.0,
+            protein = 22.0,
+            timestamp = nowMs,
+            dayKey = yesterday,
+            mealType = "dinner"
+        )
+        val records = mapOf(RecordMethod.FOOD_LOG to listOf(meal.toHealthRecord()))
+        val daily = Daily.buildDailyDataFromMaps(
+            records = records,
+            zones = Zones.DEFAULT_ZONES,
+            zone = defaultZone,
+            nowMs = nowMs
+        )
+
+        assertEquals(391.0, daily.caloriesEaten[yesterday] ?: 0.0, 0.001)
+        assertEquals(0.0, daily.caloriesEaten[today] ?: 0.0, 0.001)
+    }
+
+    @Test
+    fun `two different foods in one meal, same minute, similar kcal both count`() {
+        // Local records now carry the meal type in `meal`. Without a name check in
+        // Daily's dedupe, two foods eaten together within 20% of each other's kcal
+        // would be treated as one and silently swallowed.
+        val a = LoggedMeal(id = "a", name = "Chicken wrap", kcal = 400.0, protein = 30.0, timestamp = nowMs, dayKey = today, mealType = "lunch")
+        val b = LoggedMeal(id = "b", name = "Crisps", kcal = 420.0, protein = 4.0, timestamp = nowMs, dayKey = today, mealType = "lunch")
+        val records = mapOf(RecordMethod.FOOD_LOG to listOf(a.toHealthRecord(), b.toHealthRecord()))
+        val daily = Daily.buildDailyDataFromMaps(
+            records = records,
+            zones = Zones.DEFAULT_ZONES,
+            zone = defaultZone,
+            nowMs = nowMs
+        )
+
+        assertEquals(820.0, daily.caloriesEaten[today] ?: 0.0, 0.001)
+        assertEquals(34.0, daily.protein[today] ?: 0.0, 0.001)
+    }
+
+    @Test
     fun `SavedFoodStore - recipe round-trip, upsert, and delete`() {
         var rawJson: String? = null
         val store = SavedFoodStore(

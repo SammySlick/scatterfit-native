@@ -41,12 +41,19 @@ data class LoggedMeal(
         val startIso = Instant.ofEpochMilli(timestamp).toString()
         val data = buildJsonObject {
             put("name", JsonPrimitive(name.ifBlank { "Meal" }))
-            put("meal", JsonPrimitive(name.ifBlank { "Meal" }))
+            // `meal` is the meal TYPE (breakfast/lunch/dinner/snacks) - the same field
+            // Health Connect records carry, and the one Daily's cross-source dedupe
+            // compares. It used to hold the food name, so a local copy could never
+            // match a Health Connect copy of the same food.
+            put("meal", JsonPrimitive(mealType))
             put("kcal", JsonPrimitive(kcal))
             protein?.let { put("protein", JsonPrimitive(it)) }
             carbs?.let { put("carbs", JsonPrimitive(it)) }
             fat?.let { put("fat", JsonPrimitive(it)) }
             put("mealType", JsonPrimitive(mealType))
+            // The day this food belongs to. Daily files records by their start time;
+            // carrying the day too means a stamp can never move a food to another day.
+            if (dayKey.isNotBlank()) put("dayKey", JsonPrimitive(dayKey))
             portionGrams?.let { put("portionGrams", JsonPrimitive(it)) }
             portionLabel?.let { put("portionLabel", JsonPrimitive(it)) }
         }
@@ -57,6 +64,21 @@ data class LoggedMeal(
             data = data
         )
     }
+}
+
+/**
+ * Timestamp for a meal logged onto [dayKey]: now when it is today, noon on that day
+ * otherwise. ONE rule for every log path - the confirm card used to build its
+ * LoggedMeal without a timestamp and take the default (now), so a food added while
+ * viewing another day was saved on that day but bucketed to today by the Daily
+ * pipeline (which files foods by start time).
+ */
+fun timestampForDay(dayKey: String): Long {
+    val zone = java.time.ZoneId.systemDefault()
+    if (dayKey.isBlank() || dayKey == todayKey(zone)) return System.currentTimeMillis()
+    val date = runCatching { java.time.LocalDate.parse(dayKey) }.getOrNull()
+        ?: return System.currentTimeMillis()
+    return date.atTime(12, 0).atZone(zone).toInstant().toEpochMilli()
 }
 
 fun guessMealType(hour: Int): String = when {
@@ -278,13 +300,7 @@ class FoodTrackerViewModel(
     }
 
     fun logFavourite(favourite: FavouriteFood, targetMealType: String = mealTypeInput) {
-        val zone = java.time.ZoneId.systemDefault()
-        val timestamp = if (activeDayKey == todayKey(zone)) {
-            System.currentTimeMillis()
-        } else {
-            val date = runCatching { java.time.LocalDate.parse(activeDayKey) }.getOrDefault(java.time.LocalDate.now(zone))
-            date.atTime(12, 0).atZone(zone).toInstant().toEpochMilli()
-        }
+        val timestamp = timestampForDay(activeDayKey)
         val meal = LoggedMeal(
             name = favourite.name,
             kcal = favourite.kcalPerServing.toDouble(),
@@ -311,13 +327,7 @@ class FoodTrackerViewModel(
      * meal row for the times it's the wrong item.
      */
     fun logRestaurantItem(item: RestaurantMenuItem, targetMealType: String = mealTypeInput) {
-        val zone = java.time.ZoneId.systemDefault()
-        val timestamp = if (activeDayKey == todayKey(zone)) {
-            System.currentTimeMillis()
-        } else {
-            val date = runCatching { java.time.LocalDate.parse(activeDayKey) }.getOrDefault(java.time.LocalDate.now(zone))
-            date.atTime(12, 0).atZone(zone).toInstant().toEpochMilli()
-        }
+        val timestamp = timestampForDay(activeDayKey)
         val meal = LoggedMeal(
             name = item.displayName,
             kcal = item.kcal,
@@ -341,13 +351,7 @@ class FoodTrackerViewModel(
     }
 
     fun logRecipePortion(recipe: Recipe, targetMealType: String = mealTypeInput) {
-        val zone = java.time.ZoneId.systemDefault()
-        val timestamp = if (activeDayKey == todayKey(zone)) {
-            System.currentTimeMillis()
-        } else {
-            val date = runCatching { java.time.LocalDate.parse(activeDayKey) }.getOrDefault(java.time.LocalDate.now(zone))
-            date.atTime(12, 0).atZone(zone).toInstant().toEpochMilli()
-        }
+        val timestamp = timestampForDay(activeDayKey)
         val meal = LoggedMeal(
             name = recipe.name,
             kcal = recipe.perPortionKcal.toDouble(),
@@ -422,13 +426,7 @@ class FoodTrackerViewModel(
     fun saveCurrentMeal(saveAsFavourite: Boolean = false): Boolean {
         val kcal = kcalInput.toDoubleOrNull() ?: return false
         val cleanName = mealName.trim().ifBlank { "Meal" }
-        val zone = java.time.ZoneId.systemDefault()
-        val timestamp = if (activeDayKey == todayKey(zone)) {
-            System.currentTimeMillis()
-        } else {
-            val date = runCatching { java.time.LocalDate.parse(activeDayKey) }.getOrDefault(java.time.LocalDate.now(zone))
-            date.atTime(12, 0).atZone(zone).toInstant().toEpochMilli()
-        }
+        val timestamp = timestampForDay(activeDayKey)
         val p = proteinInput.toDoubleOrNull()
         val meal = LoggedMeal(
             name = cleanName,
