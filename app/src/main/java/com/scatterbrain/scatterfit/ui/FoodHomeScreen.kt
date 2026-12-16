@@ -92,11 +92,13 @@ import com.scatterbrain.scatterfit.ui.theme.BorderInput
 import com.scatterbrain.scatterfit.ui.theme.DarkCardSurface
 import com.scatterbrain.scatterfit.ui.theme.domainSurface
 import com.scatterbrain.scatterfit.ui.theme.mealSlotAccent
+import com.scatterbrain.scatterfit.ui.theme.JudgementGood
 import com.scatterbrain.scatterfit.ui.theme.JudgementWarn
+import com.scatterbrain.scatterfit.ui.theme.MacroCarbs
+import com.scatterbrain.scatterfit.ui.theme.MacroFat
 import com.scatterbrain.scatterfit.ui.theme.MacroProtein
 import com.scatterbrain.scatterfit.ui.theme.SecondaryFill
 import com.scatterbrain.scatterfit.ui.theme.StateBad
-import com.scatterbrain.scatterfit.ui.theme.StateLocked
 import com.scatterbrain.scatterfit.ui.theme.TealHighlight
 import com.scatterbrain.scatterfit.ui.theme.TextForeground
 import com.scatterbrain.scatterfit.ui.theme.TextMuted
@@ -117,11 +119,33 @@ enum class MacroCardMode { CONSUMED, REMAINING }
 fun formatMacroTarget(target: Int?): String =
     if (target != null && target > 0) "${target}g" else "—"
 
-fun computeMacroBarColor(current: Int, target: Int?): Color = when {
-    target == null || target <= 0 || current <= 0 -> TextMuted
-    current > target -> StateBad
-    current >= (target * 0.85).roundToInt() -> StateLocked
-    else -> AccentTeal
+/**
+ * Rounds a list of kcal values so the displayed integers ADD UP.
+ *
+ * Sam, 2026-12-16: the Food tab's meal chips read 727 + 413 + 85 = 1,225 while
+ * the hero above them said 1,226. Each chip rounded its own meal's sum and the
+ * hero rounded the day's, so three roundings can drift a whole kcal apart from
+ * the number the screen is about. Largest-remainder apportionment: floor every
+ * value, then hand the leftover units to the values with the biggest fractional
+ * parts. The sum is always the rounded day total.
+ */
+fun apportionRounded(values: List<Double>): List<Int> {
+    if (values.isEmpty()) return emptyList()
+    val floors = values.map { kotlin.math.floor(it).toInt() }.toMutableList()
+    var leftover = values.sum().roundToInt() - floors.sum()
+    val byRemainder = values.indices.sortedByDescending { values[it] - kotlin.math.floor(values[it]) }
+    var i = 0
+    while (leftover > 0) {
+        floors[byRemainder[i % byRemainder.size]]++
+        leftover--
+        i++
+    }
+    while (leftover < 0) {
+        floors[byRemainder[byRemainder.size - 1 - (i % byRemainder.size)]]--
+        leftover++
+        i++
+    }
+    return floors
 }
 
 /**
@@ -321,6 +345,15 @@ fun FoodHomeScreen(
     // inventing grams that were never eaten.
     val dayAlcoholKcal = (repoDaily?.alcoholKcal?.get(activeDay) ?: 0.0).roundToInt()
     val totalKcal = totalIntakeKcal(displayMeals.sumOf { it.kcal }.roundToInt(), dayAlcoholKcal)
+
+    // What each meal's row and its section's chip print (run 255). Apportioned
+    // so the chips add up to the hero and the rows add up to the chip: the day
+    // total stays roundToInt(sum) - the same number My Day prints - and the
+    // parts are made to agree with it instead of each rounding on its own.
+    val shownMealKcal = remember(displayMeals) {
+        val apportioned = apportionRounded(displayMeals.map { it.kcal })
+        displayMeals.mapIndexed { i, m -> m.id to apportioned[i] }.toMap()
+    }
     val totalProtein = displayMeals.sumOf { it.protein ?: 0.0 }.roundToInt()
     val totalCarbs = displayMeals.sumOf { it.carbs ?: 0.0 }.roundToInt()
     val totalFat = displayMeals.sumOf { it.fat ?: 0.0 }.roundToInt()
@@ -469,40 +502,45 @@ fun FoodHomeScreen(
                             }
                         }
 
-                        // Big Kcal Display + 6dp Progress Bar
+                        // HERO - the BAND, not the point (2026-12-16, run 255).
+                        //
+                        // Sam, looking at 254: "My day and the food page show
+                        // different amounts left in the calorie pool." The Day
+                        // card read "324 below range" (1,550 - 1,226, the floor
+                        // of the band); this card read "474 of 1,700 kcal"
+                        // (1,700 - 1,226, the point). Both sums were right and
+                        // they answered different questions, because this code
+                        // never read kcalGreen at all - and isOverGoal was
+                        // totalKcal > kcalTarget, so at 1,701 it turned StateBad
+                        // red and read "1 kcal over 1,700" while squareBand()
+                        // and My Day still said in range until 1,850. The same
+                        // defect run 236 fixed on the Day card, never fixed here.
+                        //
+                        // Both screens now print the SAME SENTENCE from the same
+                        // helpers in DayCard.kt (calorieHeroCaption,
+                        // calorieBandLabel, calorieCaptionState). Sam picked the
+                        // sentence over "624 left": two screens, one ruler.
+                        val kcalGreen = currentSettings.tolerances.kcalGreen
                         val isRemaining = macroMode == MacroCardMode.REMAINING
-                        val remainingKcal = (kcalTarget - totalKcal).coerceAtLeast(0)
-                        val isOverGoal = totalKcal > kcalTarget
-                        val overKcal = (totalKcal - kcalTarget).coerceAtLeast(0)
+                        val bandLabel = calorieBandLabel(kcalTarget, kcalGreen)
+                        val captionState = calorieCaptionState(totalKcal, kcalTarget, kcalGreen)
+                        val captionColor = calorieCaptionFg(captionState)
+                        val bandSentence = calorieHeroCaption(totalKcal, kcalTarget, kcalGreen)
+                        val remainingHeadline = calorieRemainingHeadline(totalKcal, kcalTarget, kcalGreen)
 
-                        val isOverHero = isRemaining && isOverGoal
-
-                        val bigKcalText = if (isOverHero) {
-                            String.format(Locale.US, "%,d", overKcal)
-                        } else if (isRemaining) {
-                            String.format(Locale.US, "%,d", remainingKcal)
-                        } else {
-                            String.format(Locale.US, "%,d", totalKcal)
-                        }
-
-                        val numberColor = if (isOverHero) StateBad else TextForeground
-
-                        val captionText = if (isOverHero) {
-                            "kcal over %,d".format(Locale.US, kcalTarget)
-                        } else {
-                            "of %,d kcal".format(Locale.US, kcalTarget)
-                        }
-
-                        val barFillFraction = if (isRemaining) {
-                            if (isOverGoal) 1f else if (kcalTarget > 0) (remainingKcal.toFloat() / kcalTarget.toFloat()).coerceIn(0f, 1f) else 0f
-                        } else {
-                            if (kcalTarget > 0) (totalKcal.toFloat() / kcalTarget.toFloat()).coerceIn(0f, 1f) else 0f
-                        }
-
-                        val barFillColor = if (isOverGoal) {
-                            getBarColor(computeCaloriesBarColor(totalKcal.toDouble(), kcalTarget, currentSettings.tolerances.kcalGreen))
-                        } else {
-                            AccentTeal
+                        // The bar is "how far through the band am I" - the same
+                        // reading in both modes - and it is FULL at the top of the
+                        // band (1,850), not at the point (1,700): a bar reaching
+                        // 100% while the caption still says "in range" would be
+                        // the same disagreement in pixels.
+                        val bandCeiling = kcalTarget + kcalGreen.coerceAtLeast(0)
+                        val barFillFraction = if (bandCeiling > 0) {
+                            (totalKcal.toFloat() / bandCeiling.toFloat()).coerceIn(0f, 1f)
+                        } else 0f
+                        val barFillColor = when (captionState) {
+                            CalorieCaptionState.OVER -> JudgementWarn
+                            CalorieCaptionState.IN_RANGE -> JudgementGood
+                            else -> AccentTeal
                         }
 
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -511,18 +549,56 @@ fun FoodHomeScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.Bottom
                             ) {
+                                if (isRemaining && remainingHeadline.big == null) {
+                                    // "in range" / "nothing logged yet": no number
+                                    // to print, so the words are the headline.
+                                    Text(
+                                        text = remainingHeadline.label,
+                                        fontSize = 30.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = captionColor,
+                                        lineHeight = 38.sp
+                                    )
+                                } else if (isRemaining) {
+                                    Text(
+                                        text = remainingHeadline.big!!,
+                                        fontSize = 48.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextForeground,
+                                        lineHeight = 52.sp
+                                    )
+                                    Text(
+                                        text = remainingHeadline.label,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = captionColor,
+                                        modifier = Modifier.padding(bottom = 6.dp)
+                                    )
+                                } else {
+                                    Text(
+                                        text = String.format(Locale.US, "%,d", totalKcal),
+                                        fontSize = 48.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextForeground,
+                                        lineHeight = 52.sp
+                                    )
+                                    Text(
+                                        text = bandSentence,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = captionColor,
+                                        modifier = Modifier.padding(bottom = 6.dp)
+                                    )
+                                }
+                            }
+
+                            // The band on its own line, as on the Day card, in
+                            // place of "of 1,700 kcal".
+                            if (bandLabel != null) {
                                 Text(
-                                    text = bigKcalText,
-                                    fontSize = 48.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = numberColor,
-                                    lineHeight = 52.sp
-                                )
-                                Text(
-                                    text = captionText,
+                                    text = bandLabel,
                                     fontSize = 13.sp,
-                                    color = TextMuted,
-                                    modifier = Modifier.padding(bottom = 6.dp)
+                                    color = TextMuted
                                 )
                             }
 
@@ -545,10 +621,20 @@ fun FoodHomeScreen(
                             }
                         }
 
+                        // Macro bars carry the macro's OWN hue on both screens
+                        // (run 255). Sam, 2026-12-16: "fix the other 3 problems"
+                        // - the Food tab was the last place a macro was judged by
+                        // colour: protein went StateLocked green at target, carbs
+                        // and fat went StateBad red over it, while the My Day
+                        // tiles say "nothing turns red for being over a macro".
+                        // The stated rule (Color.kt v4) is category colour on
+                        // macros, judgement colour only for calories vs the band.
+                        // Protein = MacroProtein, Carbs = MacroCarbs, Fat =
+                        // MacroFat, exactly as the tiles above them.
                         // Three macro mini-rows: Protein / Carbs / Fat
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             // Protein Row
-                            val protColor = if (totalProtein >= proteinTarget) StateLocked else AccentTeal
+                            val protColor = MacroProtein
                             val protFraction = if (proteinTarget > 0) (totalProtein.toFloat() / proteinTarget.toFloat()).coerceIn(0f, 1f) else 0f
                             MacroMiniRow(
                                 label = "Protein",
@@ -562,7 +648,7 @@ fun FoodHomeScreen(
                             val carbFraction = if (carbTarget != null && carbTarget > 0) {
                                 (totalCarbs.toFloat() / carbTarget.toFloat()).coerceIn(0f, 1f)
                             } else 0f
-                            val carbColor = computeMacroBarColor(totalCarbs, carbTarget)
+                            val carbColor = MacroCarbs
                             MacroMiniRow(
                                 label = "Carbs",
                                 currentGrams = totalCarbs,
@@ -575,7 +661,7 @@ fun FoodHomeScreen(
                             val fatFraction = if (fatTarget != null && fatTarget > 0) {
                                 (totalFat.toFloat() / fatTarget.toFloat()).coerceIn(0f, 1f)
                             } else 0f
-                            val fatColor = computeMacroBarColor(totalFat, fatTarget)
+                            val fatColor = MacroFat
                             MacroMiniRow(
                                 label = "Fat",
                                 currentGrams = totalFat,
@@ -694,7 +780,7 @@ fun FoodHomeScreen(
                     val isExpanded = expandedSections.contains(sectionKey)
                     val sectionMeals = displayMeals.filter { it.mealType.equals(sectionKey, ignoreCase = true) }
 
-                    val sectionKcal = sectionMeals.sumOf { it.kcal }.roundToInt()
+                    val sectionKcal = sectionMeals.sumOf { shownMealKcal[it.id] ?: it.kcal.roundToInt() }
                     val sectionProtein = sectionMeals.sumOf { it.protein ?: 0.0 }.roundToInt()
                     val sectionCarbs = sectionMeals.sumOf { it.carbs ?: 0.0 }.roundToInt()
                     val sectionFat = sectionMeals.sumOf { it.fat ?: 0.0 }.roundToInt()
@@ -719,6 +805,7 @@ fun FoodHomeScreen(
                         totalCarbs = sectionCarbs,
                         totalFat = sectionFat,
                         meals = sectionMeals,
+                        shownKcal = shownMealKcal,
                         onToggleExpand = {
                             expandedSections = if (isExpanded) {
                                 expandedSections - sectionKey
@@ -1108,6 +1195,7 @@ private fun MealSectionCard(
     totalCarbs: Int,
     totalFat: Int,
     meals: List<LoggedMeal>,
+    shownKcal: Map<String, Int> = emptyMap(),
     onToggleExpand: () -> Unit,
     onAddClick: () -> Unit,
     onEditMeal: (LoggedMeal) -> Unit,
@@ -1261,6 +1349,7 @@ private fun MealSectionCard(
                             SwipeableMealRow(
                                 meal = meal,
                                 surface = rowSurface,
+                                shownKcal = shownKcal[meal.id],
                                 onEditClick = { onEditMeal(meal) },
                                 onDeleteClick = { onDeleteMeal(meal) }
                             )
@@ -1295,7 +1384,7 @@ private fun MealSectionCard(
                                         thickness = 1.dp,
                                         modifier = Modifier.padding(vertical = 2.dp)
                                     )
-                                    ReadonlyMealRow(meal = hcMeal, surface = rowSurface)
+                                    ReadonlyMealRow(meal = hcMeal, surface = rowSurface, shownKcal = shownKcal[hcMeal.id])
                                 }
                             }
                         }
@@ -1315,6 +1404,8 @@ fun SwipeableMealRow(
     /** The colour behind the row - the meal card's own surface. Required so
      *  the foreground can cover the revealed Edit/Delete buttons. */
     surface: Color = DarkCardSurface,
+    /** The kcal this row prints, apportioned with the rest of the day (run 255). */
+    shownKcal: Int? = null,
 ) {
     var swipeOffset by remember { mutableFloatStateOf(0f) }
     val maxRevealWidth = 140.dp
@@ -1387,7 +1478,7 @@ fun SwipeableMealRow(
                 .background(surface)
                 .padding(vertical = 8.dp)
         ) {
-            MealItemContent(meal = meal)
+            MealItemContent(meal = meal, shownKcal = shownKcal)
         }
     }
 }
@@ -1397,6 +1488,7 @@ fun ReadonlyMealRow(
     meal: LoggedMeal,
     modifier: Modifier = Modifier,
     surface: Color = DarkCardSurface,
+    shownKcal: Int? = null,
 ) {
     Box(
         modifier = modifier
@@ -1405,7 +1497,7 @@ fun ReadonlyMealRow(
             .background(surface)
             .padding(vertical = 8.dp)
     ) {
-        MealItemContent(meal = meal, tag = "External")
+        MealItemContent(meal = meal, tag = "External", shownKcal = shownKcal)
     }
 }
 
@@ -1413,6 +1505,7 @@ fun ReadonlyMealRow(
 private fun MealItemContent(
     meal: LoggedMeal,
     tag: String? = null,
+    shownKcal: Int? = null,
 ) {
     val timeFormat = SimpleDateFormat("HH:mm", Locale.US)
     val timeStr = timeFormat.format(Date(meal.timestamp))
@@ -1468,7 +1561,7 @@ private fun MealItemContent(
 
         Column(horizontalAlignment = Alignment.End) {
             Text(
-                text = "${meal.kcal.toInt()} kcal",
+                text = "${shownKcal ?: meal.kcal.roundToInt()} kcal",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextForeground

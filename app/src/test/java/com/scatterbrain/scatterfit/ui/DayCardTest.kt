@@ -298,4 +298,66 @@ class DayCardTest {
         assertNull(sleepDeepLabel(-1.0))
     }
 
+    // --- run 255: the Food tab speaks the band, the protein tile stops truncating ---
+
+    @Test
+    fun `remaining headline is the same sentence the day card prints`() {
+        // Sam, 2026-12-16: My Day read "324 below range" (1,550 - 1,226) while
+        // the Food tab read "474 of 1,700 kcal" (1,700 - 1,226). Both now come
+        // from the band and read the same.
+        val below = calorieRemainingHeadline(1226, 1700, 150)
+        assertEquals("324", below.big)
+        assertEquals("below range", below.label)
+
+        val over = calorieRemainingHeadline(1900, 1700, 150)
+        assertEquals("50", over.big)
+        assertEquals("over range", over.label)
+
+        val inRange = calorieRemainingHeadline(1700, 1700, 150)
+        assertNull(inRange.big)
+        assertEquals("in range", inRange.label)
+    }
+
+    @Test
+    fun `remaining headline has no number when there is nothing to measure`() {
+        val empty = calorieRemainingHeadline(0, 1700, 150)
+        assertNull(empty.big)
+        assertEquals("nothing logged yet", empty.label)
+
+        // No target: the same fallback the day card caption uses.
+        val noTarget = calorieRemainingHeadline(1226, 0, 150)
+        assertEquals("1,226", noTarget.big)
+        assertEquals("kcal eaten", noTarget.label)
+    }
+
+    @Test
+    fun `remaining headline agrees with the day card caption at the band edges`() {
+        // 1,550 is the floor of a 1,700 band with a 150 tolerance: in range.
+        assertEquals("in range", calorieHeroCaption(1550, 1700, 150))
+        assertEquals("in range", calorieRemainingHeadline(1550, 1700, 150).label)
+        // 1,549 is one below the floor, and one below is where the caption says
+        // "1 below range".
+        assertEquals("1 below range", calorieHeroCaption(1549, 1700, 150))
+        assertEquals("1", calorieRemainingHeadline(1549, 1700, 150).big)
+        assertEquals("below range", calorieRemainingHeadline(1549, 1700, 150).label)
+    }
+
+    @Test
+    fun `macro tile value splits into the number and the target so neither truncates`() {
+        // 142 / 157 g at 15sp bold was the one value that did not fit the tile
+        // ("142 / 15…" on Sam's 254 screenshot).
+        assertEquals("142" to "/ 157 g", macroPillParts(142.2, 157))
+        assertEquals("95" to "/ 140 g", macroPillParts(95.0, 140))
+        assertEquals("92" to null, macroPillParts(92.0, 0))
+        assertEquals("—" to "/ 250 g", macroPillParts(null, 250))
+        assertEquals("—" to null, macroPillParts(null, 0))
+    }
+
+    @Test
+    fun `macro pill value still joins the two pieces`() {
+        assertEquals("142 / 157 g", macroPillValue(142.2, 157))
+        assertEquals("92 g", macroPillValue(92.0, 0))
+        assertEquals("—", macroPillValue(null, 0))
+    }
+
 }

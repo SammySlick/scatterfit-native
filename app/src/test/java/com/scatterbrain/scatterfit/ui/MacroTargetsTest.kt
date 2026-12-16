@@ -1,11 +1,15 @@
 package com.scatterbrain.scatterfit.ui
 
 import com.scatterbrain.scatterfit.data.SettingsStorage
-import com.scatterbrain.scatterfit.ui.theme.AccentTeal
+import com.scatterbrain.scatterfit.ui.theme.JudgementGood
+import com.scatterbrain.scatterfit.ui.theme.JudgementWarn
+import com.scatterbrain.scatterfit.ui.theme.MacroCarbs
+import com.scatterbrain.scatterfit.ui.theme.MacroFat
+import com.scatterbrain.scatterfit.ui.theme.MacroProtein
 import com.scatterbrain.scatterfit.ui.theme.StateBad
 import com.scatterbrain.scatterfit.ui.theme.StateLocked
-import com.scatterbrain.scatterfit.ui.theme.TextMuted
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MacroTargetsTest {
@@ -25,31 +29,16 @@ class MacroTargetsTest {
     }
 
     @Test
-    fun `computeMacroBarColor maps zero or missing data to muted`() {
-        assertEquals(TextMuted, computeMacroBarColor(current = 0, target = 200))
-        assertEquals(TextMuted, computeMacroBarColor(current = 0, target = null))
-        assertEquals(TextMuted, computeMacroBarColor(current = 50, target = null))
-        assertEquals(TextMuted, computeMacroBarColor(current = 50, target = 0))
-    }
-
-    @Test
-    fun `computeMacroBarColor maps within or near target to StateLocked green`() {
-        // Target = 200g, 85% is 170g
-        assertEquals(StateLocked, computeMacroBarColor(current = 200, target = 200))
-        assertEquals(StateLocked, computeMacroBarColor(current = 190, target = 200))
-        assertEquals(StateLocked, computeMacroBarColor(current = 175, target = 200))
-    }
-
-    @Test
-    fun `computeMacroBarColor maps over target to StateBad red`() {
-        assertEquals(StateBad, computeMacroBarColor(current = 201, target = 200))
-        assertEquals(StateBad, computeMacroBarColor(current = 250, target = 200))
-    }
-
-    @Test
-    fun `computeMacroBarColor maps in-progress below near-target to AccentTeal`() {
-        assertEquals(AccentTeal, computeMacroBarColor(current = 100, target = 200))
-        assertEquals(AccentTeal, computeMacroBarColor(current = 50, target = 200))
+    fun `macro hues are distinct and none of them is a judgement colour`() {
+        // Sam, 2026-12-16 (run 255): the Food tab was the last place a macro was
+        // judged by colour (protein green at target, carbs and fat red over it).
+        // Macros are category colour on both screens now - the same three hues
+        // as the My Day tiles - so a macro over target must not reach for any
+        // good/warn/bad colour.
+        val hues = listOf(MacroProtein, MacroCarbs, MacroFat)
+        assertEquals(3, hues.toSet().size)
+        val judgement = listOf(StateBad, StateLocked, JudgementGood, JudgementWarn)
+        assertTrue(hues.none { it in judgement })
     }
 
     @Test
@@ -60,5 +49,31 @@ class MacroTargetsTest {
         assertEquals(0, settings.fatTargetG)
         assertEquals("—", formatMacroTarget(settings.carbTargetG.takeIf { it > 0 }))
         assertEquals("—", formatMacroTarget(settings.fatTargetG.takeIf { it > 0 }))
+    }
+
+    // --- run 255: the meal chips have to add up to the hero ---
+
+    @Test
+    fun `apportioned kcal sums to the rounded day total`() {
+        // Sam's 16 Dec screenshot: chips 727 + 413 + 85 = 1,225, hero 1,226.
+        val shown = apportionRounded(listOf(727.4, 413.2, 85.3))
+        assertEquals(1226, shown.sum())
+        assertEquals(listOf(728, 413, 85), shown)
+    }
+
+    @Test
+    fun `apportionment hands leftover units to the biggest remainders`() {
+        // Three .6s: floor to 100 each (300), round the total to 302, so two of
+        // the three get the extra kcal rather than all three rounding up to 303.
+        val shown = apportionRounded(listOf(100.6, 100.6, 100.6))
+        assertEquals(302, shown.sum())
+        assertEquals(2, shown.count { it == 101 })
+    }
+
+    @Test
+    fun `apportionment leaves whole numbers alone and handles an empty day`() {
+        assertEquals(listOf(450, 300), apportionRounded(listOf(450.0, 300.0)))
+        assertEquals(emptyList<Int>(), apportionRounded(emptyList()))
+        assertEquals(listOf(1, 0), apportionRounded(listOf(0.4, 0.4)))
     }
 }

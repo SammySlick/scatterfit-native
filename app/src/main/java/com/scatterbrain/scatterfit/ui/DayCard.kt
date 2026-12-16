@@ -195,12 +195,7 @@ fun DayCard(
     // over, green in range, neutral below. The colour is a judgement
     // (JudgementWarn/Good on text and badge only), the shape is not.
     val heroCaptionState = calorieCaptionState(kcalEaten, kcalTarget, kcalGreen)
-    val heroCaptionFg: Color = when (heroCaptionState) {
-        CalorieCaptionState.OVER -> JudgementWarn
-        CalorieCaptionState.IN_RANGE -> JudgementGood
-        CalorieCaptionState.BELOW -> NeutralAttend
-        CalorieCaptionState.NONE -> TextMuted
-    }
+    val heroCaptionFg: Color = calorieCaptionFg(heroCaptionState)
     val heroCaptionBg: Color = when (heroCaptionState) {
         CalorieCaptionState.OVER -> JudgementWarn.copy(alpha = 0.18f)
         CalorieCaptionState.IN_RANGE -> JudgementGood.copy(alpha = 0.15f)
@@ -378,7 +373,8 @@ fun DayCard(
                         MacroPill(
                             modifier = Modifier.weight(1f),
                             label = "Protein",
-                            value = macroPillValue(protRaw, effectiveSettings.proteinTarget),
+                            value = macroPillParts(protRaw, effectiveSettings.proteinTarget).first,
+                            suffix = macroPillParts(protRaw, effectiveSettings.proteinTarget).second,
                             accent = MacroProtein,
                             fraction = macroFraction(protRaw, effectiveSettings.proteinTarget),
                             onClick = { onMetricClick(MetricId.PROTEIN) }
@@ -386,7 +382,8 @@ fun DayCard(
                         MacroPill(
                             modifier = Modifier.weight(1f),
                             label = "Carbs",
-                            value = macroPillValue(consumedCarbs, effectiveSettings.carbTargetG),
+                            value = macroPillParts(consumedCarbs, effectiveSettings.carbTargetG).first,
+                            suffix = macroPillParts(consumedCarbs, effectiveSettings.carbTargetG).second,
                             accent = MacroCarbs,
                             fraction = macroFraction(consumedCarbs, effectiveSettings.carbTargetG),
                             onClick = { onMetricClick(MetricId.CALORIES_EATEN) }
@@ -394,7 +391,8 @@ fun DayCard(
                         MacroPill(
                             modifier = Modifier.weight(1f),
                             label = "Fat",
-                            value = macroPillValue(consumedFat, effectiveSettings.fatTargetG),
+                            value = macroPillParts(consumedFat, effectiveSettings.fatTargetG).first,
+                            suffix = macroPillParts(consumedFat, effectiveSettings.fatTargetG).second,
                             accent = MacroFat,
                             fraction = macroFraction(consumedFat, effectiveSettings.fatTargetG),
                             onClick = { onMetricClick(MetricId.CALORIES_EATEN) }
@@ -722,6 +720,49 @@ fun calorieCaptionState(eaten: Int, target: Int, green: Int = 150): CalorieCapti
 }
 
 /**
+ * The colour of a band statement for a given state - the ONE rule, shared by the
+ * Day card's pill and the Food tab's hero (run 255).
+ *
+ * Amber over, green in range, neutral below. Colour is the judgement; the shape
+ * of the pill is not (run 254).
+ */
+fun calorieCaptionFg(state: CalorieCaptionState): Color = when (state) {
+    CalorieCaptionState.OVER -> JudgementWarn
+    CalorieCaptionState.IN_RANGE -> JudgementGood
+    CalorieCaptionState.BELOW -> NeutralAttend
+    CalorieCaptionState.NONE -> TextMuted
+}
+
+/**
+ * The Food tab's REMAINING headline, in the same words the Day card's pill uses.
+ *
+ * Sam, 2026-12-16: "My day and the food page show different amounts left in the
+ * calorie pool" - My Day read "324 below range" and the Food tab "474 of 1,700
+ * kcal", because the Food tab never read kcalGreen at all. Both now measure
+ * against the band and print the same sentence.
+ *
+ * [big] is the number to set large (null when there is no number to print: in
+ * range, or nothing logged yet); [label] is the words that follow it.
+ */
+data class RemainingHeadline(val big: String?, val label: String)
+
+fun calorieRemainingHeadline(eaten: Int, target: Int, green: Int = 150): RemainingHeadline {
+    if (target <= 0) {
+        val big = if (eaten > 0) String.format(Locale.US, "%,d", eaten) else null
+        return RemainingHeadline(big, "kcal eaten")
+    }
+    if (eaten <= 0) return RemainingHeadline(null, "nothing logged yet")
+    val g = green.coerceAtLeast(0)
+    val lower = (target - g).coerceAtLeast(0)
+    val upper = target + g
+    return when {
+        eaten > upper -> RemainingHeadline(String.format(Locale.US, "%,d", eaten - upper), "over range")
+        eaten < lower -> RemainingHeadline(String.format(Locale.US, "%,d", lower - eaten), "below range")
+        else -> RemainingHeadline(null, "in range")
+    }
+}
+
+/**
  * "1h 04m deep", or null when the watch did not share sleep stages.
  *
  * A sleep tile that says "last night" is telling Sam something he already knows from
@@ -744,11 +785,27 @@ fun sleepDeepLabel(deepMin: Double): String? {
  * rather than a fact about the data.
  */
 fun macroPillValue(consumed: Double?, target: Int): String {
+    val (numerator, suffix) = macroPillParts(consumed, target)
+    return if (suffix != null) "$numerator $suffix" else numerator
+}
+
+/**
+ * The macro tile's value as two pieces, so the tile can set them at two sizes.
+ *
+ * Sam, 2026-12-16 (run 254 screenshot): the protein tile read "142 / 15…" -
+ * the one macro with a three-digit target was the one that lost it, because
+ * the whole string was 15sp bold in an ~80dp tile with maxLines = 1. Split, the
+ * eaten number keeps 15sp and "/ 157 g" steps down to 12sp muted, which fits
+ * with room to spare (Compose 1.7 has no auto-size to fall back on).
+ *
+ * Returns (numerator, suffix); suffix is null when there is no target to show.
+ */
+fun macroPillParts(consumed: Double?, target: Int): Pair<String, String?> {
     val grams = consumed?.roundToInt()
     return when {
-        grams == null -> if (target > 0) "— / %,d g".format(Locale.US, target) else "—"
-        target > 0 -> "%,d / %,d g".format(Locale.US, grams, target)
-        else -> "%,d g".format(Locale.US, grams)
+        grams == null -> if (target > 0) "\u2014" to "/ %,d g".format(Locale.US, target) else "\u2014" to null
+        target > 0 -> "%,d".format(Locale.US, grams) to "/ %,d g".format(Locale.US, target)
+        else -> "%,d g".format(Locale.US, grams) to null
     }
 }
 
@@ -757,6 +814,8 @@ fun macroPillValue(consumed: Double?, target: Int): String {
 private fun MacroPill(
     label: String,
     value: String,
+    /** "/ 157 g" or null - set at 12sp muted under the 15sp value (run 255). */
+    suffix: String?,
     accent: Color,
     /** Consumed / target, clamped; null when there is no target or no data. */
     fraction: Float?,
@@ -798,14 +857,25 @@ private fun MacroPill(
             fontWeight = FontWeight.SemiBold,
             color = accent
         )
-        Text(
-            text = value,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold,
-            color = TextForeground,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                text = value,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextForeground,
+                maxLines = 1
+            )
+            if (suffix != null) {
+                Text(
+                    text = suffix,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextMuted,
+                    maxLines = 1,
+                    modifier = Modifier.padding(start = 3.dp, bottom = 1.dp)
+                )
+            }
+        }
         // Progress bar, 4dp, in the macro's OWN hue and never a judgement colour.
         //
         // Sam, 2026-11-24: "nothing turns red for being over a macro" - the pill
