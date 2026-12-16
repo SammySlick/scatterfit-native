@@ -517,13 +517,33 @@ fun MyDayScreen(
         DayCard(
             daily = repoDaily,
             dayKey = selectedDay,
-            planName = todayPlan,
             drinksCount = drinkState.loggedDrinks.size,
             onMetricClick = { metricId ->
                 activeMetricId = metricId
             },
             onDrinksClick = {
                 showDrinkLoggerScreen = true
+            },
+            onResetToToday = { selectedDay = todayKey },
+            settings = settings,
+            consumedKcal = consumedKcal,
+            consumedProtein = consumedProtein,
+            consumedCarbs = consumedCarbs,
+            consumedFat = consumedFat,
+            stepsTotal = repoDaily?.steps?.get(selectedDay),
+            estimatedSteps = dayEstimatedSteps,
+            onAdjustStepsClick = { showAdjustStepsSheet = true },
+            modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
+        )
+
+        // The day's context in its own card, under the calorie card rather than
+        // inside it (2026-12-16): what you ate, then what the day looked like.
+        DayActivityCard(
+            daily = repoDaily,
+            dayKey = selectedDay,
+            planName = todayPlan,
+            onMetricClick = { metricId ->
+                activeMetricId = metricId
             },
             onPlanEditorClick = onOpenTraining,
             onWeighInClick = {
@@ -536,15 +556,6 @@ fun MyDayScreen(
                     showWeighInDialog = true
                 }
             },
-            onResetToToday = { selectedDay = todayKey },
-            settings = settings,
-            consumedKcal = consumedKcal,
-            consumedProtein = consumedProtein,
-            consumedCarbs = consumedCarbs,
-            consumedFat = consumedFat,
-            stepsTotal = repoDaily?.steps?.get(selectedDay),
-            estimatedSteps = dayEstimatedSteps,
-            onAdjustStepsClick = { showAdjustStepsSheet = true },
             modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
         )
 

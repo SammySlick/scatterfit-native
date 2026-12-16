@@ -64,6 +64,7 @@ import com.scatterbrain.scatterfit.core.MovingAverage
 import com.scatterbrain.scatterfit.core.lastNDayKeys
 import com.scatterbrain.scatterfit.core.todayKey
 import com.scatterbrain.scatterfit.ui.theme.AccentTeal
+import com.scatterbrain.scatterfit.ui.theme.AppCardShape
 import com.scatterbrain.scatterfit.ui.theme.AppCardSurface
 import com.scatterbrain.scatterfit.ui.theme.BorderDefault
 import com.scatterbrain.scatterfit.ui.theme.ChartBlue
@@ -198,7 +199,7 @@ fun MetricPageScreen(
         // 2. Hero block: value + unit + verdict pill + delta context line
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(12.dp),
+            shape = AppCardShape,
             colors = CardDefaults.cardColors(containerColor = AppCardSurface),
             border = BorderStroke(1.dp, BorderDefault)
         ) {
@@ -399,7 +400,7 @@ fun MetricPageScreen(
         // 5. Insight slot: 13sp foreground semibold call-to-action sentence
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(12.dp),
+            shape = AppCardShape,
             colors = CardDefaults.cardColors(containerColor = AppCardSurface),
             border = BorderStroke(1.dp, BorderDefault)
         ) {
@@ -437,7 +438,7 @@ fun MetricPageScreen(
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppCardShape,
                 colors = CardDefaults.cardColors(containerColor = AppCardSurface),
                 border = BorderStroke(1.dp, BorderDefault)
             ) {
@@ -656,7 +657,7 @@ internal fun MetricChartCard(
         modifier = modifier
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier),
-        shape = RoundedCornerShape(12.dp),
+        shape = AppCardShape,
         colors = CardDefaults.cardColors(containerColor = AppCardSurface),
         border = BorderStroke(1.dp, BorderDefault)
     ) {

@@ -93,6 +93,7 @@ import com.scatterbrain.scatterfit.ui.theme.DarkCardSurface
 import com.scatterbrain.scatterfit.ui.theme.domainSurface
 import com.scatterbrain.scatterfit.ui.theme.mealSlotAccent
 import com.scatterbrain.scatterfit.ui.theme.JudgementWarn
+import com.scatterbrain.scatterfit.ui.theme.MacroProtein
 import com.scatterbrain.scatterfit.ui.theme.SecondaryFill
 import com.scatterbrain.scatterfit.ui.theme.StateBad
 import com.scatterbrain.scatterfit.ui.theme.StateLocked
@@ -1133,7 +1134,7 @@ private fun MealSectionCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             // Section Header
@@ -1160,7 +1161,7 @@ private fun MealSectionCard(
                     ) {
                         Text(
                             text = sectionTitle,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = accent
                         )
@@ -1169,13 +1170,13 @@ private fun MealSectionCard(
                         if (totalKcal > 0) {
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .background(accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(accent.copy(alpha = 0.16f))
+                                    .padding(horizontal = 8.dp, vertical = 3.dp)
                             ) {
                                 Text(
                                     text = "$totalKcal kcal",
-                                    fontSize = 12.sp,
+                                    fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = accent
                                 )
@@ -1194,7 +1195,7 @@ private fun MealSectionCard(
                     if (totalKcal > 0 && macroParts.isNotEmpty()) {
                         Text(
                             text = macroParts.joinToString("  \u00b7  "),
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                             color = TextMuted
                         )
                     }
@@ -1204,16 +1205,18 @@ private fun MealSectionCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    // "+" button to add meal to this section
+                    // "+" button to add meal to this section. Bare glyph on the
+                    // card, no filled circle (2026-12-16, run 252): the mock has
+                    // it as a plain teal plus, and a grey disc behind a plus is
+                    // a button that looks like a badge.
                     Box(
                         modifier = Modifier
-                            .size(28.dp)
+                            .size(32.dp)
                             .clip(CircleShape)
-                            .background(SecondaryFill)
                             .clickable { onAddClick() },
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("+", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TealHighlight)
+                        Text("+", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TealHighlight)
                     }
 
                     // Chevron expand/collapse
@@ -1431,7 +1434,7 @@ private fun MealItemContent(
             ) {
                 Text(
                     text = meal.name.ifBlank { "Meal" },
-                    fontSize = 13.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextForeground,
                     maxLines = 1,
@@ -1456,7 +1459,7 @@ private fun MealItemContent(
             ).joinToString("  \u00b7  ")
             Text(
                 text = subLine,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 color = TextMuted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1466,15 +1469,17 @@ private fun MealItemContent(
         Column(horizontalAlignment = Alignment.End) {
             Text(
                 text = "${meal.kcal.toInt()} kcal",
-                fontSize = 13.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextForeground
             )
             meal.protein?.let {
                 Text(
                     text = "${it.toInt()}g P",
-                    fontSize = 12.sp,
-                    color = TealHighlight
+                    fontSize = 13.sp,
+                    // The protein hue, not the page teal: the My Day protein
+                    // tile is MacroProtein and this is the same word.
+                    color = MacroProtein
                 )
             }
         }

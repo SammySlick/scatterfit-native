@@ -91,7 +91,7 @@ fun MetrixScreen(
             .fillMaxSize()
             .background(com.scatterbrain.scatterfit.ui.theme.AppBackground),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -215,7 +215,7 @@ private fun MetricChartHeader(
                 // the finding. The all-caps card labels were the terminal-screen
                 // tell we took out on 24 Nov and this card was still doing it.
                 text = def.label,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = metricDomainColor(def.id)
             )
@@ -227,7 +227,7 @@ private fun MetricChartHeader(
                 } else {
                     formatMetricValue(def, latest)
                 },
-                fontSize = 22.sp,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 color = if (latest == null) TextMuted else TextForeground
             )

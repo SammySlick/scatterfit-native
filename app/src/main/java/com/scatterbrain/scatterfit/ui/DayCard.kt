@@ -128,11 +128,8 @@ fun DayCard(
     modifier: Modifier = Modifier,
     dayKey: String = remember { todayKey() },
     settings: ScoringSettings? = null,
-    planName: String? = null,
     drinksCount: Int? = null,
     onMetricClick: (MetricId) -> Unit = {},
-    onPlanEditorClick: (() -> Unit)? = null,
-    onWeighInClick: (() -> Unit)? = null,
     onDrinksClick: (() -> Unit)? = null,
     onResetToToday: (() -> Unit)? = null,
     consumedKcal: Double? = null,
@@ -153,7 +150,6 @@ fun DayCard(
         settings ?: SettingsStorage(context).loadSettings()
     }
 
-    val isTrainingDay = planName != null && !planName.equals("Rest day", ignoreCase = true)
     val totalSteps = stepsTotal ?: daily?.steps?.get(dayKey) ?: 0.0
     val deviceStepsVal = (totalSteps - estimatedSteps.toDouble()).coerceAtLeast(0.0)
 
@@ -219,7 +215,7 @@ fun DayCard(
                         // section shout.
                         Text(
                             text = "Calories",
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
                             // The fuel hue: the same colour the meal cards and the
                             // carbs pill use, so the top of Today and the food log
@@ -243,11 +239,35 @@ fun DayCard(
                                 lineHeight = 22.sp
                             )
                         }
-                        Text(
-                            text = heroCaptionText,
-                            fontSize = 12.sp,
-                            color = heroCaptionColor
-                        )
+                        // "136 over range" as a filled badge (2026-12-16, run 252).
+                        // It was 12sp amber text under a 52sp number - the one
+                        // judgement the card makes and the least visible thing on
+                        // it. Only the OVER side gets the badge: "in range" and
+                        // "400 below range" stay quiet muted text, because a badge
+                        // on "below range" at 8am is a verdict on the clock, not
+                        // on the day.
+                        if (isOverBand) {
+                            Box(
+                                modifier = Modifier
+                                    .padding(top = 4.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(JudgementWarn.copy(alpha = 0.18f))
+                                    .padding(horizontal = 8.dp, vertical = 3.dp)
+                            ) {
+                                Text(
+                                    text = heroCaptionText,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = JudgementWarn
+                                )
+                            }
+                        } else {
+                            Text(
+                                text = heroCaptionText,
+                                fontSize = 13.sp,
+                                color = heroCaptionColor
+                            )
+                        }
                         // "1,391 food + 443 alcohol", only on days with a drink.
                         //
                         // Sam, 2026-11-26: "I don't think the alcohol calories are
@@ -260,9 +280,9 @@ fun DayCard(
                         if (heroSplitText != null) {
                             Text(
                                 text = heroSplitText,
-                                fontSize = 12.sp,
+                                fontSize = 13.sp,
                                 color = DomainDrink,
-                                lineHeight = 16.sp
+                                lineHeight = 17.sp
                             )
                         }
                     }
@@ -380,8 +400,92 @@ fun DayCard(
                 }
             }
 
-            HorizontalDivider(color = BorderDefault, thickness = 1.dp)
+            // PART 5 — DRINKS SECTION (hidden until >= 1 drink logged today)
+            val todayUnits = daily?.alcoholUnits?.get(dayKey) ?: 0.0
+            val todayKcal = daily?.alcoholKcal?.get(dayKey) ?: 0.0
+            val todayDrinksCount = drinksCount ?: if (todayUnits > 0.0) kotlin.math.ceil(todayUnits).toInt() else 0
 
+            if (isDrinksSectionVisible(todayDrinksCount, todayUnits)) {
+                HorizontalDivider(color = BorderDefault, thickness = 1.dp)
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onDrinksClick?.invoke() ?: onMetricClick(MetricId.ALCOHOL_UNITS) }
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        WineIcon(modifier = Modifier.size(16.dp), tint = DomainDrink)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            // Sentence case, and the alcohol section's own hue. It
+                            // was SHOUTING in grey, which is the same treatment as a
+                            // form field label and the reason this block read as a
+                            // warning rather than as part of the day.
+                            text = "Drinks today",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = DomainDrink,
+                            letterSpacing = 0.sp
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        DrinksStatChip(
+                            modifier = Modifier.weight(1f),
+                            value = "$todayDrinksCount",
+                            label = "DRINKS"
+                        )
+                        DrinksStatChip(
+                            modifier = Modifier.weight(1f),
+                            value = if (todayUnits % 1.0 == 0.0) "${todayUnits.toInt()}" else "%.1f".format(Locale.US, todayUnits),
+                            label = "UNITS"
+                        )
+                        DrinksStatChip(
+                            modifier = Modifier.weight(1f),
+                            value = String.format(Locale.US, "%,d", todayKcal.roundToInt()),
+                            label = "KCAL"
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The second card on My Day: today's session, then Sleep | Weight.
+ *
+ * 2026-12-16: this used to be the bottom half of ONE card (hero + macros +
+ * steps + training + sleep/weight + drinks all in a single Card). Gemini's
+ * mock - which Sam asked to actually look like - splits it in two, and it
+ * reads better: the first card is what he EATS, the second is the day's
+ * context, which is what the screen is for. Nothing was added; the block is
+ * the same code, moved into its own Card.
+ */
+@Composable
+fun DayActivityCard(
+    daily: AssembledDaily?,
+    modifier: Modifier = Modifier,
+    dayKey: String = remember { todayKey() },
+    planName: String? = null,
+    onMetricClick: (MetricId) -> Unit = {},
+    onPlanEditorClick: (() -> Unit)? = null,
+    onWeighInClick: (() -> Unit)? = null,
+) {
+    val isTrainingDay = planName != null && !planName.equals("Rest day", ignoreCase = true)
+
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = AppCardShape,
+        colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
+        border = BorderStroke(0.dp, Color.Transparent)
+    ) {
+        Column {
             // PART 3 — TRAINING ROW
             DayCardTrainingRow(
                 isTrainingDay = isTrainingDay,
@@ -392,13 +496,6 @@ fun DayCard(
             HorizontalDivider(color = BorderDefault, thickness = 1.dp)
 
             // PART 4 — CONTEXT TILES (two side-by-side)
-            //
-            // 2026-12-16 polish pass: these were two Card()s inside the Card, with
-            // their own tinted fills - a card in a card, which is what makes a
-            // screen read as boxes rather than as content. Now they are two plain
-            // columns on the card itself, split by a hairline. The domain hue
-            // stays on the label and the icon, which is where it was doing the
-            // work anyway.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -469,60 +566,6 @@ fun DayCard(
                     accent = DomainBody,
                     onClick = onWeighInClick
                 )
-            }
-
-            // PART 5 — DRINKS SECTION (hidden until >= 1 drink logged today)
-            val todayUnits = daily?.alcoholUnits?.get(dayKey) ?: 0.0
-            val todayKcal = daily?.alcoholKcal?.get(dayKey) ?: 0.0
-            val todayDrinksCount = drinksCount ?: if (todayUnits > 0.0) kotlin.math.ceil(todayUnits).toInt() else 0
-
-            if (isDrinksSectionVisible(todayDrinksCount, todayUnits)) {
-                HorizontalDivider(color = BorderDefault, thickness = 1.dp)
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onDrinksClick?.invoke() ?: onMetricClick(MetricId.ALCOHOL_UNITS) }
-                        .padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        WineIcon(modifier = Modifier.size(16.dp), tint = DomainDrink)
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            // Sentence case, and the alcohol section's own hue. It
-                            // was SHOUTING in grey, which is the same treatment as a
-                            // form field label and the reason this block read as a
-                            // warning rather than as part of the day.
-                            text = "Drinks today",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = DomainDrink,
-                            letterSpacing = 0.sp
-                        )
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        DrinksStatChip(
-                            modifier = Modifier.weight(1f),
-                            value = "$todayDrinksCount",
-                            label = "DRINKS"
-                        )
-                        DrinksStatChip(
-                            modifier = Modifier.weight(1f),
-                            value = if (todayUnits % 1.0 == 0.0) "${todayUnits.toInt()}" else "%.1f".format(Locale.US, todayUnits),
-                            label = "UNITS"
-                        )
-                        DrinksStatChip(
-                            modifier = Modifier.weight(1f),
-                            value = String.format(Locale.US, "%,d", todayKcal.roundToInt()),
-                            label = "KCAL"
-                        )
-                    }
-                }
             }
         }
     }
@@ -664,26 +707,34 @@ private fun MacroPill(
     Column(
         modifier = modifier
             .graphicsLayer { this.alpha = alpha }
-            .clip(RoundedCornerShape(12.dp))
-            .background(accent.copy(alpha = 0.13f))
+            .clip(RoundedCornerShape(14.dp))
+            // A tinted PANEL, not a wash (2026-12-16, run 252). The pill was
+            // accent at 13% alpha over the card, which is a difference of about
+            // eight RGB points - present in the code, invisible on the phone.
+            // Sam: "the UI doesn't really look any different". The mock's tiles
+            // are solid panels of the macro's own hue, and that is what makes
+            // the row read as three coloured blocks instead of three grey ones.
+            // 0.22 is the strength: enough to be a block, low enough that the
+            // 15sp value still clears it on contrast.
+            .background(domainSurface(accent, 0.22f))
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick
             )
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         Text(
             text = label,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
             color = accent
         )
         Text(
             text = value,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
             color = TextForeground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -697,13 +748,13 @@ private fun MacroPill(
         // does, and it stops at the end of the track whether or not the target
         // was met. The track is the hue at low alpha so an empty day still looks
         // like a tile rather than a hole.
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(6.dp))
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(4.dp)
+                .height(5.dp)
                 .clip(CircleShape)
-                .background(accent.copy(alpha = 0.22f))
+                .background(accent.copy(alpha = 0.26f))
         ) {
             if (fraction != null && fraction > 0f) {
                 Box(
@@ -993,7 +1044,7 @@ private fun DayCardContextCard(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = label,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     // The domain hue on the label, at full strength: this is the
                     // name of the card, so it is the one element that should say
@@ -1019,8 +1070,8 @@ private fun DayCardContextCard(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = secondaryText,
-                fontSize = 12.sp,
-                lineHeight = 15.sp,
+                fontSize = 13.sp,
+                lineHeight = 16.sp,
                 color = TextMuted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1092,6 +1143,10 @@ fun DayCardPartialPreview() {
         )
         DayCard(
             daily = mockDaily,
+            dayKey = today
+        )
+        DayActivityCard(
+            daily = mockDaily,
             dayKey = today,
             planName = "Hypertrophy Push"
         )
@@ -1115,6 +1170,10 @@ fun DayCardCompletePreview() {
             zone = ZoneId.of("UTC")
         )
         DayCard(
+            daily = mockDaily,
+            dayKey = today
+        )
+        DayActivityCard(
             daily = mockDaily,
             dayKey = today,
             planName = "Rest day"
