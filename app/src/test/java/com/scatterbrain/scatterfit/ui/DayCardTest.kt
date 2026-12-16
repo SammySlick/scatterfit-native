@@ -348,7 +348,7 @@ class DayCardTest {
         // ("142 / 15…" on Sam's 254 screenshot).
         assertEquals("142" to "/ 157 g", macroPillParts(142.2, 157))
         assertEquals("95" to "/ 140 g", macroPillParts(95.0, 140))
-        assertEquals("92" to null, macroPillParts(92.0, 0))
+        assertEquals("92 g" to null, macroPillParts(92.0, 0))
         assertEquals("—" to "/ 250 g", macroPillParts(null, 250))
         assertEquals("—" to null, macroPillParts(null, 0))
     }
