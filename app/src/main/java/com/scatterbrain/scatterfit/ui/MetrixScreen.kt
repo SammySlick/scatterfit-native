@@ -38,6 +38,7 @@ import com.scatterbrain.scatterfit.data.SettingsStorage
 import com.scatterbrain.scatterfit.data.StoreDailySource
 import com.scatterbrain.scatterfit.ui.theme.DomainBody
 import com.scatterbrain.scatterfit.ui.theme.DomainDrink
+import com.scatterbrain.scatterfit.ui.theme.ChartBlue
 import com.scatterbrain.scatterfit.ui.theme.DomainFuel
 import com.scatterbrain.scatterfit.ui.theme.DomainMove
 import com.scatterbrain.scatterfit.ui.theme.DomainSleep
@@ -135,6 +136,31 @@ fun MetrixScreen(
             }
             val latest = points.lastOrNull { it.value != null }?.value
 
+            // Weight draws body fat on the same card (2026-12-16). The chart
+            // component already supported a second series on its own axis - the
+            // list simply never passed one, so "Body Comp" was a weight chart
+            // with a name that promised two measures.
+            val bodyFatPoints = remember(def, repoDaily, dayKeys) {
+                if (def.id != MetricId.WEIGHT) null
+                else repoDaily?.let { daily ->
+                    StoreDailySource.fromDaily(daily, pick = { d, k -> d.bodyFat[k] }).series(dayKeys)
+                }
+            }
+            val latestBodyFat = bodyFatPoints?.lastOrNull { it.value != null }?.value
+            val bodyFatSecondary = remember(bodyFatPoints) {
+                bodyFatPoints?.let { pts ->
+                    SecondaryPoints(
+                        label = "Body fat",
+                        unit = "%",
+                        points = pts,
+                        color = ChartBlue,
+                        format = { v ->
+                            v?.let { String.format(Locale.US, "%.1f%%", it) } ?: "\u2014"
+                        },
+                    )
+                }
+            }
+
             MetricChartCard(
                 points = points,
                 chartType = if (def.chart) MetricChartType.LINE else MetricChartType.BAR,
@@ -143,7 +169,20 @@ fun MetrixScreen(
                 targetValue = chartTargetFor(def.id, effectiveSettings),
                 chartHeight = 118.dp,
                 seriesColor = metricDomainColor(def.id),
-                header = { MetricChartHeader(def = def, latest = latest, onOpen = { openMetric = def.id }) },
+                secondary = bodyFatSecondary,
+                // The header already prints the latest value; a legend dot
+                // repeating it was a second copy of the same number. The legend
+                // now carries only what is NOT in the header: the target line and
+                // any second series.
+                showPrimaryLegend = false,
+                header = {
+                    MetricChartHeader(
+                        def = def,
+                        latest = latest,
+                        bodyFat = latestBodyFat,
+                        onOpen = { openMetric = def.id },
+                    )
+                },
             )
         }
 
@@ -157,7 +196,12 @@ fun MetrixScreen(
 }
 
 @Composable
-private fun MetricChartHeader(def: MetricDef, latest: Double?, onOpen: () -> Unit) {
+private fun MetricChartHeader(
+    def: MetricDef,
+    latest: Double?,
+    bodyFat: Double? = null,
+    onOpen: () -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -167,13 +211,22 @@ private fun MetricChartHeader(def: MetricDef, latest: Double?, onOpen: () -> Uni
     ) {
         Column {
             Text(
-                text = def.label.uppercase(Locale.US),
-                fontSize = 11.sp,
+                // Sentence case, not the 11sp SHOUT it was: the domain hue does
+                // the finding. The all-caps card labels were the terminal-screen
+                // tell we took out on 24 Nov and this card was still doing it.
+                text = def.label,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = metricDomainColor(def.id)
             )
             Text(
-                text = formatMetricValue(def, latest),
+                // Weight carries its second measure in the header, because the
+                // card draws both: "96.9 kg · 22.4%".
+                text = if (def.id == MetricId.WEIGHT && latest != null && bodyFat != null) {
+                    "${formatMetricValue(def, latest)}  \u00b7  ${String.format(Locale.US, "%.1f%%", bodyFat)}"
+                } else {
+                    formatMetricValue(def, latest)
+                },
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
                 color = if (latest == null) TextMuted else TextForeground

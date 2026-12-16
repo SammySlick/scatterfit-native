@@ -39,6 +39,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.IconButton
@@ -85,6 +86,7 @@ import com.scatterbrain.scatterfit.core.ScoringSettings
 import com.scatterbrain.scatterfit.core.todayKey
 import com.scatterbrain.scatterfit.ui.theme.AccentTeal
 import com.scatterbrain.scatterfit.ui.theme.AppBackground
+import com.scatterbrain.scatterfit.ui.theme.AppCardShape
 import com.scatterbrain.scatterfit.ui.theme.BorderDefault
 import com.scatterbrain.scatterfit.ui.theme.BorderInput
 import com.scatterbrain.scatterfit.ui.theme.DarkCardSurface
@@ -411,7 +413,7 @@ fun FoodHomeScreen(
                 // 2. MACRO CARD (the BWS hero)
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = AppCardShape,
                     colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
                     border = BorderStroke(1.dp, BorderDefault)
                 ) {
@@ -1121,7 +1123,7 @@ private fun MealSectionCard(
 
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
+        shape = AppCardShape,
         // One hue per meal slot: Breakfast, Lunch, Dinner and Snacks are four
         // stacked lists that were previously identical grey blocks. The hue is
         // the only thing that has to differ - the layout already matches.
@@ -1135,6 +1137,12 @@ private fun MealSectionCard(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             // Section Header
+            //
+            // Two lines, 2026-12-16: the title and the kcal pill on line one,
+            // the macro split on line two. Before this, title + kcal + P + C + F
+            // were all on one Row, and a day with 4 items squeezed the macro
+            // chips into a wrapped pile beside the title (visible in Sam's
+            // 15 Dec screenshot).
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1142,43 +1150,53 @@ private fun MealSectionCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.weight(1f)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    Text(
-                        text = sectionTitle,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = accent
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = sectionTitle,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = accent
+                        )
+
+                        // e.g. the "733 kcal" pill beside the slot name
+                        if (totalKcal > 0) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(accent.copy(alpha = 0.15f))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            ) {
+                                Text(
+                                    text = "$totalKcal kcal",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = accent
+                                )
+                            }
+                        }
+                    }
+
+                    // "P: 25g · C: 79g · F: 34g" - a macro with nothing in it is
+                    // left out rather than printed as 0g, the same rule the old
+                    // inline chips followed.
+                    val macroParts = listOfNotNull(
+                        if (totalProtein > 0) "P: ${totalProtein}g" else null,
+                        if (totalCarbs > 0) "C: ${totalCarbs}g" else null,
+                        if (totalFat > 0) "F: ${totalFat}g" else null,
                     )
-
-                    // Section summary chips inline: e.g. "312 kcal" teal chip + P/C/F chips
-                    if (totalKcal > 0) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(accent.copy(alpha = 0.15f))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
-                        ) {
-                            Text(
-                                text = "$totalKcal kcal",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = accent
-                            )
-                        }
-
-                        if (totalProtein > 0) {
-                            Text("P: ${totalProtein}g", fontSize = 12.sp, color = TextMuted)
-                        }
-                        if (totalCarbs > 0) {
-                            Text("C: ${totalCarbs}g", fontSize = 12.sp, color = TextMuted)
-                        }
-                        if (totalFat > 0) {
-                            Text("F: ${totalFat}g", fontSize = 12.sp, color = TextMuted)
-                        }
+                    if (totalKcal > 0 && macroParts.isNotEmpty()) {
+                        Text(
+                            text = macroParts.joinToString("  \u00b7  "),
+                            fontSize = 12.sp,
+                            color = TextMuted
+                        )
                     }
                 }
 
@@ -1222,11 +1240,24 @@ private fun MealSectionCard(
                         modifier = Modifier.padding(vertical = 4.dp)
                     )
                 } else {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Rows sit straight on the meal card, split by hairlines; no
+                    // box inside a box (2026-12-16). rowSurface is the card's own
+                    // colour - the swipe foreground needs an opaque fill so the
+                    // Edit/Delete buttons stay hidden behind it.
+                    val rowSurface = domainSurface(accent)
+                    Column {
                         // LOCAL MEALS: swipe-left to reveal actions
-                        localMeals.forEach { meal ->
+                        localMeals.forEachIndexed { index, meal ->
+                            if (index > 0) {
+                                HorizontalDivider(
+                                    color = BorderDefault,
+                                    thickness = 1.dp,
+                                    modifier = Modifier.padding(vertical = 2.dp)
+                                )
+                            }
                             SwipeableMealRow(
                                 meal = meal,
+                                surface = rowSurface,
                                 onEditClick = { onEditMeal(meal) },
                                 onDeleteClick = { onDeleteMeal(meal) }
                             )
@@ -1256,7 +1287,12 @@ private fun MealSectionCard(
 
                             if (isOtherAppsExpanded) {
                                 otherAppMeals.forEach { hcMeal ->
-                                    ReadonlyMealRow(meal = hcMeal)
+                                    HorizontalDivider(
+                                        color = BorderDefault,
+                                        thickness = 1.dp,
+                                        modifier = Modifier.padding(vertical = 2.dp)
+                                    )
+                                    ReadonlyMealRow(meal = hcMeal, surface = rowSurface)
                                 }
                             }
                         }
@@ -1273,6 +1309,9 @@ fun SwipeableMealRow(
     onEditClick: (LoggedMeal) -> Unit,
     onDeleteClick: (LoggedMeal) -> Unit,
     modifier: Modifier = Modifier,
+    /** The colour behind the row - the meal card's own surface. Required so
+     *  the foreground can cover the revealed Edit/Delete buttons. */
+    surface: Color = DarkCardSurface,
 ) {
     var swipeOffset by remember { mutableFloatStateOf(0f) }
     val maxRevealWidth = 140.dp
@@ -1283,7 +1322,7 @@ fun SwipeableMealRow(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(DarkCardSurface)
+            .background(surface)
     ) {
         // Underneath: Actions revealed on swipe left
         Row(
@@ -1342,8 +1381,8 @@ fun SwipeableMealRow(
                     }
                 )
                 .clip(RoundedCornerShape(8.dp))
-                .background(SecondaryFill)
-                .padding(horizontal = 10.dp, vertical = 8.dp)
+                .background(surface)
+                .padding(vertical = 8.dp)
         ) {
             MealItemContent(meal = meal)
         }
@@ -1354,13 +1393,14 @@ fun SwipeableMealRow(
 fun ReadonlyMealRow(
     meal: LoggedMeal,
     modifier: Modifier = Modifier,
+    surface: Color = DarkCardSurface,
 ) {
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(SecondaryFill.copy(alpha = 0.6f))
-            .padding(horizontal = 10.dp, vertical = 8.dp)
+            .background(surface)
+            .padding(vertical = 8.dp)
     ) {
         MealItemContent(meal = meal, tag = "External")
     }
@@ -1379,8 +1419,16 @@ private fun MealItemContent(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
+        // Line 1: the food. Line 2: portion and time. 2026-12-16: the serving
+        // used to sit inline after the name with a leading dot ("9 pieces" +
+        // "391 kcal" on the right ran together as "9 pieces391 kcal" in Sam's
+        // 15 Dec screenshot); the portion has its own line now, which is also
+        // where MFP puts it.
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 Text(
                     text = meal.name.ifBlank { "Meal" },
                     fontSize = 13.sp,
@@ -1390,18 +1438,10 @@ private fun MealItemContent(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
                 )
-                if (!meal.portionLabel.isNullOrBlank()) {
-                    Text(
-                        text = "· ${meal.portionLabel}",
-                        fontSize = 12.sp,
-                        color = TextMuted,
-                        maxLines = 1
-                    )
-                }
                 if (tag != null) {
                     Text(
                         text = tag,
-                        fontSize = 12.sp,
+                        fontSize = 11.sp,
                         color = TextMuted,
                         modifier = Modifier
                             .clip(RoundedCornerShape(4.dp))
@@ -1410,10 +1450,16 @@ private fun MealItemContent(
                     )
                 }
             }
+            val subLine = listOfNotNull(
+                meal.portionLabel?.takeIf { it.isNotBlank() },
+                timeStr
+            ).joinToString("  \u00b7  ")
             Text(
-                text = timeStr,
+                text = subLine,
                 fontSize = 12.sp,
-                color = TextMuted
+                color = TextMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
 

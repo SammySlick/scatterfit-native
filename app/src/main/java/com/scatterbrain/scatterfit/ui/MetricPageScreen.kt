@@ -9,6 +9,8 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -593,6 +595,7 @@ private fun DrawScope.drawConnectedSeries(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun MetricChartCard(
     points: List<MetricPoint>,
@@ -602,8 +605,10 @@ internal fun MetricChartCard(
     secondary: SecondaryPoints? = null,
     average: List<Double?> = emptyList(),
     primaryLabel: String? = null,
-    /** Dashed reference line at the metric's target, and a "target" label on it. */
+    /** Dash-dot legend line: a dashed line at the metric's target. */
     targetValue: Double? = null,
+    /** False when the header already prints the value the primary dot would repeat. */
+    showPrimaryLegend: Boolean = true,
     chartHeight: Dp = 140.dp,
     /** Short X label for a day key. Passed in so a 7-day chart can use weekdays. */
     xLabel: (String) -> String = ::shortAxisDay,
@@ -782,8 +787,9 @@ internal fun MetricChartCard(
                     )
                 }
 
-                // Target line: dashed and labelled on the line itself, so it
-                // needs no legend entry to be understood.
+                // Target line: dashed. The line is named in the LEGEND, not on
+                // the canvas: a word drawn at the right end of the line landed on
+                // top of the last bar on every bar chart (seen 15 Dec).
                 targetValue?.let { t ->
                     if (t in plotMin..plotMax) {
                         val ty = yOf(t)
@@ -794,14 +800,6 @@ internal fun MetricChartCard(
                             strokeWidth = 1.dp.toPx(),
                             pathEffect = PathEffect.dashPathEffect(
                                 floatArrayOf(4.dp.toPx(), 4.dp.toPx()), 0f
-                            )
-                        )
-                        val layout = measurer.measure(AnnotatedString("target"), axisStyle)
-                        drawText(
-                            textLayoutResult = layout,
-                            topLeft = Offset(
-                                x = plotRight - layout.size.width,
-                                y = (ty - layout.size.height - 1.dp.toPx()).coerceAtLeast(0f)
                             )
                         )
                     }
@@ -899,20 +897,27 @@ internal fun MetricChartCard(
             }
 
             // Legend. Units live on the Y axis now, so this names the series
-            // rather than substituting for the axis.
+            // rather than substituting for the axis. FlowRow: with a second
+            // series, a 7-day average and a target all listed, one Row runs off
+            // the right edge on a phone.
             val legendPrimary = primaryLabel ?: secondaryPrimaryLabel(points, formatValue)
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                LegendDot(color = seriesColor, label = legendPrimary)
+                if (showPrimaryLegend) {
+                    LegendDot(color = seriesColor, label = legendPrimary)
+                }
                 secondary?.let { sec -> LegendDot(color = sec.color, label = sec.label) }
                 if (hasAverage && latestAverage != null) {
                     LegendDot(
                         color = AverageLine,
                         label = "7-day avg " + formatValue(latestAverage),
                     )
+                }
+                targetValue?.let { t ->
+                    LegendDash(label = "Target " + formatValue(t))
                 }
             }
         }
@@ -928,6 +933,24 @@ private val AverageLine = TextForeground.copy(alpha = 0.45f)
 private fun secondaryPrimaryLabel(points: List<MetricPoint>, formatValue: (Double?) -> String): String {
     val latest = points.lastOrNull { it.value != null }?.value
     return if (latest != null) formatValue(latest) else "Weight"
+}
+
+@Composable
+private fun LegendDash(label: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        Canvas(modifier = Modifier.size(width = 12.dp, height = 6.dp)) {
+            drawLine(
+                color = TextMuted,
+                start = Offset(0f, size.height / 2f),
+                end = Offset(size.width, size.height / 2f),
+                strokeWidth = 1.5.dp.toPx(),
+                pathEffect = PathEffect.dashPathEffect(
+                    floatArrayOf(3.dp.toPx(), 3.dp.toPx()), 0f
+                )
+            )
+        }
+        Text(text = label, fontSize = 12.sp, color = TextMuted)
+    }
 }
 
 @Composable

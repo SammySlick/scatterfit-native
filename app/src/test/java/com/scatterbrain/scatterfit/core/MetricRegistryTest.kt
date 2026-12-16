@@ -43,7 +43,7 @@ class MetricRegistryTest {
     fun `tabs match the web metric set in web order`() {
         val labels = MetricRegistry.TABS.map { it.label }
         assertEquals(
-            listOf("Steps", "Body Comp", "Calories", "Macros", "Alcohol", "Sleep", "HR Zones", "Resting HR"),
+            listOf("Steps", "Weight", "Calories", "Protein", "Alcohol", "Sleep", "Training", "Resting HR"),
             labels,
         )
     }

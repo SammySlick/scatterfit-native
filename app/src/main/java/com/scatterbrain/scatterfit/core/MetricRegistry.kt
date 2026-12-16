@@ -40,7 +40,7 @@ object MetricRegistry {
             valueFrom = { d, k -> d.steps[k] },
         ),
         MetricDef(
-            id = MetricId.WEIGHT, label = "Body Comp", unit = "kg", chart = true,
+            id = MetricId.WEIGHT, label = "Weight", unit = "kg", chart = true,
             rolling = true, decimals = 1, axisPolicy = AxisPolicy.TIGHT,
             methods = listOf(RecordMethod.WEIGHT, RecordMethod.BODY_FAT),
             valueFrom = { d, k -> d.weight[k] },
@@ -52,7 +52,7 @@ object MetricRegistry {
             valueFrom = { d, k -> d.caloriesEaten[k] },
         ),
         MetricDef(
-            id = MetricId.PROTEIN, label = "Macros", unit = "g", chart = false,
+            id = MetricId.PROTEIN, label = "Protein", unit = "g", chart = false,
             rolling = true, decimals = 0, axisPolicy = AxisPolicy.ZERO,
             methods = listOf(RecordMethod.NUTRITION),
             valueFrom = { d, k -> d.protein[k] },
@@ -70,7 +70,7 @@ object MetricRegistry {
             valueFrom = { d, k -> d.sleep[k]?.let { it.totalMin / 60.0 } },
         ),
         MetricDef(
-            id = MetricId.TRAINING_MINUTES, label = "HR Zones", unit = "min", chart = false,
+            id = MetricId.TRAINING_MINUTES, label = "Training", unit = "min", chart = false,
             rolling = false, decimals = 0, axisPolicy = AxisPolicy.ZERO,
             methods = listOf(RecordMethod.HEART_RATE),
             valueFrom = { d, k -> d.trainingMinutes[k] },
