@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.scatterbrain.scatterfit.data.SettingsStorage
 import com.scatterbrain.scatterfit.sync.SyncHub
 import com.scatterbrain.scatterfit.ui.theme.AppBackground
+import com.scatterbrain.scatterfit.ui.theme.BorderDefault
 import com.scatterbrain.scatterfit.ui.theme.DarkCardSurface
 import com.scatterbrain.scatterfit.ui.theme.ScatterFitTheme
 import com.scatterbrain.scatterfit.ui.theme.TealHighlight
@@ -305,7 +306,7 @@ fun BottomNavBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(Color(0xFF2C2F33))
+                .background(BorderDefault)
         )
 
         Row(
@@ -415,7 +416,7 @@ fun AskScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF0E0F10)),
+            .background(AppBackground),
         contentAlignment = Alignment.Center
     ) {
         Text(

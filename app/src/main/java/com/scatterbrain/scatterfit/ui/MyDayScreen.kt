@@ -590,7 +590,7 @@ fun MyDayScreen(
                     .fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-                border = BorderStroke(0.dp, Color.Transparent)
+                border = BorderStroke(1.dp, BorderDefault)
             ) {
                 Row(
                     modifier = Modifier
@@ -868,7 +868,7 @@ fun QuickActionsStrip(
         modifier = modifier.fillMaxWidth(),
         shape = AppCardShape,
         colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-        border = BorderStroke(0.dp, Color.Transparent)
+        border = BorderStroke(1.dp, BorderDefault)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),

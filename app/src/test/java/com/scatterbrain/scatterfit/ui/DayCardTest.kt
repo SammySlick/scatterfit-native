@@ -216,6 +216,38 @@ class DayCardTest {
         assertEquals("kcal eaten", calorieHeroCaption(1_240, 0, 150))
     }
 
+    // --- The caption pill's state, 2026-12-16 (run 254) -----------------------
+    // Sam: "the 'x below/above range' needs to be in a pill regardless of whether
+    // it's above range." The pill is now constant across the band; only the
+    // colour changes, so the state has to be derivable without parsing the text.
+
+    @Test
+    fun `caption state is over, in range or below exactly where the caption says so`() {
+        assertEquals(CalorieCaptionState.OVER, calorieCaptionState(2_300, 2_000, 150))
+        assertEquals(CalorieCaptionState.IN_RANGE, calorieCaptionState(2_098, 2_000, 150))
+        assertEquals(CalorieCaptionState.IN_RANGE, calorieCaptionState(1_850, 2_000, 150))
+        assertEquals(CalorieCaptionState.IN_RANGE, calorieCaptionState(2_150, 2_000, 150))
+        assertEquals(CalorieCaptionState.BELOW, calorieCaptionState(1_650, 2_000, 150))
+    }
+
+    @Test
+    fun `caption state is none when there is no band to describe`() {
+        // No target, or nothing logged: the caption is not a range statement and
+        // gets no pill.
+        assertEquals(CalorieCaptionState.NONE, calorieCaptionState(1_240, 0, 150))
+        assertEquals(CalorieCaptionState.NONE, calorieCaptionState(0, 2_000, 150))
+    }
+
+    @Test
+    fun `caption state handles a zero band and a target below the band width`() {
+        // 150 band on a 100 target: the floor clamps at zero, so 50 is in range
+        // and only an empty day is below.
+        assertEquals(CalorieCaptionState.IN_RANGE, calorieCaptionState(50, 100, 150))
+        assertEquals(CalorieCaptionState.OVER, calorieCaptionState(251, 100, 150))
+        assertEquals(CalorieCaptionState.BELOW, calorieCaptionState(50, 2_000, 0))
+        assertEquals(CalorieCaptionState.IN_RANGE, calorieCaptionState(2_000, 2_000, 0))
+    }
+
     @Test
     fun `macro pill shows eaten and target when there is a target`() {
         assertEquals("92 / 160 g", macroPillValue(92.4, 160))

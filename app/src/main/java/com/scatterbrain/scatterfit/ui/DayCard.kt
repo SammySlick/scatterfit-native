@@ -63,7 +63,9 @@ import com.scatterbrain.scatterfit.ui.theme.MacroCarbs
 import com.scatterbrain.scatterfit.ui.theme.MacroFat
 import com.scatterbrain.scatterfit.ui.theme.MacroProtein
 import com.scatterbrain.scatterfit.ui.theme.domainSurface
+import com.scatterbrain.scatterfit.ui.theme.JudgementGood
 import com.scatterbrain.scatterfit.ui.theme.JudgementWarn
+import com.scatterbrain.scatterfit.ui.theme.NeutralAttend
 import com.scatterbrain.scatterfit.ui.theme.ScatterFitTheme
 import com.scatterbrain.scatterfit.ui.theme.SecondaryFill
 import com.scatterbrain.scatterfit.ui.theme.StateBad
@@ -170,7 +172,6 @@ fun DayCard(
     // obsessing over it." The app already judged with a band (kcalTarget +- kcalGreen);
     // it was only the DISPLAY that used a point, which is why 2,098 against 2,000 read
     // "98 over" in amber while squareBand() called the same day green.
-    val isOverBand = kcalTarget > 0 && kcalEaten > kcalTarget + kcalGreen
 
     // HERO, 2026-11-24: "big n/n calories eaten Vs calorie target" (Sam).
     // Before this the card showed kcal-remaining as the hero AND kcal-eaten in a
@@ -183,16 +184,38 @@ fun DayCard(
     val heroEatenText = String.format(Locale.US, "%,d", kcalEaten)
     val heroBandText = calorieBandLabel(kcalTarget, kcalGreen)
     val heroCaptionText = calorieHeroCaption(kcalEaten, kcalTarget, kcalGreen)
-    // Amber on the caption only, and only outside the band. The big numbers stay
-    // foreground: colouring the eaten figure red for a 20 kcal overshoot would make
-    // the card shout at Sam over a rounding error.
-    val heroCaptionColor = if (isOverBand) JudgementWarn else TextMuted
+    // The caption is a pill in EVERY range state now, not only over (2026-12-16,
+    // run 254). Sam: "the 'x below/above range' needs to be in a pill regardless
+    // of whether it's above range." Run 252 had given the badge to the overshoot
+    // only, on the argument that a badge on "400 below range" at 8am is a
+    // verdict on the clock. True, but it left the line changing SHAPE as the day
+    // went on - a pill after 9pm and plain text before it, the same words in two
+    // different kinds of box - and the card is supposed to read the same at any
+    // hour. So the pill is constant; only its COLOUR follows the state: amber
+    // over, green in range, neutral below. The colour is a judgement
+    // (JudgementWarn/Good on text and badge only), the shape is not.
+    val heroCaptionState = calorieCaptionState(kcalEaten, kcalTarget, kcalGreen)
+    val heroCaptionFg: Color = when (heroCaptionState) {
+        CalorieCaptionState.OVER -> JudgementWarn
+        CalorieCaptionState.IN_RANGE -> JudgementGood
+        CalorieCaptionState.BELOW -> NeutralAttend
+        CalorieCaptionState.NONE -> TextMuted
+    }
+    val heroCaptionBg: Color = when (heroCaptionState) {
+        CalorieCaptionState.OVER -> JudgementWarn.copy(alpha = 0.18f)
+        CalorieCaptionState.IN_RANGE -> JudgementGood.copy(alpha = 0.15f)
+        CalorieCaptionState.BELOW -> NeutralAttend.copy(alpha = 0.10f)
+        CalorieCaptionState.NONE -> Color.Transparent
+    }
 
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = AppCardShape,
         colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-        border = BorderStroke(0.dp, Color.Transparent)
+        // 1dp rim (run 254). With the page down to #0B0D10 the card is found by
+        // this edge, not by being lighter than the page - the same hairline as
+        // the day-streak pill and the divider inside the activity card.
+        border = BorderStroke(1.dp, BorderDefault)
     ) {
         Column {
             // HERO TOP: eaten / target, the ticked counter, and Back to today
@@ -258,33 +281,31 @@ fun DayCard(
                                 lineHeight = 22.sp
                             )
                         }
-                        // "136 over range" as a filled badge (2026-12-16, run 252).
-                        // It was 12sp amber text under a 52sp number - the one
-                        // judgement the card makes and the least visible thing on
-                        // it. Only the OVER side gets the badge: "in range" and
-                        // "400 below range" stay quiet muted text, because a badge
-                        // on "below range" at 8am is a verdict on the clock, not
-                        // on the day.
-                        if (isOverBand) {
+                        // "136 over range" as a pill (run 252; pill in every range
+                        // state since run 254). Non-range captions ("nothing logged
+                        // yet", "kcal eaten" with no target) stay plain text: they
+                        // are not a statement about a band and have no state to
+                        // colour.
+                        if (heroCaptionState != CalorieCaptionState.NONE) {
                             Box(
                                 modifier = Modifier
                                     .padding(top = 4.dp)
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(JudgementWarn.copy(alpha = 0.18f))
+                                    .background(heroCaptionBg)
                                     .padding(horizontal = 8.dp, vertical = 3.dp)
                             ) {
                                 Text(
                                     text = heroCaptionText,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = JudgementWarn
+                                    color = heroCaptionFg
                                 )
                             }
                         } else {
                             Text(
                                 text = heroCaptionText,
                                 fontSize = 13.sp,
-                                color = heroCaptionColor
+                                color = TextMuted
                             )
                         }
                         // "1,391 food + 443 alcohol", only on days with a drink.
@@ -508,7 +529,7 @@ fun DayActivityCard(
         modifier = modifier.fillMaxWidth(),
         shape = AppCardShape,
         colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-        border = BorderStroke(0.dp, Color.Transparent)
+        border = BorderStroke(1.dp, BorderDefault)
     ) {
         Column {
             // PART 3 — TRAINING ROW
@@ -676,6 +697,27 @@ fun calorieHeroCaption(eaten: Int, target: Int, green: Int = 150): String {
         eaten > upper -> "%,d over range".format(Locale.US, eaten - upper)
         eaten < lower -> "%,d below range".format(Locale.US, lower - eaten)
         else -> "in range"
+    }
+}
+
+/**
+ * Which of the three band states the hero caption is describing, or NONE when
+ * there is no band to describe (no target, or nothing logged yet).
+ *
+ * Exists so the pill's COLOUR can be chosen from the state without the caption
+ * text being parsed back out of a formatted string.
+ */
+enum class CalorieCaptionState { OVER, IN_RANGE, BELOW, NONE }
+
+fun calorieCaptionState(eaten: Int, target: Int, green: Int = 150): CalorieCaptionState {
+    if (target <= 0 || eaten <= 0) return CalorieCaptionState.NONE
+    val g = green.coerceAtLeast(0)
+    val lower = (target - g).coerceAtLeast(0)
+    val upper = target + g
+    return when {
+        eaten > upper -> CalorieCaptionState.OVER
+        eaten < lower -> CalorieCaptionState.BELOW
+        else -> CalorieCaptionState.IN_RANGE
     }
 }
 
