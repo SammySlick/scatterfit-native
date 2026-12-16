@@ -223,13 +223,32 @@ fun DayCard(
                             color = DomainFuel,
                             modifier = Modifier.padding(bottom = 2.dp)
                         )
-                        Text(
-                            text = heroEatenText,
-                            fontSize = 52.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = TextForeground,
-                            lineHeight = 52.sp
-                        )
+                        // "727 kcal" on ONE line (2026-12-16, run 253, Gemini's
+                        // mock). It was the number alone with the unit only in
+                        // the band underneath, so the biggest figure on the
+                        // screen had no unit of its own. The 52sp-plus-unit
+                        // overflow that made us split it in November was a bet
+                        // on 52sp + a 20sp band on one line with a tick counter
+                        // beside it; the counter is gone and this is a 17sp
+                        // unit on the same baseline, which fits a 360dp screen
+                        // with room over.
+                        Row(verticalAlignment = Alignment.Bottom) {
+                            Text(
+                                text = heroEatenText,
+                                fontSize = 52.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = TextForeground,
+                                lineHeight = 52.sp
+                            )
+                            Text(
+                                text = "kcal",
+                                fontSize = 17.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = TextMuted,
+                                lineHeight = 22.sp,
+                                modifier = Modifier.padding(start = 6.dp, bottom = 8.dp)
+                            )
+                        }
                         if (heroBandText != null) {
                             Text(
                                 text = heroBandText,
@@ -375,7 +394,13 @@ fun DayCard(
                     val stepColor = getBarColor(computeStepsBarColor(stepRaw, stepTarget))
                     DayCardBarRow(
                         icon = { FootstepsIcon(modifier = Modifier.size(14.dp), tint = DomainMove) },
-                        label = "Steps",
+                        // "Steps: 1,480 of 8,000" on the left, the link on the
+                        // right (run 253). The label, the link and the numbers
+                        // used to sit either side of a gap that put the link in
+                        // the middle of a sentence - "Steps  Adjust steps ...
+                        // 1,480 of 8,000".
+                        label = "Steps:",
+                        valueInline = true,
                         currentText = String.format(Locale.US, "%,d", totalSteps.roundToInt()),
                         targetText = "of %,d".format(Locale.US, stepTarget),
                         progressFraction = stepFraction,
@@ -796,6 +821,9 @@ private fun DayCardBarRow(
     modifier: Modifier = Modifier,
     breakdownText: String? = null,
     trailingAffordance: (@Composable () -> Unit)? = null,
+    // Steps put the count beside the label ("Steps: 1,480 of 8,000") and the
+    // link at the far right. Every other row keeps the count right-aligned.
+    valueInline: Boolean = false,
     // Steps keep their bar: a step count is an accumulation you finish, so a bar
     // genuinely answers "how far through the day am I". Calories and protein do not
     // — a half-full calorie bar at 6pm reads as a verdict on a target you may not
@@ -831,6 +859,25 @@ private fun DayCardBarRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+            val valueCluster: @Composable () -> Unit = {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        text = currentText,
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextForeground
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = targetText,
+                        fontSize = 12.sp,
+                        lineHeight = 14.sp,
+                        color = TextMuted
+                    )
+                }
+            }
+
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -842,26 +889,17 @@ private fun DayCardBarRow(
                     color = labelColor,
                     fontWeight = FontWeight.SemiBold
                 )
-                if (trailingAffordance != null) {
+                if (valueInline) {
+                    valueCluster()
+                } else if (trailingAffordance != null) {
                     trailingAffordance()
                 }
             }
 
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(
-                    text = currentText,
-                    fontSize = 14.sp,
-                    lineHeight = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextForeground
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = targetText,
-                    fontSize = 12.sp,
-                    lineHeight = 14.sp,
-                    color = TextMuted
-                )
+            if (valueInline) {
+                if (trailingAffordance != null) trailingAffordance()
+            } else {
+                valueCluster()
             }
         }
 

@@ -640,7 +640,11 @@ fun MyDayScreen(
 
         SyncAgeLabel(isSyncing = isSyncing, hasData = hasData != null)
 
-        Spacer(modifier = Modifier.height(100.dp))
+        // 100dp was a clearance for a nav bar that now lives in the Scaffold's
+        // bottomBar - innerPadding already accounts for it and for the system
+        // gesture bar. It left a screen-height of nothing under the last card
+        // (run 253). 16dp is the space the last card wants below it.
+        Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }
@@ -953,8 +957,12 @@ private fun QuickActionButton(
     ) {
         Box(
             modifier = Modifier
-                .size(34.dp)
-                .clip(CircleShape)
+                .size(36.dp)
+                // Rounded square, not a disc (run 253). The mock's four tiles
+                // are 12dp-cornered squares; the filled circles read heavier
+                // and made the strip look like four buttons floating rather
+                // than four divisions of one card.
+                .clip(RoundedCornerShape(12.dp))
                 .background(AccentTeal.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center
         ) {
