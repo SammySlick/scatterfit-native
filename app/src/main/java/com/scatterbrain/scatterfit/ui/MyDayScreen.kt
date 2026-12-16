@@ -90,6 +90,7 @@ import com.scatterbrain.scatterfit.data.DailyRepository
 import com.scatterbrain.scatterfit.sync.SyncHub
 import com.scatterbrain.scatterfit.ui.theme.AccentTeal
 import com.scatterbrain.scatterfit.ui.theme.AppBackground
+import com.scatterbrain.scatterfit.ui.theme.AppCardShape
 import com.scatterbrain.scatterfit.ui.theme.AppCardSurface
 import com.scatterbrain.scatterfit.ui.theme.BorderDefault
 import com.scatterbrain.scatterfit.ui.theme.DarkCardSurface
@@ -433,7 +434,7 @@ fun MyDayScreen(
                         onDragCancel = { dragTotal = 0f }
                     )
                 },
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // TOP BAR: (Streak chip, My Day title, Calendar + Settings icons)
             Row(
@@ -844,39 +845,59 @@ fun QuickActionsStrip(
     onLogWeightClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    // One card, four tiles, hairlines between them (2026-12-16 polish pass).
+    // These were four separate cards in a row: four rounded rectangles a few
+    // pixels apart is the single clearest tell of a screen built a button at a
+    // time. The row is the thing, the four actions are divisions of it.
+    Card(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        shape = AppCardShape,
+        colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
+        border = BorderStroke(0.dp, Color.Transparent)
     ) {
-        QuickActionButton(
-            label = "Log food",
-            icon = { UtensilsIcon(modifier = Modifier.size(18.dp), tint = AccentTeal) },
-            onClick = onLogFoodClick,
-            modifier = Modifier.weight(1f)
-        )
-
-        QuickActionButton(
-            label = "Scan",
-            icon = { CameraIcon(modifier = Modifier.size(18.dp), tint = AccentTeal) },
-            onClick = onScanFoodClick,
-            modifier = Modifier.weight(1f)
-        )
-
-        QuickActionButton(
-            label = "Log drink",
-            icon = { GlassWaterIcon(modifier = Modifier.size(18.dp), tint = AccentTeal) },
-            onClick = onLogDrinkClick,
-            modifier = Modifier.weight(1f)
-        )
-
-        QuickActionButton(
-            label = "Log weight",
-            icon = { ScaleIcon(modifier = Modifier.size(18.dp), tint = AccentTeal) },
-            onClick = onLogWeightClick,
-            modifier = Modifier.weight(1f)
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            QuickActionButton(
+                label = "Log food",
+                icon = { UtensilsIcon(modifier = Modifier.size(18.dp), tint = AccentTeal) },
+                onClick = onLogFoodClick,
+                modifier = Modifier.weight(1f)
+            )
+            QuickActionDivider()
+            QuickActionButton(
+                label = "Scan",
+                icon = { CameraIcon(modifier = Modifier.size(18.dp), tint = AccentTeal) },
+                onClick = onScanFoodClick,
+                modifier = Modifier.weight(1f)
+            )
+            QuickActionDivider()
+            QuickActionButton(
+                label = "Log drink",
+                icon = { GlassWaterIcon(modifier = Modifier.size(18.dp), tint = AccentTeal) },
+                onClick = onLogDrinkClick,
+                modifier = Modifier.weight(1f)
+            )
+            QuickActionDivider()
+            QuickActionButton(
+                label = "Log weight",
+                icon = { ScaleIcon(modifier = Modifier.size(18.dp), tint = AccentTeal) },
+                onClick = onLogWeightClick,
+                modifier = Modifier.weight(1f)
+            )
+        }
     }
+}
+
+@Composable
+private fun QuickActionDivider() {
+    Box(
+        modifier = Modifier
+            .width(1.dp)
+            .height(32.dp)
+            .background(BorderDefault)
+    )
 }
 
 @Composable
@@ -900,7 +921,7 @@ private fun QuickActionButton(
     )
     val haptic = LocalHapticFeedback.current
 
-    Card(
+    Column(
         modifier = modifier
             .graphicsLayer {
                 this.alpha = alpha
@@ -914,37 +935,29 @@ private fun QuickActionButton(
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onClick()
                 }
-            ),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-        border = BorderStroke(0.dp, Color.Transparent)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(AccentTeal.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center
-            ) {
-                icon()
-            }
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = label,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = TextMuted,
-                textAlign = TextAlign.Center,
-                maxLines = 1
             )
+            .padding(vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(CircleShape)
+                .background(AccentTeal.copy(alpha = 0.15f)),
+            contentAlignment = Alignment.Center
+        ) {
+            icon()
         }
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = TextMuted,
+            textAlign = TextAlign.Center,
+            maxLines = 1
+        )
     }
 }
 

@@ -235,6 +235,24 @@ class DayCardTest {
     }
 
     @Test
+    fun `macro bar fills to the fraction of target and stops at the end`() {
+        // 120 of 160 g is three quarters of the way, 200 of 160 is full - the
+        // bar is a "how far through the day", not a verdict on a missed target.
+        assertEquals(0.75f, macroFraction(120.0, 160)!!, 0.001f)
+        assertEquals(1.0f, macroFraction(200.0, 160)!!, 0.001f)
+        assertEquals(0.0f, macroFraction(0.0, 160)!!, 0.001f)
+    }
+
+    @Test
+    fun `macro bar is absent without a target or without data`() {
+        // Same distinction the pill's em dash makes: no data is not 0 g, and a
+        // bar needs something to be full of.
+        assertNull(macroFraction(null, 160))
+        assertNull(macroFraction(120.0, 0))
+        assertNull(macroFraction(120.0, -5))
+    }
+
+    @Test
     fun `sleep context line reads deep sleep and pads the minutes`() {
         // 1h 4m, not "1h 4m deep" with a stray space, and not "64m".
         assertEquals("1h 04m deep", sleepDeepLabel(64.0))

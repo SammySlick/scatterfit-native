@@ -41,24 +41,28 @@ val ManropeFontFamily = FontFamily(
 val Typography = Typography(
     displayLarge = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.ExtraBold,
         fontSize = 56.sp,
         lineHeight = 56.sp,
     ),
     displayMedium = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.Bold,
         fontSize = 44.sp,
         lineHeight = 48.sp,
     ),
     headlineMedium = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.Bold,
         fontSize = 28.sp,
         lineHeight = 32.sp,
     ),
     titleLarge = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 26.sp,
@@ -66,6 +70,7 @@ val Typography = Typography(
     ),
     titleMedium = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.SemiBold,
         fontSize = 16.sp,
         lineHeight = 24.sp,
@@ -73,6 +78,7 @@ val Typography = Typography(
     ),
     bodyLarge = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
@@ -80,6 +86,7 @@ val Typography = Typography(
     ),
     bodyMedium = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
         lineHeight = 20.sp,
@@ -87,6 +94,7 @@ val Typography = Typography(
     ),
     bodySmall = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
@@ -94,18 +102,21 @@ val Typography = Typography(
     ),
     labelLarge = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.Bold,
         fontSize = 14.sp,
         lineHeight = 20.sp,
     ),
     labelMedium = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.SemiBold,
         fontSize = 12.sp,
         lineHeight = 16.sp,
     ),
     labelSmall = TextStyle(
         fontFamily = ManropeFontFamily,
+        fontFeatureSettings = "tnum",   // tabular figures: digits hold their width
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         lineHeight = 16.sp,

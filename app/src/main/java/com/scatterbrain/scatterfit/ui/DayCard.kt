@@ -51,6 +51,7 @@ import com.scatterbrain.scatterfit.data.SettingsStorage
 import com.scatterbrain.scatterfit.data.SleepNight
 import com.scatterbrain.scatterfit.data.ZoneBounds
 import com.scatterbrain.scatterfit.ui.theme.AccentTeal
+import com.scatterbrain.scatterfit.ui.theme.AppCardShape
 import com.scatterbrain.scatterfit.ui.theme.BorderDefault
 import com.scatterbrain.scatterfit.ui.theme.DarkCardSurface
 import com.scatterbrain.scatterfit.ui.theme.DomainBody
@@ -193,13 +194,13 @@ fun DayCard(
 
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = AppCardShape,
         colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
         border = BorderStroke(0.dp, Color.Transparent)
     ) {
         Column {
             // HERO TOP: eaten / target, the ticked counter, and Back to today
-            Column(modifier = Modifier.padding(20.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -319,6 +320,7 @@ fun DayCard(
                             label = "Protein",
                             value = macroPillValue(protRaw, effectiveSettings.proteinTarget),
                             accent = MacroProtein,
+                            fraction = macroFraction(protRaw, effectiveSettings.proteinTarget),
                             onClick = { onMetricClick(MetricId.PROTEIN) }
                         )
                         MacroPill(
@@ -326,6 +328,7 @@ fun DayCard(
                             label = "Carbs",
                             value = macroPillValue(consumedCarbs, effectiveSettings.carbTargetG),
                             accent = MacroCarbs,
+                            fraction = macroFraction(consumedCarbs, effectiveSettings.carbTargetG),
                             onClick = { onMetricClick(MetricId.CALORIES_EATEN) }
                         )
                         MacroPill(
@@ -333,6 +336,7 @@ fun DayCard(
                             label = "Fat",
                             value = macroPillValue(consumedFat, effectiveSettings.fatTargetG),
                             accent = MacroFat,
+                            fraction = macroFraction(consumedFat, effectiveSettings.fatTargetG),
                             onClick = { onMetricClick(MetricId.CALORIES_EATEN) }
                         )
                     }
@@ -387,12 +391,19 @@ fun DayCard(
 
             HorizontalDivider(color = BorderDefault, thickness = 1.dp)
 
-            // PART 4 — CONTEXT CARDS (two side-by-side)
+            // PART 4 — CONTEXT TILES (two side-by-side)
+            //
+            // 2026-12-16 polish pass: these were two Card()s inside the Card, with
+            // their own tinted fills - a card in a card, which is what makes a
+            // screen read as boxes rather than as content. Now they are two plain
+            // columns on the card itself, split by a hairline. The domain hue
+            // stays on the label and the icon, which is where it was doing the
+            // work anyway.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 // Sleep Card
                 val sleepNight = daily?.sleep?.get(dayKey)
@@ -421,6 +432,15 @@ fun DayCard(
                     secondaryText = sleepSecondary,
                     accent = DomainSleep,
                     onClick = { onMetricClick(MetricId.SLEEP) }
+                )
+
+                // Hairline between the two tiles, not a card edge.
+                Box(
+                    modifier = Modifier
+                        .padding(horizontal = 14.dp)
+                        .width(1.dp)
+                        .height(40.dp)
+                        .background(BorderDefault)
                 )
 
                 // Weight Card
@@ -628,6 +648,8 @@ private fun MacroPill(
     label: String,
     value: String,
     accent: Color,
+    /** Consumed / target, clamped; null when there is no target or no data. */
+    fraction: Float?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -666,7 +688,47 @@ private fun MacroPill(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
+        // Progress bar, 4dp, in the macro's OWN hue and never a judgement colour.
+        //
+        // Sam, 2026-11-24: "nothing turns red for being over a macro" - the pill
+        // has always been a category cue, and a bar under a number is the one
+        // thing most likely to be read as a scoreboard. The bar says "how far
+        // through the day's protein am I", which is the same job the steps bar
+        // does, and it stops at the end of the track whether or not the target
+        // was met. The track is the hue at low alpha so an empty day still looks
+        // like a tile rather than a hole.
+        Spacer(modifier = Modifier.height(4.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+                .clip(CircleShape)
+                .background(accent.copy(alpha = 0.22f))
+        ) {
+            if (fraction != null && fraction > 0f) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(fraction = fraction.coerceIn(0f, 1f))
+                        .fillMaxHeight()
+                        .background(accent)
+                )
+            }
+        }
     }
+}
+
+/**
+ * Consumed / target as the fill fraction of a macro bar.
+ *
+ * Null when there is no target (a bar can only be "how full" against
+ * something) or no data at all - which is a different thing from 0 g, the
+ * same distinction macroPillValue makes with its em dash. Over target is 1.0,
+ * not more: the bar has no room to say "400% of protein" and trying to would
+ * just paint over the tile.
+ */
+fun macroFraction(consumed: Double?, target: Int): Float? {
+    if (consumed == null || target <= 0) return null
+    return (consumed / target).toFloat().coerceIn(0f, 1f)
 }
 
 @Composable
@@ -907,7 +969,9 @@ private fun DayCardContextCard(
         label = "contextCardAlpha"
     )
 
-    Card(
+    // NOT a Card any more (2026-12-16): a column on the parent card, split from
+    // its neighbour by a hairline. See the comment at the call site.
+    Column(
         modifier = modifier
             .graphicsLayer { this.alpha = alpha }
             .then(
@@ -918,15 +982,9 @@ private fun DayCardContextCard(
                         onClick = onClick
                     )
                 } else Modifier
-            ),
-        shape = RoundedCornerShape(12.dp),
-        // Tinted by domain, not painted a status colour: see Color.kt v4. Two
-        // cards side by side now differ in hue as well as luminance, which is
-        // the difference between "a card" and "that card".
-        colors = CardDefaults.cardColors(containerColor = domainSurface(accent)),
-        border = BorderStroke(0.dp, Color.Transparent)
+            )
     ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             // Icon + label on one line. They were stacked (icon above the number, no
             // label at all), which is why these two cards read as mystery tiles: a
             // moon and a pair of scales, then a number, then a fragment of context.
@@ -980,9 +1038,7 @@ private fun DrinksStatChip(
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(SecondaryFill)
-            .border(BorderStroke(1.dp, BorderDefault), RoundedCornerShape(12.dp))
-            .padding(vertical = 12.dp),
+            .padding(vertical = 4.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(
