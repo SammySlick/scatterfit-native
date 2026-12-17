@@ -944,16 +944,59 @@ class OpenFoodFactsTest {
 
     @Test
     fun `brand scoped query wraps the brand in a wildcard and keeps the dish words`() {
-        assertEquals("brands:*walkers* AND crisps", brandScopedQuery("walkers crisps"))
-        assertEquals("brands:*oatly*", brandScopedQuery("oatly"))
-        assertEquals("brands:*costa* AND tuna melt", brandScopedQuery("costa tuna melt"))
+        assertEquals("(brands:*walkers* OR brands:*Walkers*) AND crisps", brandScopedQuery("walkers crisps", "walkers"))
+        assertEquals("(brands:*oatly* OR brands:*Oatly*)", brandScopedQuery("oatly", "oatly"))
+        assertEquals("(brands:*costa* OR brands:*Costa*) AND tuna melt", brandScopedQuery("costa tuna melt", "costa"))
     }
 
     @Test
-    fun `a first word too short to be a brand does not get a brand-scoped query`() {
-        assertNull("'oat' is not a brand", brandScopedQuery("oat milk"))
-        assertNull(brandScopedQuery(""))
-        assertNull(brandScopedQuery("   "))
+    fun `the brand does not have to be the first word`() {
+        // "tuna melt costa" and "costa tuna melt" are the same question.
+        assertEquals(
+            brandScopedQuery("costa tuna melt", "costa"),
+            brandScopedQuery("tuna melt costa", "costa"),
+        )
+    }
+
+    @Test
+    fun `both spellings of the brand are asked for, because the index does not normalise case`() {
+        // Live 2026-12-17: brands:*costa* = 1,035 products, brands:*Costa* = 616.
+        assertEquals("(brands:*costa* OR brands:*Costa*) AND tuna melt", brandScopedQuery("tuna melt Costa", "Costa"))
+    }
+
+    @Test
+    fun `every long word of a query is a brand candidate`() {
+        assertEquals(listOf("tuna", "melt", "costa"), brandCandidates("tuna melt costa"))
+        assertEquals(listOf("milk"), brandCandidates("oat milk"))
+        assertTrue(brandCandidates("").isEmpty())
+    }
+
+    @Test
+    fun `brand attempts try any word of an empty search but only odd words of a good one`() {
+        // The plain search for "tuna melt costa" returns nothing, so every word is fair.
+        assertEquals(
+            listOf("melt", "costa", "tuna"),
+            brandAttempts("tuna melt costa", emptyList(), foodWords = setOf("tuna")),
+        )
+        // The plain search for "chicken breast" found 100 products: no need to ask
+        // whether "chicken" or "breast" is a brand.
+        assertEquals(
+            emptyList<String>(),
+            brandAttempts(
+                "chicken breast",
+                listOf(ProductResult(code = "1", productName = "Chicken breast", brands = "xx:butcher-s-special")),
+                foodWords = setOf("chicken", "breast"),
+            ),
+        )
+        // A word the page already names as a brand is never asked about again.
+        assertEquals(
+            emptyList<String>(),
+            brandAttempts(
+                "walkers crisps",
+                listOf(ProductResult(code = "1", productName = "Crisps", brands = "xx:walkers")),
+                foodWords = setOf("crisps"),
+            ),
+        )
     }
 
     @Test
@@ -961,6 +1004,8 @@ class OpenFoodFactsTest {
         val page = listOf(ProductResult(code = "1", productName = "Crisps", brands = "Walkers"))
         assertTrue(pageNamesBrand(page, "walkers"))
         assertFalse(pageNamesBrand(page, "costa"))
+        // Punctuation in the tag must not hide the brand: xx:McDonald's is "mcdonalds".
+        assertTrue(pageNamesBrand(listOf(ProductResult(code = "2", productName = "Big Mac", brands = "xx:McDonald's")), "mcdonalds"))
     }
 
     @Test

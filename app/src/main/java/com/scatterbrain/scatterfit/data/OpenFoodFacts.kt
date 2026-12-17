@@ -545,28 +545,76 @@ fun rankProducts(
     .take(limit)
     .map { it.first }
 
-/** The first word of a query, when it is long enough to plausibly be a brand. */
-fun brandToken(query: String): String? =
-    normaliseQuery(query).split(" ").firstOrNull()?.takeIf { it.length >= 4 }
+/**
+ * Every word of a query that could plausibly be a brand name: four letters or more.
+ *
+ * Position means nothing. "costa tuna melt" and "tuna melt costa" ask the same
+ * question, so the first word is not privileged - the caller tries each candidate
+ * and lets the returned page say which one was the brand.
+ */
+fun brandCandidates(query: String): List<String> =
+    normaliseQuery(query).split(" ").filter { it.length >= 4 }.distinct()
 
 /**
- * The Search-a-licious brand-scoped query for [query], or null when there is no
- * brand-shaped word to scope on.
+ * Which words of [query] to ask about as brands, best guess first.
+ *
+ * Words the page already shows as a brand are dropped - there is nothing to add.
+ * Words that name a food are tried last, and only when the plain search came back
+ * empty: "chicken breast" found 100 products and should not spend a request asking
+ * whether "chicken" is a brand, while "tuna melt costa" found none and needs every
+ * word considered. Capped at [budget] so a long query cannot burn a request per word.
+ */
+fun brandAttempts(
+    query: String,
+    primaryPage: List<ProductResult>,
+    foodWords: Set<String> = emptySet(),
+    budget: Int = 3,
+): List<String> {
+    val words = brandCandidates(query).filter { !pageNamesBrand(primaryPage, it) }
+    val eligible = if (primaryPage.isEmpty()) words
+        else words.filter { it.lowercase() !in foodWords }
+    return eligible.sortedBy { if (it.lowercase() in foodWords) 1 else 0 }.take(budget)
+}
+
+/**
+ * The brands clause for one candidate word.
  *
  * Verified live 2026-12-17: the index stores brands as taxonomy tags with a language
  * prefix ("xx:walkers"), and `brands:"walkers"` matches NOTHING, while
  * `brands:*walkers*` does match. A wildcard also covers brands whose prefix is not
  * "xx", so this needs no prefix list.
+ *
+ * The index does NOT normalise the case of the tags: "*costa*" finds 1,035 products
+ * and "*Costa*" 616, because both `xx:costa` and `xx:Costa` exist. Android keyboards
+ * capitalise the first letter, so a query typed on a phone arrives as "Costa tuna
+ * melt" and would only ever look at the smaller half. Both spellings, one clause.
  */
-fun brandScopedQuery(query: String): String? {
-    val first = brandToken(query) ?: return null
-    val rest = normaliseQuery(query).split(" ").drop(1).joinToString(" ")
-    return if (rest.isBlank()) "brands:*$first*" else "brands:*$first* AND $rest"
+fun brandClause(token: String): String {
+    val lower = token.lowercase()
+    val capitalised = lower.replaceFirstChar { it.uppercase() }
+    return if (capitalised == lower) "brands:*$lower*"
+    else "(brands:*$lower* OR brands:*$capitalised*)"
 }
 
+/**
+ * The Search-a-licious query for [query] with [token] read as the brand: the rest of
+ * the query stays as ordinary terms, so the dish still has to match.
+ */
+fun brandScopedQuery(query: String, token: String): String {
+    val rest = normaliseQuery(query).split(" ").filter { it != token }.joinToString(" ")
+    val brand = brandClause(token)
+    return if (rest.isBlank()) brand else "$brand AND $rest"
+}
+
+/** Letters and digits only, so "McDonald's" and "mcdonalds" compare equal. */
+private fun brandSlug(s: String): String = s.lowercase().filter { it.isLetterOrDigit() }
+
 /** Does this page already contain the brand the query named? */
-fun pageNamesBrand(items: List<ProductResult>, token: String): Boolean =
-    items.any { it.brands?.contains(token, ignoreCase = true) == true }
+fun pageNamesBrand(items: List<ProductResult>, token: String): Boolean {
+    val needle = brandSlug(token)
+    if (needle.isEmpty()) return false
+    return items.any { brandSlug(it.brands ?: "").contains(needle) }
+}
 
 fun reducedQueries(query: String): List<String> {
     val qClean = normaliseQuery(query)
@@ -910,6 +958,33 @@ object OpenFoodFactsClient {
 
     private fun cacheKey(source: String, q: String) = "$source:${q.lowercase()}"
 
+    /**
+     * Words that name a food rather than a brand, read from the bundled generic
+     * library: "chicken", "crisps", "milk". Lets a search spend its brand queries
+     * on "costa" before it spends one on "chicken".
+     */
+    private val foodWords: Set<String> by lazy {
+        GENERIC_FOODS.flatMap { food ->
+            food.productName?.lowercase()?.split(Regex("[^a-z0-9]+")) ?: emptyList()
+        }.filter { it.length >= 4 }.toSet()
+    }
+
+    /**
+     * The first brand-scoped page whose own brands confirm the word it was scoped on,
+     * or empty when no word of the query turns out to be a brand.
+     *
+     * Any word may be the brand; [brandAttempts] decides the order and the budget. A
+     * page is only accepted when its products really are that brand, so a wrong guess
+     * costs a request and nothing else.
+     */
+    private fun brandPageFor(q: String, primaryPage: List<ProductResult>): List<ProductResult> {
+        for (token in brandAttempts(q, primaryPage, foodWords)) {
+            val page = fetchSearchPage(brandScopedQuery(q, token)) ?: continue
+            if (pageNamesBrand(page, token)) return page
+        }
+        return emptyList()
+    }
+
     private fun fetchSearchPage(query: String): List<ProductResult>? {
         val encoded = URLEncoder.encode(query, "UTF-8")
         val urlStr = "$SEARCH_URL?q=$encoded&page_size=$SEARCH_PAGE_SIZE&fields=$SEARCH_FIELDS"
@@ -925,10 +1000,7 @@ object OpenFoodFactsClient {
         if (cached != null) return@withContext cached
 
         val primaryPage = fetchSearchPage(q) ?: return@withContext emptyList()
-        val brandPage = brandToken(q)
-            ?.takeIf { !pageNamesBrand(primaryPage, it) }
-            ?.let { brandScopedQuery(q)?.let { bq -> fetchSearchPage(bq) } }
-            ?: emptyList()
+        val brandPage = brandPageFor(q, primaryPage)
         val results = (primaryPage + brandPage).distinctBy { it.code }
         val filtered = results.filter { !it.productName.isNullOrBlank() && it.hasNutritionData }
         val ranked = rankProducts(q, filtered)
