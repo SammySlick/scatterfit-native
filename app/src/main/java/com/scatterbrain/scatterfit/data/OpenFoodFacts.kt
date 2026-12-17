@@ -406,8 +406,14 @@ fun fuzzyScore(query: String, target: String): Double {
     val filteredQTokens = qTokens.filter { it !in stopWords }
     if (filteredQTokens.isEmpty()) return 0.0
 
+    // An exact substring has to outrank anything the fuzzy path below can score.
+    // That path reaches 1.286 for a single near-miss token (0.857 similarity plus
+    // the 0.5 quality bonus), so the old 1.0/1.2 sat BELOW it: on 2026-12-17 a
+    // search for "walkers" ranked "Chocolate With Johnnie Walker" and "Double
+    // Moon Walker" above Walkers crisps, because "walker" scored as a typo of
+    // "walkers" and the brand match did not.
     if (tClean.contains(qClean)) {
-        return 1.0 + if (tClean.startsWith(qClean)) 0.2 else 0.0
+        return 1.5 + if (tClean.startsWith(qClean)) 0.2 else 0.0
     }
 
     val tTokens = tClean.split(Regex("[^a-z0-9]+")).filter { it.isNotBlank() }

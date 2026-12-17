@@ -74,12 +74,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.scatterbrain.scatterfit.core.ScoringSettings
@@ -174,7 +179,6 @@ fun FoodHomeScreen(
     // Sampled once per composition: recomputed inside the item loop it would drift
     // mid-scroll and shuffle the order under the finger.
     val nowMs = remember { System.currentTimeMillis() }
-    val presets by viewModel.presets.collectAsState()
     val recipes by viewModel.recipes.collectAsState()
     val favourites by viewModel.favourites.collectAsState()
     val repoDaily by DailyRepository.daily.collectAsState()
@@ -269,6 +273,27 @@ fun FoodHomeScreen(
 
     val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
+
+    // The search results scroll inside a ModalBottomSheet, and the sheet reads a
+    // downward drag as "swipe to dismiss". Anything the list cannot consume - the
+    // drag left over once it reaches its top, and the fling after a scroll to the
+    // bottom - is handed straight to the sheet, so scrolling back up closed the
+    // sheet and threw the query away (Sam, 2026-12-15, and again 2026-12-17).
+    //
+    // Swallowing the leftover here keeps it inside the list. Closing is still the
+    // scrim, the drag handle and Back, so the sheet loses nothing it should have.
+    val sheetScrollGuard = remember {
+        object : NestedScrollConnection {
+            override fun onPostScroll(
+                consumed: Offset,
+                available: Offset,
+                source: NestedScrollSource,
+            ): Offset = if (available.y > 0f) Offset(0f, available.y) else Offset.Zero
+
+            override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity =
+                Velocity(0f, available.y)
+        }
+    }
 
     // Debounced text search to Open Food Facts (400ms)
     LaunchedEffect(canonicalQuery) {
@@ -872,6 +897,7 @@ fun FoodHomeScreen(
                     .fillMaxWidth()
                     .fillMaxHeight(0.92f)
                     .imePadding()
+                    .nestedScroll(sheetScrollGuard)
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
@@ -914,9 +940,10 @@ fun FoodHomeScreen(
                 if (canonicalQuery.isNotBlank()) {
                     LiveFoodSearchResults(
                         query = canonicalQuery,
-                        presets = presets,
                         favourites = favourites,
                         recipes = recipes,
+                        mealHistory = mealHistory,
+                        nowMs = nowMs,
                         offResults = offResults,
                         offUnavailable = offUnavailable,
                         isSearchingOff = isSearchingOff,
@@ -2048,9 +2075,10 @@ fun ConfirmProductCard(
 @Composable
 private fun LiveFoodSearchResults(
     query: String,
-    presets: List<MealPreset>,
     favourites: List<FavouriteFood>,
     recipes: List<Recipe>,
+    mealHistory: List<LoggedMeal>,
+    nowMs: Long,
     offResults: List<ProductResult>,
     offUnavailable: Boolean = false,
     isSearchingOff: Boolean,
@@ -2076,12 +2104,19 @@ private fun LiveFoodSearchResults(
         else com.scatterbrain.scatterfit.data.RestaurantMenu.search(restaurantMenu, q, limit = 5)
     }
 
-    val matchedPresets = filterFuzzy(
-        presets, q, limit = 8,
-        { it.name },
-        { it.displayName },
-        { it.note }
-    )
+    // Your own log, searched by name. This is the whole history, not the eight
+    // most recent presets the chips used to read from: a barcoded product logged
+    // yesterday was simply not in that pool (Sam, 2026-12-17).
+    val recentMatches = remember(mealHistory, nowMs, q) {
+        if (q.length < 2) emptyList()
+        else filterFuzzy(
+            rankRecentFoods(mealHistory, nowMs, limit = 200, staleOneOffDays = 365),
+            q,
+            limit = 5,
+            { it.name },
+            { it.displayName },
+        )
+    }
     val matchedFavourites = filterFuzzy(favourites, q, limit = 8, { it.name })
     val matchedRecipes = filterFuzzy(
         recipes, q, limit = 8,
@@ -2113,8 +2148,49 @@ private fun LiveFoodSearchResults(
         ) {
             Text("MATCHING FOODS", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = TealHighlight)
 
+            // Everything already in the log answers first: it has the values you
+            // actually ate, and it is one tap to the confirm card.
+            if (recentMatches.isNotEmpty()) {
+                Text("RECENTLY LOGGED", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = TextMuted)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    recentMatches.forEach { food ->
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(DarkCardSurface)
+                                .border(BorderStroke(1.dp, TealHighlight), RoundedCornerShape(12.dp))
+                                .clickable {
+                                    onSelectPreset(
+                                        MealPreset(
+                                            name = food.name,
+                                            kcal = food.kcal,
+                                            protein = food.protein,
+                                            carbs = food.carbs,
+                                            fat = food.fat,
+                                            lastUsedTimestamp = food.lastUsedMs,
+                                            portionGrams = food.portionGrams,
+                                            portionLabel = food.portionLabel,
+                                            displayName = food.displayName,
+                                        )
+                                    )
+                                }
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                        ) {
+                            Text(
+                                text = "${food.name} · ${food.kcal.roundToInt()} kcal · ${recentAgeLabel(food.daysAgo)}",
+                                fontSize = 12.sp,
+                                color = TextForeground
+                            )
+                        }
+                    }
+                }
+            }
+
             // Local curated items
-            if (matchedFavourites.isNotEmpty() || matchedPresets.isNotEmpty() || matchedRecipes.isNotEmpty()) {
+            if (matchedFavourites.isNotEmpty() || matchedRecipes.isNotEmpty()) {
                 Text("LOCAL FOODS", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -2130,19 +2206,6 @@ private fun LiveFoodSearchResults(
                                 .padding(horizontal = 10.dp, vertical = 6.dp)
                         ) {
                             Text("★ ${fav.name} · ${fav.kcalPerServing} kcal", fontSize = 12.sp, color = TextForeground)
-                        }
-                    }
-
-                    matchedPresets.forEach { p ->
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(DarkCardSurface)
-                                .border(BorderStroke(1.dp, BorderDefault), RoundedCornerShape(12.dp))
-                                .clickable { onSelectPreset(p) }
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                        ) {
-                            Text("${p.name} · ${p.kcal.toInt()} kcal", fontSize = 12.sp, color = TextForeground)
                         }
                     }
 
@@ -2220,7 +2283,7 @@ private fun LiveFoodSearchResults(
             // Open Food Facts results
             val offFallbackLevel = offResults.firstOrNull()?.fallbackLevel ?: 1
             val isWidened = offFallbackLevel > 1
-            val hasLocalMatches = matchedFavourites.isNotEmpty() || matchedPresets.isNotEmpty() || matchedRecipes.isNotEmpty() || genericSearchResults.isNotEmpty() || menuMatches.isNotEmpty()
+            val hasLocalMatches = recentMatches.isNotEmpty() || matchedFavourites.isNotEmpty() || matchedRecipes.isNotEmpty() || genericSearchResults.isNotEmpty() || menuMatches.isNotEmpty()
 
             // Chain menus first: they answer "I'm in a Costa" better than anything
             // Open Food Facts can, and they're already on the device.
