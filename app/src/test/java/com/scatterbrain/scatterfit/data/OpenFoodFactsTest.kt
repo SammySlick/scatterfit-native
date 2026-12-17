@@ -939,4 +939,52 @@ class OpenFoodFactsTest {
         assertEquals(4, ranked.size)
         assertEquals("Tuna Melt Panini", ranked.first().productName)
     }
+
+    // ---- Brand-scoped queries and the UK preference (2026-12-17) ----------------
+
+    @Test
+    fun `brand scoped query wraps the brand in a wildcard and keeps the dish words`() {
+        assertEquals("brands:*walkers* AND crisps", brandScopedQuery("walkers crisps"))
+        assertEquals("brands:*oatly*", brandScopedQuery("oatly"))
+        assertEquals("brands:*costa* AND tuna melt", brandScopedQuery("costa tuna melt"))
+    }
+
+    @Test
+    fun `a first word too short to be a brand does not get a brand-scoped query`() {
+        assertNull("'oat' is not a brand", brandScopedQuery("oat milk"))
+        assertNull(brandScopedQuery(""))
+        assertNull(brandScopedQuery("   "))
+    }
+
+    @Test
+    fun `pageNamesBrand spots the brand already in the page`() {
+        val page = listOf(ProductResult(code = "1", productName = "Crisps", brands = "Walkers"))
+        assertTrue(pageNamesBrand(page, "walkers"))
+        assertFalse(pageNamesBrand(page, "costa"))
+    }
+
+    @Test
+    fun `parseSaSearchJson reads the countries array and strips the tag prefix`() {
+        val json = """{"hits":[{"code":"1","product_name":"Oat Milk","brands":["xx:oatly"],"countries":["en:united-kingdom","en:ireland"]}]}"""
+        val results = OpenFoodFactsClient.parseSaSearchJson(json)!!
+        assertEquals("united-kingdom, ireland", results.first().countries)
+        assertTrue(isUkProduct(results.first()))
+    }
+
+    @Test
+    fun `rankProducts prefers a UK product over an equally scored foreign one`() {
+        val foreign = ProductResult(code = "us", productName = "Oat Milk", brands = "Oatly", countries = "united-states")
+        val uk = ProductResult(code = "uk", productName = "Oat Milk", brands = "Oatly", countries = "united-kingdom")
+        val untagged = ProductResult(code = "none", productName = "Oat Milk", brands = "Oatly")
+
+        val ranked = rankProducts("oat milk", listOf(foreign, untagged, uk), limit = 10)
+        assertEquals("uk", ranked.first().code)
+        assertEquals("all three still shown", 3, ranked.size)
+    }
+
+    @Test
+    fun `the UK boost never lifts a weak match over the relevance floor`() {
+        val junkUk = ProductResult(code = "junk", productName = "Strawberry Jam", brands = "Wilkin", countries = "united-kingdom")
+        assertTrue(rankProducts("costa coffee tuna melt", listOf(junkUk)).isEmpty())
+    }
 }

@@ -496,6 +496,14 @@ fun productSearchText(p: ProductResult): String = listOfNotNull(
     p.categories?.takeIf { it.isNotBlank() },
 ).joinToString(" ")
 
+/** Country tag the search index uses for the UK ("countries":"en:united-kingdom"). */
+const val HOME_COUNTRY = "united-kingdom"
+const val HOME_COUNTRY_BOOST = 0.2
+
+/** True when the product carries the UK country tag. */
+fun isUkProduct(p: ProductResult): Boolean =
+    p.countries?.split(",")?.any { it.trim().equals(HOME_COUNTRY, ignoreCase = true) } == true
+
 /**
  * Re-rank a loose page of OFF results by relevance to the WHOLE query.
  *
@@ -512,18 +520,53 @@ fun productSearchText(p: ProductResult): String = listOfNotNull(
  * (name + brand hit). As one document the panini wins on token coverage:
  * "costa coffee tuna melt" scores it 1.06, against 0.75 for Costa coffee pods and
  * 0.69 for Costa Rican coffee beans.
+ *
+ * A UK product gets a small boost, applied AFTER the relevance floor so an
+ * untagged or foreign product still shows when it is the better match.
+ *
+ * Verified live 2026-12-17: Search-a-licious has no soft boost -
+ * `countries:"en:united-kingdom"^5` hard-filters (977 Oat Milk hits -> 112),
+ * which would drop every untagged product. So the preference is applied here.
  */
 fun rankProducts(
     query: String,
     items: List<ProductResult>,
     limit: Int = DEFAULT_RANK_LIMIT,
     minScore: Double = MIN_RELEVANCE,
+    homeBoost: Double = HOME_COUNTRY_BOOST,
 ): List<ProductResult> = items
     .map { it to fuzzyScore(query, productSearchText(it)) }
     .filter { it.second >= minScore }
-    .sortedByDescending { it.second }
+    .sortedWith(
+        compareByDescending<Pair<ProductResult, Double>> {
+            it.second + if (isUkProduct(it.first)) homeBoost else 0.0
+        }.thenByDescending { it.second }
+    )
     .take(limit)
     .map { it.first }
+
+/** The first word of a query, when it is long enough to plausibly be a brand. */
+fun brandToken(query: String): String? =
+    normaliseQuery(query).split(" ").firstOrNull()?.takeIf { it.length >= 4 }
+
+/**
+ * The Search-a-licious brand-scoped query for [query], or null when there is no
+ * brand-shaped word to scope on.
+ *
+ * Verified live 2026-12-17: the index stores brands as taxonomy tags with a language
+ * prefix ("xx:walkers"), and `brands:"walkers"` matches NOTHING, while
+ * `brands:*walkers*` does match. A wildcard also covers brands whose prefix is not
+ * "xx", so this needs no prefix list.
+ */
+fun brandScopedQuery(query: String): String? {
+    val first = brandToken(query) ?: return null
+    val rest = normaliseQuery(query).split(" ").drop(1).joinToString(" ")
+    return if (rest.isBlank()) "brands:*$first*" else "brands:*$first* AND $rest"
+}
+
+/** Does this page already contain the brand the query named? */
+fun pageNamesBrand(items: List<ProductResult>, token: String): Boolean =
+    items.any { it.brands?.contains(token, ignoreCase = true) == true }
 
 fun reducedQueries(query: String): List<String> {
     val qClean = normaliseQuery(query)
@@ -576,6 +619,13 @@ data class ProductResult(
     @SerialName("product_name")
     val productName: String? = null,
     val brands: String? = null,
+    /**
+     * Country tags from the Search-a-licious index as one string, prefixes stripped
+     * ("united-kingdom, ireland"). Used only to prefer UK products in ranking: the
+     * index has no working soft-boost syntax - `countries:"en:united-kingdom"^5`
+     * hard-filters (977 hits -> 112), which would drop every untagged product.
+     */
+    val countries: String? = null,
     val quantity: String? = null,
     val nutriments: OffNutriments = OffNutriments(),
     @SerialName("serving_size")
@@ -693,6 +743,8 @@ private data class SaHit(
     // Array in the new search index, string in the old API. See FlexibleTextSerializer.
     @Serializable(with = FlexibleTextSerializer::class)
     val brands: String? = null,
+    @Serializable(with = FlexibleTextSerializer::class)
+    val countries: String? = null,
     val quantity: String? = null,
     val nutriments: OffNutriments = OffNutriments(),
     @SerialName("serving_size")
@@ -706,6 +758,7 @@ private data class SaHit(
         code = code,
         productName = productName,
         brands = brands,
+        countries = countries,
         quantity = quantity,
         nutriments = nutriments,
         servingSize = servingSize,
@@ -810,6 +863,10 @@ object OpenFoodFactsClient {
     private const val BASE_URL = "https://world.openfoodfacts.org"
     private const val SEARCH_URL = "https://search.openfoodfacts.org/search"
     private const val FIELDS = "code,product_name,brands,quantity,nutriments,images_url,serving_size,serving_quantity,categories"
+    // Search-a-licious calls the country list `countries`; the v2 product API calls
+    // it `countries_tags`. Kept separate so the barcode lookup never asks for a
+    // field it does not know.
+    private const val SEARCH_FIELDS = "$FIELDS,countries"
     private const val USER_AGENT = "ScatterFit - Android - Version 1.0"
 
     // Ranking happens client-side (see rankProducts), so the page has to be big
@@ -853,6 +910,13 @@ object OpenFoodFactsClient {
 
     private fun cacheKey(source: String, q: String) = "$source:${q.lowercase()}"
 
+    private fun fetchSearchPage(query: String): List<ProductResult>? {
+        val encoded = URLEncoder.encode(query, "UTF-8")
+        val urlStr = "$SEARCH_URL?q=$encoded&page_size=$SEARCH_PAGE_SIZE&fields=$SEARCH_FIELDS"
+        val responseText = executeGet(urlStr) ?: return null
+        return parseSaSearchJson(responseText)
+    }
+
     suspend fun searchPrimary(query: String): List<ProductResult> = withContext(Dispatchers.IO) {
         val q = normaliseQuery(query)
         if (q.isBlank()) return@withContext emptyList()
@@ -860,10 +924,12 @@ object OpenFoodFactsClient {
         val cached = queryCache[key]
         if (cached != null) return@withContext cached
 
-        val encoded = URLEncoder.encode(q, "UTF-8")
-        val urlStr = "$SEARCH_URL?q=$encoded&page_size=$SEARCH_PAGE_SIZE&fields=$FIELDS"
-        val responseText = executeGet(urlStr) ?: return@withContext emptyList()
-        val results = parseSaSearchJson(responseText) ?: emptyList()
+        val primaryPage = fetchSearchPage(q) ?: return@withContext emptyList()
+        val brandPage = brandToken(q)
+            ?.takeIf { !pageNamesBrand(primaryPage, it) }
+            ?.let { brandScopedQuery(q)?.let { bq -> fetchSearchPage(bq) } }
+            ?: emptyList()
+        val results = (primaryPage + brandPage).distinctBy { it.code }
         val filtered = results.filter { !it.productName.isNullOrBlank() && it.hasNutritionData }
         val ranked = rankProducts(q, filtered)
         // Only successful pages are cached. Caching an empty list made one transient

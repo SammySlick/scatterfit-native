@@ -1030,40 +1030,20 @@ fun FoodHomeScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            // lineHeight is set explicitly on both lines.
-                                            //
-                                            // It used to be inherited, and Material3's
-                                            // LocalTextStyle is bodyLarge: a 24sp line box for
-                                            // 16sp text. A 14sp name inside a 24sp box carries
-                                            // ~5dp of slack above and below the glyphs it draws,
-                                            // so each row reserved ~10dp of nothing before any
-                                            // padding at all. Measured against Sam's BWS
-                                            // screenshot (374.jpg) the rows came out ~77dp
-                                            // against BWS's ~64dp: 21% taller while looking
-                                            // smaller. Bigger type, tighter rows.
-                                            Text(
-                                                text = food.name,
-                                                fontSize = 16.sp,
-                                                lineHeight = 20.sp,
-                                                color = TextForeground,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                            // "3x . yesterday": the two facts that explain
-                                            // the position. Without them the order looks
-                                            // arbitrary the first time a staple is not top.
-                                            Text(
-                                                text = listOfNotNull(
-                                                    recentUsesLabel(food.uses),
-                                                    recentAgeLabel(food.daysAgo)
-                                                ).joinToString(" \u00b7 "),
-                                                fontSize = 13.sp,
-                                                lineHeight = 16.sp,
-                                                color = TextMuted,
-                                                maxLines = 1
-                                            )
-                                        }
+                                        // One line per food. Sam, 2026-12-17: the two-line
+                                        // row ("3x . yesterday" under the name) took up too
+                                        // much room and he does not need the use count. The
+                                        // ordering still ranks on uses and recency - only the
+                                        // label is gone.
+                                        Text(
+                                            text = food.name,
+                                            modifier = Modifier.weight(1f),
+                                            fontSize = 16.sp,
+                                            lineHeight = 20.sp,
+                                            color = TextForeground,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
                                         Text(
                                             text = "${food.kcal.toInt()} kcal",
                                             fontSize = 15.sp,
@@ -2180,7 +2160,7 @@ private fun LiveFoodSearchResults(
                                 .padding(horizontal = 10.dp, vertical = 6.dp)
                         ) {
                             Text(
-                                text = "${food.name} · ${food.kcal.roundToInt()} kcal · ${recentAgeLabel(food.daysAgo)}",
+                                text = "${food.name} · ${food.kcal.roundToInt()} kcal",
                                 fontSize = 12.sp,
                                 color = TextForeground
                             )
