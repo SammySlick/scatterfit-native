@@ -324,6 +324,21 @@ class OpenFoodFactsTest {
     }
 
     @Test
+    fun `a generic food is never named with its placeholder brand`() {
+        // "Generic" is where the entry came from, not who made it. displayName used
+        // to append it, so every logged generic food was saved as
+        // "Chicken breast (Generic)" (Sam, 2026-12-17). The screen shows a badge
+        // instead; the name is the food.
+        val chicken = OpenFoodFactsClient.loadGenericFoods().first { it.productName == "Chicken breast" }
+        assertTrue(chicken.isGeneric)
+        assertEquals("Chicken breast", chicken.displayName)
+
+        val branded = ProductResult(code = "5000159407236", productName = "Crunchy Peanut Butter", brands = "Whole Earth")
+        assertFalse(branded.isGeneric)
+        assertEquals("Crunchy Peanut Butter (Whole Earth)", branded.displayName)
+    }
+
+    @Test
     fun `generic foods library validates spot checks and search queries`() {
         val list = OpenFoodFactsClient.loadGenericFoods()
         // A floor, not an equality: this is a growing library and pinning the exact

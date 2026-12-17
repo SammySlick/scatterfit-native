@@ -1,5 +1,6 @@
 package com.scatterbrain.scatterfit.ui
 
+import com.scatterbrain.scatterfit.data.GENERIC_BRAND
 import kotlin.math.roundToInt
 
 /**
@@ -21,6 +22,8 @@ data class RecentFood(
     val portionLabel: String?,
     val displayName: String?,
     val lastUsedMs: Long,
+    /** Came from the generic library - shown as a badge, never as part of the name. */
+    val isGeneric: Boolean = false,
 )
 
 /**
@@ -79,6 +82,7 @@ fun rankRecentFoods(
                 portionLabel = newest.portionLabel,
                 displayName = newest.displayName,
                 lastUsedMs = newest.timestamp,
+                isGeneric = isGenericFoodName(newest.name),
             ) to score
         }
         .sortedWith(
@@ -91,6 +95,18 @@ fun rankRecentFoods(
         .take(limit)
         .map { it.first }
 }
+
+/**
+ * A generic entry logged before 2026-12-17 was saved as "Chicken breast (Generic)",
+ * because ProductResult.displayName appended its placeholder brand. The suffix is
+ * stripped for display and a badge carries the same fact instead.
+ */
+fun isGenericFoodName(raw: String): Boolean =
+    raw.trim().endsWith(" ($GENERIC_BRAND)", ignoreCase = true)
+
+/** The logged name with the old "(Generic)" suffix off it. */
+fun foodDisplayName(raw: String): String =
+    if (isGenericFoodName(raw)) raw.trim().dropLast(" ($GENERIC_BRAND)".length) else raw.trim()
 
 /** "Chorizo", " chorizo ", "CHORIZO" are one food, not three. */
 fun normaliseFoodName(raw: String): String =

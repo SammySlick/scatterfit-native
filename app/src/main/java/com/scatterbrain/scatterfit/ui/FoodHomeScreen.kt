@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -1002,15 +1001,21 @@ fun FoodHomeScreen(
                         }
                         Text("Recents", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextForeground)
                         if (recents.isNotEmpty()) {
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 recents.forEach { food ->
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clip(RoundedCornerShape(10.dp))
-                                            .clickable {
-                                                val targetMeal = activeBottomSheetMealType ?: viewModel.mealTypeInput
-                                                showConfirm(
+                                    // One card per food, MyFitnessPal's shape: the name
+                                    // owns the first line at full width and the numbers
+                                    // sit under it. Sam, 2026-12-17: putting kcal beside
+                                    // the name squeezed "Vieve Strawberry Rhubarb Protein"
+                                    // into an ellipsis with half the card unused.
+                                    FoodEntryCard(
+                                        name = foodDisplayName(food.name),
+                                        kcal = "${food.kcal.toInt()} kcal",
+                                        detail = food.portionLabel,
+                                        generic = food.isGeneric,
+                                        onClick = {
+                                            val targetMeal = activeBottomSheetMealType ?: viewModel.mealTypeInput
+                                            showConfirm(
                                                 MealPreset(
                                                     name = food.name,
                                                     kcal = food.kcal,
@@ -1023,34 +1028,10 @@ fun FoodHomeScreen(
                                                     displayName = food.displayName
                                                 ).toProductResult(),
                                                 targetMeal
-                                                )
-                                                activeBottomSheetMealType = null
-                                            }
-                                            .padding(horizontal = 10.dp, vertical = 8.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.SpaceBetween
-                                    ) {
-                                        // One line per food. Sam, 2026-12-17: the two-line
-                                        // row ("3x . yesterday" under the name) took up too
-                                        // much room and he does not need the use count. The
-                                        // ordering still ranks on uses and recency - only the
-                                        // label is gone.
-                                        Text(
-                                            text = food.name,
-                                            modifier = Modifier.weight(1f),
-                                            fontSize = 16.sp,
-                                            lineHeight = 20.sp,
-                                            color = TextForeground,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        Text(
-                                            text = "${food.kcal.toInt()} kcal",
-                                            fontSize = 15.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = TealHighlight
-                                        )
-                                    }
+                                            )
+                                            activeBottomSheetMealType = null
+                                        }
+                                    )
                                 }
                             }
                         } else {
@@ -1060,40 +1041,95 @@ fun FoodHomeScreen(
                                 color = TextMuted
                             )
                         }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("Generic Foods", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextForeground)
-                    val genericContext = androidx.compose.ui.platform.LocalContext.current
-                    val sampleGeneric = remember(genericContext) {
-                        OpenFoodFactsClient.loadGenericFoods(genericContext).take(6)
-                    }
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        sampleGeneric.forEach { g ->
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(SecondaryFill)
-                                    .border(BorderStroke(1.dp, BorderDefault), RoundedCornerShape(12.dp))
-                                    .clickable {
-                                        val targetMeal = activeBottomSheetMealType ?: viewModel.mealTypeInput
-                                        showConfirm(g, targetMeal)
-                                        activeBottomSheetMealType = null
-                                    }
-                                    .padding(horizontal = 10.dp, vertical = 6.dp)
-                            ) {
-                                Text("${g.productName} · ${g.kcalPerServing} kcal", fontSize = 12.sp, color = TextForeground)
-                            }
-                        }
                     }
                 }
             }
             }
         }
     }
+
+/**
+ * One search or recents entry, as one card - MyFitnessPal's shape (Sam, 2026-12-17).
+ *
+ * The name owns the whole first line and the numbers sit under it, so a long name
+ * ("Vieve Strawberry Rhubarb Protein") is no longer cut short to make room for a
+ * kcal figure that a second line reads just as well.
+ */
+@Composable
+private fun FoodEntryCard(
+    name: String,
+    kcal: String?,
+    detail: String? = null,
+    generic: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val secondLine = listOfNotNull(
+        kcal?.takeIf { it.isNotBlank() },
+        detail?.takeIf { it.isNotBlank() },
+    ).joinToString(" · ")
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(10.dp),
+        colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
+        border = BorderStroke(1.dp, BorderDefault)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 9.dp),
+            verticalArrangement = Arrangement.spacedBy(1.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = name,
+                    modifier = Modifier.weight(1f, fill = false),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextForeground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (generic) GenericBadge(Modifier.padding(start = 6.dp))
+            }
+            if (secondLine.isNotBlank()) {
+                Text(
+                    text = secondLine,
+                    fontSize = 12.sp,
+                    color = TextMuted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
 }
+
+/**
+ * A library entry is not a brand. It used to be saved as "Chicken breast (Generic)";
+ * the small cyan tag says the same thing without spending the name on it.
+ */
+@Composable
+private fun GenericBadge(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(TealHighlight.copy(alpha = 0.16f))
+            .border(BorderStroke(1.dp, TealHighlight.copy(alpha = 0.55f)), RoundedCornerShape(4.dp))
+            .padding(horizontal = 5.dp, vertical = 1.dp)
+    ) {
+        Text("GENERIC", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = TealHighlight)
+    }
+}
+
+/** Brand, serving and protein for a result card's second line. */
+private fun foodDetailLine(brand: String? = null, serving: String? = null, protein: Double? = null): String? =
+    listOfNotNull(
+        brand?.takeIf { it.isNotBlank() },
+        serving?.takeIf { it.isNotBlank() },
+        protein?.let { String.format(Locale.US, "%.1f", it) + "g P" }
+    ).joinToString(" · ").takeIf { it.isNotBlank() }
 
 @Composable
 private fun MacroMiniRow(
@@ -1773,9 +1809,10 @@ fun ConfirmProductCard(
                             fontWeight = FontWeight.Bold,
                             color = TextForeground
                         )
-                        product.brands?.takeIf { it.isNotBlank() }?.let {
+                        product.brands?.takeIf { it.isNotBlank() && !product.isGeneric }?.let {
                             Text(text = it, fontSize = 12.sp, color = TextMuted)
                         }
+                        if (product.isGeneric) GenericBadge(Modifier.padding(top = 2.dp))
                         val servingInfo = remember(product, defaultUnit, servingQuantity) {
                             product.servingSize?.takeIf { it.isNotBlank() }?.let { raw ->
                                 if (raw.contains("g", ignoreCase = true) || raw.contains("ml", ignoreCase = true)) {
@@ -2132,39 +2169,29 @@ private fun LiveFoodSearchResults(
             // actually ate, and it is one tap to the confirm card.
             if (recentMatches.isNotEmpty()) {
                 Text("RECENTLY LOGGED", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = TextMuted)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     recentMatches.forEach { food ->
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(DarkCardSurface)
-                                .border(BorderStroke(1.dp, TealHighlight), RoundedCornerShape(12.dp))
-                                .clickable {
-                                    onSelectPreset(
-                                        MealPreset(
-                                            name = food.name,
-                                            kcal = food.kcal,
-                                            protein = food.protein,
-                                            carbs = food.carbs,
-                                            fat = food.fat,
-                                            lastUsedTimestamp = food.lastUsedMs,
-                                            portionGrams = food.portionGrams,
-                                            portionLabel = food.portionLabel,
-                                            displayName = food.displayName,
-                                        )
+                        FoodEntryCard(
+                            name = foodDisplayName(food.name),
+                            kcal = "${food.kcal.roundToInt()} kcal",
+                            detail = food.portionLabel,
+                            generic = food.isGeneric,
+                            onClick = {
+                                onSelectPreset(
+                                    MealPreset(
+                                        name = food.name,
+                                        kcal = food.kcal,
+                                        protein = food.protein,
+                                        carbs = food.carbs,
+                                        fat = food.fat,
+                                        lastUsedTimestamp = food.lastUsedMs,
+                                        portionGrams = food.portionGrams,
+                                        portionLabel = food.portionLabel,
+                                        displayName = food.displayName,
                                     )
-                                }
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = "${food.name} · ${food.kcal.roundToInt()} kcal",
-                                fontSize = 12.sp,
-                                color = TextForeground
-                            )
-                        }
+                                )
+                            }
+                        )
                     }
                 }
             }
@@ -2172,34 +2199,22 @@ private fun LiveFoodSearchResults(
             // Local curated items
             if (matchedFavourites.isNotEmpty() || matchedRecipes.isNotEmpty()) {
                 Text("LOCAL FOODS", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = TextMuted)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     matchedFavourites.forEach { fav ->
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(DarkCardSurface)
-                                .border(BorderStroke(1.dp, TealHighlight), RoundedCornerShape(12.dp))
-                                .clickable { onSelectFavourite(fav) }
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                        ) {
-                            Text("★ ${fav.name} · ${fav.kcalPerServing} kcal", fontSize = 12.sp, color = TextForeground)
-                        }
+                        FoodEntryCard(
+                            name = "★ ${fav.name}",
+                            kcal = "${fav.kcalPerServing} kcal",
+                            onClick = { onSelectFavourite(fav) }
+                        )
                     }
 
                     matchedRecipes.forEach { r ->
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(DarkCardSurface)
-                                .border(BorderStroke(1.dp, BorderDefault), RoundedCornerShape(12.dp))
-                                .clickable { onSelectRecipe(r) }
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                        ) {
-                            Text("${r.name} · ${r.perPortionKcal} kcal", fontSize = 12.sp, color = TealHighlight)
-                        }
+                        FoodEntryCard(
+                            name = r.name,
+                            kcal = "${r.perPortionKcal} kcal",
+                            detail = r.note,
+                            onClick = { onSelectRecipe(r) }
+                        )
                     }
                 }
             }
@@ -2208,54 +2223,16 @@ private fun LiveFoodSearchResults(
                 Text("GENERIC FOODS", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     genericSearchResults.forEach { product: ProductResult ->
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onSelectOffProduct(product) },
-                            shape = RoundedCornerShape(8.dp),
-                            colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-                            border = BorderStroke(1.dp, BorderDefault)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = product.productName ?: "Product",
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TextForeground,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    val subtitle = listOfNotNull(
-                                        product.brands?.takeIf { it.isNotBlank() },
-                                        product.servingSize ?: product.servingQuantityGrams?.let { "${it.toInt()}g" }
-                                    ).joinToString(" · ")
-                                    if (subtitle.isNotBlank()) {
-                                        Text(text = subtitle, fontSize = 12.sp, color = TextMuted, maxLines = 1)
-                                    }
-                                }
-
-                                Column(horizontalAlignment = Alignment.End) {
-                                    Text(
-                                        text = "${product.kcalPerServing} kcal",
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TealHighlight
-                                    )
-                                    Text(
-                                        text = "${String.format(Locale.US, "%.1f", product.proteinPerServing)}g P",
-                                        fontSize = 12.sp,
-                                        color = TextMuted
-                                    )
-                                }
-                            }
-                        }
+                        FoodEntryCard(
+                            name = product.productName ?: "Product",
+                            kcal = "${product.kcalPerServing} kcal",
+                            detail = foodDetailLine(
+                                serving = product.servingSize ?: product.servingQuantityGrams?.let { "${it.toInt()}g" },
+                                protein = product.proteinPerServing
+                            ),
+                            generic = product.isGeneric,
+                            onClick = { onSelectOffProduct(product) }
+                        )
                     }
                 }
             }
@@ -2271,52 +2248,12 @@ private fun LiveFoodSearchResults(
                 Text("RESTAURANT MENUS", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     menuMatches.forEach { item ->
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onSelectMenuItem(item) },
-                            shape = RoundedCornerShape(8.dp),
-                            colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-                            border = BorderStroke(1.dp, TealHighlight.copy(alpha = 0.5f))
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = item.name,
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TextForeground,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Text(
-                                        text = "${item.brand} · ${item.serving}",
-                                        fontSize = 12.sp,
-                                        color = TextMuted,
-                                        maxLines = 1
-                                    )
-                                }
-                                Column(horizontalAlignment = Alignment.End) {
-                                    Text(
-                                        text = "${item.kcal.toInt()} kcal",
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TealHighlight
-                                    )
-                                    Text(
-                                        text = item.protein?.let { String.format(Locale.US, "%.0f", it) + "g P" } ?: "tap to log",
-                                        fontSize = 12.sp,
-                                        color = TextMuted
-                                    )
-                                }
-                            }
-                        }
+                        FoodEntryCard(
+                            name = item.name,
+                            kcal = "${item.kcal.toInt()} kcal",
+                            detail = foodDetailLine(brand = item.brand, serving = item.serving, protein = item.protein),
+                            onClick = { onSelectMenuItem(item) }
+                        )
                     }
                 }
             }
@@ -2334,54 +2271,17 @@ private fun LiveFoodSearchResults(
                 Text(headerText, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     displayOffResults.forEach { product ->
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onSelectOffProduct(product) },
-                            shape = RoundedCornerShape(8.dp),
-                            colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-                            border = BorderStroke(1.dp, BorderDefault)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = product.productName ?: "Product",
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TextForeground,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    val subtitle = listOfNotNull(
-                                        product.brands?.takeIf { it.isNotBlank() },
-                                        product.servingSize ?: product.servingQuantityGrams?.let { "${it.toInt()}g" }
-                                    ).joinToString(" · ")
-                                    if (subtitle.isNotBlank()) {
-                                        Text(text = subtitle, fontSize = 12.sp, color = TextMuted, maxLines = 1)
-                                    }
-                                }
-
-                                Column(horizontalAlignment = Alignment.End) {
-                                    Text(
-                                        text = "${product.kcalPerServing} kcal",
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TealHighlight
-                                    )
-                                    Text(
-                                        text = "${String.format(Locale.US, "%.1f", product.proteinPerServing)}g P",
-                                        fontSize = 12.sp,
-                                        color = TextMuted
-                                    )
-                                }
-                            }
-                        }
+                        FoodEntryCard(
+                            name = product.productName ?: "Product",
+                            kcal = "${product.kcalPerServing} kcal",
+                            detail = foodDetailLine(
+                                brand = product.brands?.takeIf { !product.isGeneric },
+                                serving = product.servingSize ?: product.servingQuantityGrams?.let { "${it.toInt()}g" },
+                                protein = product.proteinPerServing
+                            ),
+                            generic = product.isGeneric,
+                            onClick = { onSelectOffProduct(product) }
+                        )
                     }
                 }
             } else if (offUnavailable && !hasLocalMatches) {

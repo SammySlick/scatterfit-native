@@ -125,4 +125,24 @@ class FoodRecentsTest {
         assertEquals("3w ago", recentAgeLabel(21))
         assertEquals("3mo ago", recentAgeLabel(90))
     }
+
+    // ---- the generic tag (2026-12-17) ----------------------------------------
+
+    @Test
+    fun `a generic entry logged before today keeps its badge but loses the suffix`() {
+        // Saved as "Chicken breast (Generic)" because ProductResult.displayName used
+        // to append the placeholder brand. The name shown is the food, and the badge
+        // says the rest.
+        val recents = rankRecentFoods(listOf(meal("Chicken breast (Generic)", daysAgo = 1)), now)
+        assertEquals(1, recents.size)
+        assertTrue(recents.first().isGeneric)
+        assertEquals("Chicken breast", foodDisplayName(recents.first().name))
+    }
+
+    @Test
+    fun `a branded entry is not generic and keeps its brackets`() {
+        val recents = rankRecentFoods(listOf(meal("Crunchy Peanut Butter (Whole Earth)", daysAgo = 1)), now)
+        assertTrue(!recents.first().isGeneric)
+        assertEquals("Crunchy Peanut Butter (Whole Earth)", foodDisplayName(recents.first().name))
+    }
 }

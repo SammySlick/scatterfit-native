@@ -661,6 +661,9 @@ fun reducedQueries(query: String): List<String> {
     return queries
 }
 
+/** The placeholder [ProductResult.brands] value the generic library carries. Not a brand. */
+const val GENERIC_BRAND = "Generic"
+
 @Serializable
 data class ProductResult(
     val code: String = "",
@@ -754,10 +757,22 @@ data class ProductResult(
             return basePer100g.fat * scale
         }
 
+    /**
+     * True for an entry from the bundled generic library rather than a branded product
+     * or a chain menu item.
+     *
+     * The library carries [brands] = "Generic" - not a brand, a placeholder - which is
+     * why every generic food logged used to be saved as "Chicken breast (Generic)".
+     * Sam, 2026-12-17: the suffix is gone and a badge marks these rows instead.
+     */
+    val isGeneric: Boolean
+        get() = brands.equals(GENERIC_BRAND, ignoreCase = true) || code.startsWith("generic_")
+
     val displayName: String
         get() = buildString {
             append(productName?.takeIf { it.isNotBlank() } ?: "Unknown Product")
-            brands?.takeIf { it.isNotBlank() }?.let { append(" ($it)") }
+            // The placeholder is not an identity and is never worth showing.
+            brands?.takeIf { it.isNotBlank() && !isGeneric }?.let { append(" ($it)") }
         }
 
     val hasNutritionData: Boolean
@@ -855,7 +870,7 @@ object OpenFoodFactsClient {
                 ProductResult(
                     code = codeSafe,
                     productName = item.name,
-                    brands = "Generic",
+                    brands = GENERIC_BRAND,
                     categories = item.category?.takeIf { it.isNotBlank() } ?: "generic",
                     servingSize = "100 ${item.unit}",
                     servingQuantity = JsonPrimitive(100.0),
