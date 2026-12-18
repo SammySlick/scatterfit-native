@@ -554,20 +554,25 @@ class OpenFoodFactsTest {
         )
         val presets = com.scatterbrain.scatterfit.ui.deriveMealPresets(meals)
 
+        // 2026-12-18: the brand is its own field now, out of the name.
+        assertEquals("Posh Cheddar & Pickle Sandwich", presets.first().name)
+        assertEquals("Pret A Manger", presets.first().brand)
+
         // 1. Search by token in displayName ("pickle")
         val pickleHits = filterFuzzy(presets, "pickle", limit = 5, { it.name }, { it.displayName }, { it.note })
         assertEquals(1, pickleHits.size)
-        assertTrue(pickleHits.first().name.contains("Pret"))
+        assertEquals("Posh Cheddar & Pickle Sandwich", pickleHits.first().name)
 
         // 2. Search by token in note ("lunch")
         val lunchHits = filterFuzzy(presets, "lunch", limit = 5, { it.name }, { it.displayName }, { it.note })
         assertEquals(1, lunchHits.size)
-        assertTrue(lunchHits.first().name.contains("Pret"))
+        assertEquals("Posh Cheddar & Pickle Sandwich", lunchHits.first().name)
 
-        // 3. Search by token in stored name ("pret")
-        val pretHits = filterFuzzy(presets, "pret", limit = 5, { it.name }, { it.displayName }, { it.note })
+        // 3. Search by the brand ("pret") - it is its own selector now, as in the
+        // search screen, because the name no longer carries it.
+        val pretHits = filterFuzzy(presets, "pret", limit = 5, { it.name }, { it.brand }, { it.displayName }, { it.note })
         assertEquals(1, pretHits.size)
-        assertTrue(pretHits.first().name.contains("Pret"))
+        assertEquals("Pret A Manger", pretHits.first().brand)
     }
 
     @Test

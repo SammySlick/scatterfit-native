@@ -190,6 +190,16 @@ class FoodRecentsTest {
     }
 
     @Test
+    fun `a name that repeats its brand is tidied even when the brand is its own field`() {
+        val meal = LoggedMeal(name = "Ciabatta (Waitrose)", brand = "Waitrose", kcal = 361.0)
+        assertEquals("Ciabatta", meal.foodTitle)
+        assertEquals("Waitrose", meal.foodBrand)
+        // A bracket that is NOT the brand is a portion note and stays:
+        val portion = LoggedMeal(name = "Ciabatta (large)", brand = "Waitrose", kcal = 361.0)
+        assertEquals("Ciabatta (large)", portion.foodTitle)
+    }
+
+    @Test
     fun `a brand is only taken off the front when it is the whole word`() {
         assertEquals("Waitroseland eggs", stripLeadingBrand("Waitroseland eggs", "Waitrose"))
         // Nothing left to name: the name stays as it was

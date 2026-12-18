@@ -199,7 +199,14 @@ fun displayBrand(raw: String): String {
 val LoggedMeal.foodTitle: String
     get() {
         val stored = brand?.takeIf { it.isNotBlank() && !isPlaceholderBrand(it) }
-        if (stored != null) return stripLeadingBrand(name, stored)
+        if (stored != null) {
+            // A name that still repeats the brand - in brackets ("Ciabatta (Waitrose)")
+            // or at the front ("Waitrose Free range eggs") - saved alongside a brand
+            // field is tidied here, so the card never says it twice.
+            val parts = if (isLocal) splitFoodBrand(name) else FoodNameParts(name.trim(), null)
+            val base = if (parts.brand != null && parts.brand.equals(stored, ignoreCase = true)) parts.name else name.trim()
+            return stripLeadingBrand(base, stored)
+        }
         if (!isLocal) return name.trim()
         val parts = splitFoodBrand(name)
         return stripLeadingBrand(parts.name, parts.brand)

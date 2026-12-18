@@ -1907,6 +1907,9 @@ private fun LiveFoodSearchResults(
             limit = 5,
             { it.name },
             { it.displayName },
+            // The brand is out of the name now, so it has to be searchable on its
+            // own: typing "pret" still has to find the Pret sandwich.
+            { it.brand },
         )
     }
     val matchedFavourites = filterFuzzy(favourites, q, limit = 8, { it.name })
