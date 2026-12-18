@@ -22,6 +22,8 @@ data class RecentFood(
     val portionLabel: String?,
     val displayName: String?,
     val lastUsedMs: Long,
+    /** The brand, split out of the name: "Ciabatta" + "Waitrose", never "Ciabatta (Waitrose)". */
+    val brand: String? = null,
     /** Came from the generic library - shown as a badge, never as part of the name. */
     val isGeneric: Boolean = false,
 )
@@ -60,7 +62,10 @@ fun rankRecentFoods(
 
     val grouped = meals
         .filter { it.name.isNotBlank() && it.timestamp > 0L }
-        .groupBy { normaliseFoodName(it.name) }
+        // Grouped on the FOOD, not the stored string: "Ciabatta" (saved with the
+        // brand in its own field since 2026-12-18) and "Ciabatta (Waitrose)" (the
+        // old shape) are one food, not two.
+        .groupBy { normaliseFoodName(it.foodTitle) }
 
     return grouped.values
         .mapNotNull { entries ->
@@ -71,7 +76,7 @@ fun rankRecentFoods(
 
             val score = uses / (1.0 + daysAgo / decayDays)
             RecentFood(
-                name = newest.name.trim(),
+                name = newest.foodTitle,
                 uses = uses,
                 daysAgo = daysAgo,
                 kcal = newest.kcal,
@@ -82,6 +87,7 @@ fun rankRecentFoods(
                 portionLabel = newest.portionLabel,
                 displayName = newest.displayName,
                 lastUsedMs = newest.timestamp,
+                brand = newest.foodBrand,
                 isGeneric = isGenericFoodName(newest.name),
             ) to score
         }
@@ -107,6 +113,52 @@ fun isGenericFoodName(raw: String): Boolean =
 /** The logged name with the old "(Generic)" suffix off it. */
 fun foodDisplayName(raw: String): String =
     if (isGenericFoodName(raw)) raw.trim().dropLast(" ($GENERIC_BRAND)".length) else raw.trim()
+
+/** A logged food, split back into the food and the brand. */
+data class FoodNameParts(val name: String, val brand: String?)
+
+/**
+ * "Ciabatta (Waitrose)" -> Ciabatta + Waitrose.
+ *
+ * Every logged meal used to be saved with the brand glued to the name by
+ * ProductResult.displayName, and chain menu items as "Costa - Tuna Melt Panini".
+ * Sam, 2026-12-18: the brand belongs on the second line, not in the title. Since
+ * that date the brand is stored in [LoggedMeal.brand]; this reads both shapes, so
+ * two years of history does not need touching.
+ *
+ * The bracket is only a brand when it is a trailing " (something)" - "Chicken
+ * breast (Generic)" is the placeholder in brackets, so it is dropped instead.
+ */
+fun splitFoodBrand(raw: String): FoodNameParts {
+    val s = raw.trim()
+    if (isGenericFoodName(s)) return FoodNameParts(foodDisplayName(s), null)
+
+    // "Costa - Tuna Melt Panini": the chain first, then the item.
+    val dash = s.indexOf(" \u2014 ")
+    if (dash > 0 && dash + 3 < s.length) {
+        return FoodNameParts(s.substring(dash + 3).trim(), s.substring(0, dash).trim())
+    }
+
+    // "Ciabatta (Waitrose)": the brand was appended in brackets.
+    if (s.endsWith(")")) {
+        val open = s.lastIndexOf(" (")
+        if (open > 0 && open + 2 < s.length - 1) {
+            return FoodNameParts(s.substring(0, open).trim(), s.substring(open + 2, s.length - 1).trim())
+        }
+    }
+
+    return FoodNameParts(s, null)
+}
+
+/** The food, without the brand. */
+val LoggedMeal.foodTitle: String
+    get() = brand?.takeIf { it.isNotBlank() }
+        ?: (if (isLocal) splitFoodBrand(name).name else name.trim())
+
+/** The maker: a field since 2026-12-18, inside the name before that. */
+val LoggedMeal.foodBrand: String?
+    get() = brand?.takeIf { it.isNotBlank() }
+        ?: (if (isLocal) splitFoodBrand(name).brand else null)
 
 /** "Chorizo", " chorizo ", "CHORIZO" are one food, not three. */
 fun normaliseFoodName(raw: String): String =

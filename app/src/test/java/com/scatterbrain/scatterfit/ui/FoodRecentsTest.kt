@@ -140,10 +140,71 @@ class FoodRecentsTest {
     }
 
     @Test
-    fun `a branded entry is not generic and keeps its brackets`() {
+    fun `a branded entry is not generic and its brand is split off the name`() {
+        // 2026-12-18: the brand moves to the second line. Old entries have it glued
+        // to the name in brackets, new ones keep it in its own field - both read the
+        // same way on the card.
         val recents = rankRecentFoods(listOf(meal("Crunchy Peanut Butter (Whole Earth)", daysAgo = 1)), now)
         assertTrue(!recents.first().isGeneric)
-        assertEquals("Crunchy Peanut Butter (Whole Earth)", foodDisplayName(recents.first().name))
+        assertEquals("Crunchy Peanut Butter", recents.first().name)
+        assertEquals("Whole Earth", recents.first().brand)
+    }
+
+    // ---- brand out of the name (2026-12-18) ------------------------------------
+
+    @Test
+    fun `a brand saved in brackets is split off - the card shows the food only`() {
+        val meal = LoggedMeal(name = "Ciabatta (Waitrose)", kcal = 361.0)
+        assertEquals("Ciabatta", meal.foodTitle)
+        assertEquals("Waitrose", meal.foodBrand)
+    }
+
+    @Test
+    fun `a chain item written brand first reads the same way`() {
+        val meal = LoggedMeal(name = "Costa \u2014 Tuna Melt Panini", kcal = 400.0)
+        assertEquals("Tuna Melt Panini", meal.foodTitle)
+        assertEquals("Costa", meal.foodBrand)
+    }
+
+    @Test
+    fun `an explicit brand field wins over anything in the name`() {
+        val meal = LoggedMeal(name = "Ciabatta", brand = "Waitrose", kcal = 361.0)
+        assertEquals("Ciabatta", meal.foodTitle)
+        assertEquals("Waitrose", meal.foodBrand)
+    }
+
+    @Test
+    fun `a generic entry has no brand to show`() {
+        val meal = LoggedMeal(name = "Chicken breast (Generic)", kcal = 106.0)
+        assertEquals("Chicken breast", meal.foodTitle)
+        assertNull(meal.foodBrand)
+    }
+
+    @Test
+    fun `a plain food has neither brand nor brackets to trim`() {
+        val meal = LoggedMeal(name = "Apple", kcal = 80.0)
+        assertEquals("Apple", meal.foodTitle)
+        assertNull(meal.foodBrand)
+    }
+
+    @Test
+    fun `an entry imported from another app keeps its brackets`() {
+        // Health Connect rows were named by whichever app wrote them; "(large)" is a
+        // portion note, not a brand, and only our own rows ever had the brand baked in.
+        val meal = LoggedMeal(name = "Porridge (large)", kcal = 300.0, isLocal = false)
+        assertEquals("Porridge (large)", meal.foodTitle)
+        assertNull(meal.foodBrand)
+    }
+
+    @Test
+    fun `the old and new shapes of one food rank as one entry`() {
+        val old = LoggedMeal(name = "Ciabatta (Waitrose)", kcal = 361.0, timestamp = now - day, dayKey = "2026-12-17")
+        val new = LoggedMeal(name = "Ciabatta", brand = "Waitrose", kcal = 361.0, timestamp = now - 2 * day, dayKey = "2026-12-16")
+        val recents = rankRecentFoods(listOf(old, new), now)
+        assertEquals(1, recents.size)
+        assertEquals(2, recents.first().uses)
+        assertEquals("Ciabatta", recents.first().name)
+        assertEquals("Waitrose", recents.first().brand)
     }
 
     // ---- the timeline (2026-12-18) --------------------------------------------

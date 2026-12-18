@@ -703,15 +703,16 @@ fun FoodLoggerScreen(
                                 meal.carbs?.let { macroParts.add("C: ${it.toInt()}g") }
                                 meal.fat?.let { macroParts.add("F: ${it.toInt()}g") }
                                 // Same card as search (Sam, 2026-12-17): the name owns
-                                // the first line, the time, portion and macros sit under
-                                // it, and the calories are pinned to the right edge.
+                                // the first line, the time, portion, brand and macros sit
+                                // under it, and the calories lead that line.
                                 val detailLine = listOfNotNull(
                                     timeStr,
                                     meal.portionLabel?.takeIf { it.isNotBlank() },
+                                    meal.foodBrand,
                                     macroParts.joinToString(" · ").takeIf { it.isNotEmpty() }
                                 ).joinToString(" · ")
                                 FoodEntryCard(
-                                    name = foodDisplayName(meal.name.ifBlank { "Meal" }),
+                                    name = meal.foodTitle.ifBlank { "Meal" },
                                     kcal = "%,d kcal".format(meal.kcal.toInt()),
                                     detail = detailLine,
                                     generic = isGenericFoodName(meal.name),

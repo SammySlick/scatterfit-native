@@ -35,6 +35,14 @@ data class LoggedMeal(
     val portionGrams: Double? = null,
     val portionLabel: String? = null,
     val displayName: String? = null,
+    /**
+     * The brand, kept apart from the name (Sam, 2026-12-18). Until this date the
+     * name was saved as "Ciabatta (Waitrose)" because ProductResult.displayName
+     * appended the brand; the card put the whole string on the first line and there
+     * was nothing left to show on the second. Null for anything that is just a food
+     * (a recipe, a manual entry) and for every entry logged before the split.
+     */
+    val brand: String? = null,
     val note: String? = null,
 ) {
     fun toHealthRecord(): HealthRecord {
@@ -126,6 +134,7 @@ data class MealPreset(
     val portionGrams: Double? = null,
     val portionLabel: String? = null,
     val displayName: String? = null,
+    val brand: String? = null,
     val note: String? = null,
 )
 
@@ -145,6 +154,11 @@ fun deriveMealPresets(meals: List<LoggedMeal>, limit: Int = 8): List<MealPreset>
                 portionGrams = it.portionGrams,
                 portionLabel = it.portionLabel,
                 displayName = it.displayName,
+                // Only an explicit brand: an old entry has the brand inside its name
+                // ("Ciabatta (Waitrose)") and splitting it here would hand a preset
+                // both shapes at once, so the confirm card would read
+                // "Ciabatta (Waitrose) (Waitrose)".
+                brand = it.brand,
                 note = it.note,
             )
         }
@@ -165,7 +179,9 @@ fun MealPreset.toProductResult(): com.scatterbrain.scatterfit.data.ProductResult
     return com.scatterbrain.scatterfit.data.ProductResult(
         code = "preset_${name.trim().lowercase().replace(Regex("[^a-z0-9]+"), "_")}",
         productName = name,
-        brands = "Preset",
+        // "Preset" was never a brand - it showed on the confirm card as one. The
+        // real brand rides along when the food has one, and is simply absent when not.
+        brands = brand,
         categories = if (unit == "ml") "beverage" else null,
         servingSize = sSize,
         servingQuantity = kotlinx.serialization.json.JsonPrimitive(portion),
@@ -340,7 +356,11 @@ class FoodTrackerViewModel(
     fun logRestaurantItem(item: RestaurantMenuItem, targetMealType: String = mealTypeInput) {
         val timestamp = timestampForDay(activeDayKey)
         val meal = LoggedMeal(
-            name = item.displayName,
+            name = item.name,
+            brand = item.brand,
+            // Kept whole for search: typing "costa" has to find the tuna melt,
+            // and it is no longer in the name.
+            displayName = item.displayName,
             kcal = item.kcal,
             protein = item.protein,
             carbs = item.carbs,

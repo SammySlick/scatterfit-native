@@ -801,7 +801,11 @@ fun FoodHomeScreen(
                         showConfirm(
                             ProductResult(
                                 code = mealToEdit.id,
-                                productName = mealToEdit.name,
+                                // Editing reopens the same confirm card: the food without
+                                // its brand, so the brand lands in the brand slot and not
+                                // back in the name.
+                                productName = mealToEdit.foodTitle,
+                                brands = mealToEdit.foodBrand,
                                 nutriments = derivedNutriments,
                                 servingQuantity = kotlinx.serialization.json.JsonPrimitive(portion)
                             )
@@ -938,9 +942,9 @@ fun FoodHomeScreen(
                                     // the name squeezed "Vieve Strawberry Rhubarb Protein"
                                     // into an ellipsis with half the card unused.
                                     FoodEntryCard(
-                                        name = foodDisplayName(food.name),
+                                        name = food.name,
                                         kcal = "${food.kcal.toInt()} kcal",
-                                        detail = food.portionLabel,
+                                        detail = recentDetailLine(food.portionLabel, food.brand),
                                         generic = food.isGeneric,
                                         onClick = {
                                             showConfirm(
@@ -953,7 +957,8 @@ fun FoodHomeScreen(
                                                     lastUsedTimestamp = food.lastUsedMs,
                                                     portionGrams = food.portionGrams,
                                                     portionLabel = food.portionLabel,
-                                                    displayName = food.displayName
+                                                    displayName = food.displayName,
+                                                    brand = food.brand
                                                 ).toProductResult()
                                             )
                                             isSheetOpen = false
@@ -981,6 +986,13 @@ fun FoodHomeScreen(
  * it is what changes the number;
  * the brand is the least important of the three.
  */
+/** "140 g · Waitrose" - what a recents row says under the name. */
+private fun recentDetailLine(portion: String?, brand: String?): String? =
+    listOfNotNull(
+        portion?.takeIf { it.isNotBlank() },
+        brand?.takeIf { it.isNotBlank() }
+    ).joinToString(" \u00b7 ").takeIf { it.isNotBlank() }
+
 private fun foodDetailLine(brand: String? = null, serving: String? = null, protein: Double? = null): String? =
     listOfNotNull(
         serving?.takeIf { it.isNotBlank() },
@@ -1348,64 +1360,61 @@ private fun MealItemContent(
 
     // The same shape as a search result card (Sam, 2026-12-18):
     //
-    //     Chicken Caesar Wrap
-    //     12:30 · 100 g · 24g P            356 kcal
+    //     Chicken Caesar Wrap            12:30
+    //     356 kcal  ·  100 g · Waitrose · 24g P
     //
-    // The name owns the first line; the time leads the second because this is a
-    // timeline now, and the meal-slot it used to sit beside is no longer shown.
+    // The time sits at the right of the name line as a timestamp. It led the second
+    // line until 2026-12-18, when the brand joined it: four facts plus a right-pinned
+    // calorie count did not fit a phone width. The calories now start the line (see
+    // FoodDetailLine) and the whole width is free for serving, brand and protein.
     Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Text(
-                text = foodDisplayName(meal.name.ifBlank { "Meal" }),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = TextForeground,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false)
-            )
-            if (isGenericFoodName(meal.name)) {
-                GenericBadge()
-            }
-            if (tag != null) {
-                Text(
-                    text = tag,
-                    fontSize = 11.sp,
-                    color = TextMuted,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(DarkCardSurface)
-                        .padding(horizontal = 4.dp, vertical = 1.dp)
-                )
-            }
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = listOfNotNull(
-                    timeStr,
-                    meal.portionLabel?.takeIf { it.isNotBlank() },
-                    meal.protein?.let { "${it.toInt()}g P" }
-                ).joinToString("  \u00b7  "),
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
                 modifier = Modifier.weight(1f),
-                fontSize = 13.sp,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = meal.foodTitle.ifBlank { "Meal" },
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextForeground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                if (isGenericFoodName(meal.name)) {
+                    GenericBadge(Modifier.padding(start = 6.dp))
+                }
+                if (tag != null) {
+                    Text(
+                        text = tag,
+                        fontSize = 11.sp,
+                        color = TextMuted,
+                        modifier = Modifier
+                            .padding(start = 6.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(DarkCardSurface)
+                            .padding(horizontal = 4.dp, vertical = 1.dp)
+                    )
+                }
+            }
+            Text(
+                text = timeStr,
+                fontSize = 12.sp,
                 color = TextMuted,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = "${shownKcal ?: meal.kcal.roundToInt()} kcal",
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = TextForeground,
-                maxLines = 1
+                modifier = Modifier.padding(start = 8.dp)
             )
         }
+        FoodDetailLine(
+            kcal = "${shownKcal ?: meal.kcal.roundToInt()} kcal",
+            detail = listOfNotNull(
+                meal.portionLabel?.takeIf { it.isNotBlank() },
+                meal.foodBrand,
+                meal.protein?.let { "${it.toInt()}g P" }
+            ).joinToString(" \u00b7 ").takeIf { it.isNotBlank() },
+            fontSize = 13.sp
+        )
     }
 }
 
@@ -1819,7 +1828,11 @@ fun ConfirmProductCard(
 
                             LoggedMeal(
                                 id = mealId,
-                                name = product.displayName,
+                                // The food on its own; the brand is its own field now
+                                // (Sam, 2026-12-18). displayName is kept for search, so
+                                // typing "waitrose" still finds the Ciabatta.
+                                name = product.productName?.takeIf { it.isNotBlank() } ?: "Unknown Product",
+                                brand = product.brands?.takeIf { it.isNotBlank() && !product.isGeneric },
                                 kcal = scaled.kcal,
                                 protein = scaled.protein,
                                 carbs = scaled.carbs,
@@ -1931,9 +1944,9 @@ private fun LiveFoodSearchResults(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     recentMatches.forEach { food ->
                         FoodEntryCard(
-                            name = foodDisplayName(food.name),
+                            name = food.name,
                             kcal = "${food.kcal.roundToInt()} kcal",
-                            detail = food.portionLabel,
+                            detail = recentDetailLine(food.portionLabel, food.brand),
                             generic = food.isGeneric,
                             onClick = {
                                 onSelectPreset(
@@ -1947,6 +1960,7 @@ private fun LiveFoodSearchResults(
                                         portionGrams = food.portionGrams,
                                         portionLabel = food.portionLabel,
                                         displayName = food.displayName,
+                                        brand = food.brand,
                                     )
                                 )
                             }
