@@ -1028,6 +1028,62 @@ class OpenFoodFactsTest {
         assertTrue(pageNamesBrand(listOf(ProductResult(code = "2", productName = "Big Mac", brands = "xx:McDonald's")), "mcdonalds"))
     }
 
+    // ---- Brand aliases from the taxonomy autocomplete (2026-12-18) --------------
+
+    @Test
+    fun `the taxonomy autocomplete names the brand behind an abbreviation`() {
+        // Live response for q=m&s, 2026-12-18.
+        val raw = "{\"took\":3,\"options\":[{\"id\":\"xx:marks-spencers\",\"text\":\"M&S\",\"name\":\"Marks & Spencers\",\"score\":83.0}]}"
+        assertEquals(listOf("xx:marks-spencers"), parseBrandAutocomplete(raw))
+    }
+
+    @Test
+    fun `an empty or broken autocomplete answer is not an error`() {
+        assertTrue(parseBrandAutocomplete("{\"options\":[]}").isEmpty())
+        assertTrue(parseBrandAutocomplete("not json").isEmpty())
+        assertTrue(parseBrandAutocomplete("").isEmpty())
+    }
+
+    @Test
+    fun `m and s is eligible for the alias lookup though it is too short for the wildcard one`() {
+        // brandCandidates wants four letters, so "m&s" was never tried.
+        assertTrue(brandCandidates("m&s pesto").isEmpty() || !brandCandidates("m&s pesto").contains("m&s"))
+        assertEquals(listOf("m&s", "pesto"), aliasCandidates("m&s pesto"))
+        // A food word is asked about last, never before the abbreviation.
+        assertEquals(listOf("m&s", "pesto"), aliasCandidates("m&s pesto", foodWords = setOf("pesto")))
+    }
+
+    @Test
+    fun `the alias query quotes the canonical tag and keeps the food word`() {
+        // Live 2026-12-18: brands:"xx:marks-spencers" AND pesto = 20 products,
+        // unquoted = 400 (the colon is a field separator to Elasticsearch).
+        assertEquals(
+            "brands:\"xx:marks-spencers\" AND pesto",
+            brandIdScopedQuery("m&s pesto", "m&s", "xx:marks-spencers"),
+        )
+        assertEquals("brands:\"xx:marks-spencers\"", brandIdScopedQuery("m&s", "m&s", "xx:marks-spencers"))
+    }
+
+    @Test
+    fun `a page is only accepted for a brand id it really carries`() {
+        val mns = listOf(ProductResult(code = "1", productName = "Red Pesto", brands = "xx:marks-spencers"))
+        assertTrue(pageNamesBrandId(mns, "xx:marks-spencers"))
+        assertFalse(pageNamesBrandId(mns, "xx:walkers"))
+        assertFalse(pageNamesBrandId(mns, ""))
+    }
+
+    @Test
+    fun `an M and S pesto found through the alias still clears the relevance floor`() {
+        // The user typed "m&s", the product is tagged "marks-spencers": the score
+        // has to survive that, or the alias page is fetched and then thrown away.
+        val page = listOf(
+            ProductResult(code = "1", productName = "Red Pesto", brands = "xx:marks-spencers"),
+            ProductResult(code = "2", productName = "Mozzarella & Pesto Wrap", brands = "xx:marks-spencers"),
+        )
+        val ranked = rankProducts("m&s pesto", page)
+        assertEquals(2, ranked.size)
+    }
+
     @Test
     fun `parseSaSearchJson reads the countries array and strips the tag prefix`() {
         val json = """{"hits":[{"code":"1","product_name":"Oat Milk","brands":["xx:oatly"],"countries":["en:united-kingdom","en:ireland"]}]}"""

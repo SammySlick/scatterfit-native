@@ -609,6 +609,63 @@ fun brandScopedQuery(query: String, token: String): String {
 /** Letters and digits only, so "McDonald's" and "mcdonalds" compare equal. */
 private fun brandSlug(s: String): String = s.lowercase().filter { it.isLetterOrDigit() }
 
+/** The Search-a-licious autocomplete endpoint, asked about the `brands` taxonomy. */
+const val BRAND_AUTOCOMPLETE_URL = "https://search.openfoodfacts.org/autocomplete"
+
+/**
+ * A brand tag that the taxonomy, not the products, knows the name of.
+ *
+ * Open Food Facts stores brands as canonical slugs: Marks & Spencer's products are
+ * tagged `xx:marks-spencers` (and `xx:marks-spencer`, and `xx:Marks & Spencer`), so
+ * `brands:*m&s*` matches NOTHING and a plain search for "m&s pesto" finds 3 documents
+ * where the brand really has 48. The taxonomy's synonym list does know the name:
+ * the autocomplete answers "m&s" -> `xx:marks-spencers` (verified live 2026-12-18).
+ *
+ * It is not dependable for every brand - "greggs", "mcdonalds", "tesco" and "pret"
+ * all come back empty - so this is an extra attempt after the wildcard ones, never
+ * a replacement for them.
+ */
+fun parseBrandAutocomplete(rawJson: String): List<String> =
+    try {
+        Json { ignoreUnknownKeys = true; isLenient = true; coerceInputValues = true }
+            .decodeFromString<BrandAutocompleteResponse>(rawJson)
+            .options
+            .map { it.id.trim() }
+            .filter { it.isNotBlank() }
+            .distinct()
+    } catch (_: Exception) {
+        emptyList()
+    }
+
+/**
+ * Words worth asking the brand taxonomy about: two letters or more, so an abbreviation
+ * like "m&s" is eligible - it is refused by [brandCandidates], which wants four.
+ * Food words go last: "pesto" is not a brand before "m&s" has been asked about.
+ */
+fun aliasCandidates(query: String, foodWords: Set<String> = emptySet(), budget: Int = 3): List<String> =
+    normaliseQuery(query).lowercase().split(" ")
+        .filter { it.length >= 2 }
+        .distinct()
+        .sortedBy { if (it in foodWords) 1 else 0 }
+        .take(budget)
+
+/** The clause for a canonical brand tag, quoted because the value carries a colon. */
+fun brandIdClause(brandId: String): String = "brands:\"$brandId\""
+
+/** The query for [query] with [token] replaced by the canonical brand tag [brandId]. */
+fun brandIdScopedQuery(query: String, token: String, brandId: String): String {
+    val rest = normaliseQuery(query).split(" ").filter { !it.equals(token, ignoreCase = true) }.joinToString(" ")
+    val clause = brandIdClause(brandId)
+    return if (rest.isBlank()) clause else "$clause AND $rest"
+}
+
+/** Does this page really carry the canonical brand the taxonomy named? */
+fun pageNamesBrandId(items: List<ProductResult>, brandId: String): Boolean {
+    val slug = brandSlug(brandId.substringAfter(':'))
+    if (slug.isEmpty()) return false
+    return items.any { brandSlug(it.brands ?: "").contains(slug) }
+}
+
 /** Does this page already contain the brand the query named? */
 fun pageNamesBrand(items: List<ProductResult>, token: String): Boolean {
     val needle = brandSlug(token)
@@ -831,6 +888,18 @@ private data class SaHit(
 }
 
 @Serializable
+data class BrandAutocompleteResponse(
+    val options: List<BrandAutocompleteOption> = emptyList(),
+)
+
+@Serializable
+data class BrandAutocompleteOption(
+    val id: String = "",
+    val name: String = "",
+    val text: String = "",
+)
+
+@Serializable
 data class BarcodeResponse(
     val code: String = "",
     val product: ProductResult? = null,
@@ -925,6 +994,9 @@ object OpenFoodFactsClient {
     }
     private const val BASE_URL = "https://world.openfoodfacts.org"
     private const val SEARCH_URL = "https://search.openfoodfacts.org/search"
+
+    /** Below this many hits, the plain search is thin enough to spend a taxonomy lookup. */
+    private const val ALIAS_BRAND_TRIGGER = 5
     private const val FIELDS = "code,product_name,brands,quantity,nutriments,images_url,serving_size,serving_quantity,categories"
     // Search-a-licious calls the country list `countries`; the v2 product API calls
     // it `countries_tags`. Kept separate so the barcode lookup never asks for a
@@ -997,7 +1069,24 @@ object OpenFoodFactsClient {
             val page = fetchSearchPage(brandScopedQuery(q, token)) ?: continue
             if (pageNamesBrand(page, token)) return page
         }
+        // The wildcards have been tried. A thin page is the only time the taxonomy
+        // lookup is worth its request: "m&s pesto" finds 3 documents, and the brand
+        // tag is not the word that was typed.
+        if (primaryPage.size >= ALIAS_BRAND_TRIGGER) return emptyList()
+        for (token in aliasCandidates(q, foodWords)) {
+            for (brandId in brandAutocompleteIds(token)) {
+                val page = fetchSearchPage(brandIdScopedQuery(q, token, brandId)) ?: continue
+                if (pageNamesBrandId(page, brandId)) return page
+            }
+        }
         return emptyList()
+    }
+
+    /** The brand tags the taxonomy knows for what was typed ("m&s" -> xx:marks-spencers). */
+    private fun brandAutocompleteIds(token: String): List<String> {
+        val url = "$AUTOCOMPLETE_URL?taxonomy_names=brands&q=${URLEncoder.encode(token, "UTF-8")}&size=3"
+        val text = try { executeGet(url) } catch (_: OffUnavailableException) { null } ?: return emptyList()
+        return parseBrandAutocomplete(text).take(2)
     }
 
     private fun fetchSearchPage(query: String): List<ProductResult>? {
