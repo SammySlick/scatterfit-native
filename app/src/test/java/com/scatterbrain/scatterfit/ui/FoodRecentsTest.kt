@@ -220,6 +220,29 @@ class FoodRecentsTest {
     }
 
     @Test
+    fun `re-logging a preset never writes Preset as a brand`() {
+        // Sam, 2026-12-18: "Presets are still saving as 'preset'." A preset with no
+        // real brand must come back as a product with NO brand, so the confirm card
+        // logs a bare food; one with a brand passes that brand through.
+        val bare = LoggedMeal(name = "Strawberry Quark", brand = null, kcal = 166.0)
+        val branded = LoggedMeal(name = "Vieve Protein Water", brand = "Vieve", kcal = 85.0)
+        val presets = deriveMealPresets(listOf(bare, branded))
+        assertEquals(2, presets.size)
+        val fromBare = presets.first { it.brand == null }.toProductResult()
+        assertEquals(null, fromBare.brands)
+        val fromBranded = presets.first { it.brand == "Vieve" }.toProductResult()
+        assertEquals("Vieve", fromBranded.brands)
+
+        // An old row with the placeholder in its brand field is clean too.
+        val legacy = deriveMealPresets(
+            listOf(LoggedMeal(name = "Chocolate protein shake (For Goodness Shakes)", brand = "Preset", kcal = 311.0))
+        ).single()
+        assertEquals("Chocolate protein shake", legacy.name)
+        assertEquals("For Goodness Shakes", legacy.brand)
+        assertEquals("For Goodness Shakes", legacy.toProductResult().brands)
+    }
+
+    @Test
     fun `a preset and its product rank as one food`() {
         // The two Vieve rows in Recents on 2026-12-18: one re-logged preset with
         // "Preset" as its brand, one scanned product. Same food, two rows.

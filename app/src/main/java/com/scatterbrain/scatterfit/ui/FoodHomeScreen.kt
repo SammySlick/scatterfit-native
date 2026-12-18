@@ -975,6 +975,17 @@ fun FoodHomeScreen(
                         }
                     }
                 }
+
+                // Which build this is, right where the food is being logged. Three
+                // times a fix was reported "still wrong" because the old APK was
+                // still on the phone; Settings had the version since 0.1.267 but
+                // nobody opens Settings to answer a question about this sheet.
+                Text(
+                    text = "ScatterFit " + com.scatterbrain.scatterfit.BuildConfig.VERSION_NAME,
+                    fontSize = 10.sp,
+                    color = TextMuted.copy(alpha = 0.5f),
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                )
             }
             }
         }
@@ -1835,7 +1846,7 @@ fun ConfirmProductCard(
                                     product.productName?.takeIf { it.isNotBlank() } ?: "Unknown Product",
                                     product.brands
                                 ),
-                                brand = product.brands?.takeIf { it.isNotBlank() && !product.isGeneric }?.let { displayBrand(it) },
+                                brand = product.brands?.takeIf { it.isNotBlank() && !product.isGeneric && !isPlaceholderBrand(it) }?.let { displayBrand(it) },
                                 kcal = scaled.kcal,
                                 protein = scaled.protein,
                                 carbs = scaled.carbs,
@@ -2057,7 +2068,7 @@ private fun LiveFoodSearchResults(
                             name = stripLeadingBrand(product.productName ?: "Product", product.brands),
                             kcal = "${product.kcalPerServing} kcal",
                             detail = foodDetailLine(
-                                brand = product.brands?.takeIf { !product.isGeneric }?.let { displayBrand(it) },
+                                brand = product.brands?.takeIf { !product.isGeneric && !isPlaceholderBrand(it) }?.let { displayBrand(it) },
                                 serving = product.servingSize ?: product.servingQuantityGrams?.let { "${it.toInt()}g" },
                                 protein = product.proteinPerServing
                             ),
