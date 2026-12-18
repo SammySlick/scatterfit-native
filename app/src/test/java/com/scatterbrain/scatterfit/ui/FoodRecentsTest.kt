@@ -145,4 +145,26 @@ class FoodRecentsTest {
         assertTrue(!recents.first().isGeneric)
         assertEquals("Crunchy Peanut Butter (Whole Earth)", foodDisplayName(recents.first().name))
     }
+
+    // ---- the timeline (2026-12-18) --------------------------------------------
+
+    @Test
+    fun `the day is one list in time order, whatever the meal bucket says`() {
+        // Before 2026-12-18 this day was four cards - Breakfast, Lunch, Dinner,
+        // Snacks - and the bucket decided where a row appeared. Now the clock does.
+        val dinner = LoggedMeal(name = "Chicken wrap", kcal = 400.0, timestamp = 3_000L, dayKey = "2026-12-18", mealType = "dinner")
+        val breakfast = LoggedMeal(name = "Oats", kcal = 300.0, timestamp = 1_000L, dayKey = "2026-12-18", mealType = "breakfast")
+        // A protein bar at 4pm was the awkward one: logged as "snacks" but eaten
+        // between lunch and dinner.
+        val bar = LoggedMeal(name = "Protein bar", kcal = 200.0, timestamp = 2_000L, dayKey = "2026-12-18", mealType = "snacks")
+
+        val ordered = timelineMeals(listOf(dinner, breakfast, bar))
+        assertEquals(listOf("Oats", "Protein bar", "Chicken wrap"), ordered.map { it.name })
+    }
+
+    @Test
+    fun `an entry with no bucket at all still appears`() {
+        val m = LoggedMeal(name = "Apple", kcal = 80.0, timestamp = 500L, dayKey = "2026-12-18", mealType = "")
+        assertEquals(listOf("Apple"), timelineMeals(listOf(m)).map { it.name })
+    }
 }

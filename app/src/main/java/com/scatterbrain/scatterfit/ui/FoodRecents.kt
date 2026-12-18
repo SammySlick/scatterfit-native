@@ -124,3 +124,14 @@ fun recentAgeLabel(daysAgo: Int): String = when {
     daysAgo < 60 -> "${(daysAgo / 7.0).roundToInt()}w ago"
     else -> "${(daysAgo / 30.0).roundToInt()}mo ago"
 }
+
+/**
+ * The day's food as one list, earliest first.
+ *
+ * On 2026-12-18 the four cards (Breakfast / Lunch / Dinner / Snacks) became one
+ * timeline. [LoggedMeal.mealType] is still on every entry - Health Connect
+ * carries it and Daily's dedupe compares it - but it no longer decides where a
+ * row appears. The clock does.
+ */
+fun timelineMeals(meals: List<LoggedMeal>): List<LoggedMeal> =
+    meals.sortedBy { it.timestamp }

@@ -128,6 +128,11 @@ fun domainSurface(accent: Color, strength: Float = 0.07f): Color =
  * stacked by the same layout, so the hue is the only cue that tells them apart
  * while scrolling.
  *
+ * Unused since 2026-12-18: the four section cards became one timeline, so there
+ * is no longer a stack of lists to tell apart. Kept because the meal slot is
+ * still a field on every entry (Health Connect carries it, Daily's dedupe
+ * compares it) and a grouped view would want the same four hues back.
+ *
  * Keyed on the slot name rather than on position, because a day with no
  * breakfast must not shift the other three colours. Unknown slots (a new meal
  * type, or a Health Connect meal with no slot) fall back to the fuel hue rather

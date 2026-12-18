@@ -257,7 +257,18 @@ class FoodTrackerViewModel(
     var fatInput by mutableStateOf("")
     var portionGramsInput by mutableStateOf<Double?>(null)
     var portionLabelInput by mutableStateOf<String?>(null)
-    var mealTypeInput by mutableStateOf(guessMealType(java.time.LocalTime.now().hour))
+
+    /**
+     * The meal bucket for whatever is logged now.
+     *
+     * It used to be a piece of state the user set with four chips. The chips are
+     * gone (2026-12-18: one timeline, not Breakfast/Lunch/Dinner/Snacks), so this
+     * is read from the clock every time it is needed. The field still exists on
+     * every entry: Health Connect records carry a meal type and Daily's dedupe
+     * compares it, so the bucket is derived rather than dropped.
+     */
+    val mealTypeInput: String
+        get() = guessMealType(java.time.LocalTime.now().hour)
 
     var pendingConfirmProduct by mutableStateOf<com.scatterbrain.scatterfit.data.ProductResult?>(null)
     var barcodeNotFound by mutableStateOf(false)

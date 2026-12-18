@@ -95,7 +95,6 @@ import com.scatterbrain.scatterfit.ui.theme.BorderDefault
 import com.scatterbrain.scatterfit.ui.theme.BorderInput
 import com.scatterbrain.scatterfit.ui.theme.DarkCardSurface
 import com.scatterbrain.scatterfit.ui.theme.domainSurface
-import com.scatterbrain.scatterfit.ui.theme.mealSlotAccent
 import com.scatterbrain.scatterfit.ui.theme.JudgementGood
 import com.scatterbrain.scatterfit.ui.theme.JudgementWarn
 import com.scatterbrain.scatterfit.ui.theme.MacroCarbs
@@ -152,12 +151,6 @@ fun apportionRounded(values: List<Double>): List<Int> {
     return floors
 }
 
-/**
- * Derives the initial set of expanded meal section keys (lowercase) from the day's meals.
- */
-fun deriveInitialExpandedSections(meals: List<LoggedMeal>): Set<String> =
-    meals.map { it.mealType.lowercase() }.toSet()
-
 @OptIn(ExperimentalLayoutApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun FoodHomeScreen(
@@ -202,16 +195,6 @@ fun FoodHomeScreen(
         storedMeals + externalHcMeals
     }
 
-    var expandedSections by remember { mutableStateOf<Set<String>>(emptySet()) }
-    var sectionsSeeded by remember(activeDay) { mutableStateOf(false) }
-
-    LaunchedEffect(activeDay, storedMeals.size) {
-        if (!sectionsSeeded && storedMeals.isNotEmpty()) {
-            expandedSections = deriveInitialExpandedSections(storedMeals)
-            sectionsSeeded = true
-        }
-    }
-
     // Pending delete + undo state (5 second timeout)
     var pendingDeletedMeal by remember { mutableStateOf<LoggedMeal?>(null) }
     var undoSecondsRemaining by remember { mutableIntStateOf(5) }
@@ -241,25 +224,16 @@ fun FoodHomeScreen(
     var barcodeNotFound by viewModel::barcodeNotFound
     var pendingConfirmProduct by viewModel::pendingConfirmProduct
 
-    // Which meal section the confirm card belongs to. Sam, 2026-11-24: "you
-    // select the food item from the search list, then it 'disappears', when in
-    // reality it's jumped to the top of the page." It had, literally - the
-    // confirm card was rendered above the FOOD LOG header, so tapping "+" on
-    // Snacks put the card off-screen above the section he was looking at.
-    // It now renders inside its own section, so the item lands where he tapped.
-    var pendingConfirmMealType by remember { mutableStateOf<String?>(null) }
-
     // A single funnel for every path that opens the confirm card (barcode,
-    // preset, OFF product, recents, generic, and editing an existing row). Six
-    // call sites setting two pieces of state separately is how one of them ends
-    // up disagreeing with the others.
-    fun showConfirm(product: ProductResult, mealType: String) {
-        // confirmSectionFor guarantees a section key that actually exists, so the
-        // card can never be set to a slot with no section to render it in.
-        val key = confirmSectionFor(mealType, viewModel.mealTypeInput)
-        pendingConfirmMealType = key
+    // preset, OFF product, recents, generic, and editing an existing row).
+    //
+    // It used to also carry the meal SECTION the card belonged to, so a food
+    // picked for Snacks appeared under Snacks rather than off-screen above the
+    // FOOD LOG header (Sam, 2026-11-24). The four sections are one timeline now,
+    // so there is one place the card can go - the top of the list, where the "+"
+    // is tapped.
+    fun showConfirm(product: ProductResult) {
         pendingConfirmProduct = product
-        expandedSections = expandedSections + key
     }
     var offResults by remember { mutableStateOf<List<ProductResult>>(emptyList()) }
     var offUnavailable by remember { mutableStateOf(false) }
@@ -267,8 +241,7 @@ fun FoodHomeScreen(
     var searchHasExecuted by remember { mutableStateOf(false) }
 
     // Bottom sheet state for the "+" button
-    var activeBottomSheetMealType by remember { mutableStateOf<String?>(null) }
-    val isBottomSheetOpen = activeBottomSheetMealType != null
+    var isSheetOpen by remember { mutableStateOf(false) }
 
     val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
@@ -332,7 +305,7 @@ fun FoodHomeScreen(
                 scope.launch {
                     val product = OpenFoodFactsClient.lookupBarcode(barcode)
                     if (product != null) {
-                        showConfirm(product, viewModel.mealTypeInput)
+                        showConfirm(product)
                         barcodeNotFound = false
                     } else {
                         barcodeNotFound = true
@@ -757,14 +730,15 @@ fun FoodHomeScreen(
                     )
                 }
 
-                // The confirm card, composed once and then rendered WHERE IT
-                // BELONGS - inside the meal section it is destined for, rather
-                // than above the FOOD LOG header. See pendingConfirmMealType.
+                // The confirm card. It used to be rendered inside the meal
+                // section it was destined for, so a food picked from "Snacks" did
+                // not appear off-screen above the page (Sam, 2026-11-24). One
+                // timeline means one place: right under the FOOD LOG header, where
+                // the "+" is.
                 val confirmCard: @Composable (Modifier) -> Unit = { cardModifier ->
                     pendingConfirmProduct?.let { product ->
                         ConfirmProductCard(
                             product = product,
-                            defaultMealType = pendingConfirmMealType ?: viewModel.mealTypeInput,
                             dayKey = activeDay,
                             existingMealId = editingMealId,
                             onConfirm = { mealToLog ->
@@ -774,118 +748,82 @@ fun FoodHomeScreen(
                                 } else {
                                     viewModel.logCustomMeal(mealToLog)
                                 }
-                                expandedSections = expandedSections + mealToLog.mealType.lowercase()
                                 pendingConfirmProduct = null
-                                pendingConfirmMealType = null
                                 searchQuery = ""
                             },
                             onCancel = {
                                 editingMealId = null
                                 pendingConfirmProduct = null
-                                pendingConfirmMealType = null
                             },
                             modifier = cardModifier
                         )
                     }
                 }
 
-                // Meal Sections: BREAKFAST / LUNCH / DINNER / SNACKS
-                //
-                // Guard for a product set WITHOUT going through showConfirm (which
-                // always supplies a section). Unreachable today, deliberately kept:
-                // a card rendered in the wrong place is recoverable, a card rendered
-                // nowhere loses the food the user just picked, and that is the exact
-                // complaint being fixed here.
-                if (pendingConfirmProduct != null && pendingConfirmMealType == null) {
+                if (pendingConfirmProduct != null) {
                     confirmCard(Modifier.fillMaxWidth())
                 }
 
-                MEAL_SECTIONS.forEach { sectionKey ->
-                    val isExpanded = expandedSections.contains(sectionKey)
-                    val sectionMeals = displayMeals.filter { it.mealType.equals(sectionKey, ignoreCase = true) }
+                // One list in time order instead of Breakfast / Lunch / Dinner /
+                // Snacks (Sam, 2026-12-18: "the four chips" are gone). A protein
+                // bar at 4pm is not a decision about whether it is lunch or a
+                // snack, and asking it was friction on the action repeated most.
+                //
+                // The bucket still exists in the data: Health Connect records carry
+                // a meal type and Daily's dedupe compares it. It is derived from
+                // the clock now (guessMealType) rather than chosen.
+                val orderedMeals = remember(displayMeals) {
+                    timelineMeals(displayMeals)
+                }
 
-                    val sectionKcal = sectionMeals.sumOf { shownMealKcal[it.id] ?: it.kcal.roundToInt() }
-                    val sectionProtein = sectionMeals.sumOf { it.protein ?: 0.0 }.roundToInt()
-                    val sectionCarbs = sectionMeals.sumOf { it.carbs ?: 0.0 }.roundToInt()
-                    val sectionFat = sectionMeals.sumOf { it.fat ?: 0.0 }.roundToInt()
+                MealTimelineCard(
+                    title = if (activeDay == today) "TODAY" else "LOGGED",
+                    meals = orderedMeals,
+                    shownKcal = shownMealKcal,
+                    onAddClick = {
+                        editingMealId = null
+                        searchQuery = ""
+                        isSheetOpen = true
+                    },
+                    onEditMeal = { mealToEdit ->
+                        editingMealId = mealToEdit.id
 
-                    // Declared as an explicitly typed val rather than a conditional
-                    // inline lambda: expected-type inference for a composable lambda
-                    // inside an if-expression is exactly the kind of thing that
-                    // fails the build for a reason unrelated to the change.
-                    val confirmSlotForThisSection: (@Composable () -> Unit)? =
-                        if (pendingConfirmMealType == sectionKey) {
-                            { confirmCard(Modifier.fillMaxWidth()) }
-                        } else {
-                            null
-                        }
+                        val portion = mealToEdit.portionGrams ?: 100.0
+                        val ratio = if (portion > 0) 100.0 / portion else 1.0
 
-                    MealSectionCard(
-                        sectionTitle = sectionKey.uppercase(),
-                        accent = mealSlotAccent(sectionKey),
-                        isExpanded = isExpanded,
-                        totalKcal = sectionKcal,
-                        totalProtein = sectionProtein,
-                        totalCarbs = sectionCarbs,
-                        totalFat = sectionFat,
-                        meals = sectionMeals,
-                        shownKcal = shownMealKcal,
-                        onToggleExpand = {
-                            expandedSections = if (isExpanded) {
-                                expandedSections - sectionKey
-                            } else {
-                                expandedSections + sectionKey
-                            }
-                        },
-                        onAddClick = {
-                            viewModel.mealTypeInput = sectionKey
-                            editingMealId = null
-                            searchQuery = "" // Reset search for new sheet
-                            activeBottomSheetMealType = sectionKey
-                        },
-                        onEditMeal = { mealToEdit ->
-                            viewModel.mealTypeInput = mealToEdit.mealType
-                            editingMealId = mealToEdit.id
-                            
-                            val portion = mealToEdit.portionGrams ?: 100.0
-                            val ratio = if (portion > 0) 100.0 / portion else 1.0
+                        val derivedNutriments = OffNutriments(
+                            energyKcal_100g = mealToEdit.kcal * ratio,
+                            proteins_100g = mealToEdit.protein?.let { it * ratio },
+                            carbohydrates_100g = mealToEdit.carbs?.let { it * ratio },
+                            fat_100g = mealToEdit.fat?.let { it * ratio }
+                        )
 
-                            val derivedNutriments = OffNutriments(
-                                energyKcal_100g = mealToEdit.kcal * ratio,
-                                proteins_100g = mealToEdit.protein?.let { it * ratio },
-                                carbohydrates_100g = mealToEdit.carbs?.let { it * ratio },
-                                fat_100g = mealToEdit.fat?.let { it * ratio }
-                            )
-
-                            showConfirm(
-                                ProductResult(
+                        showConfirm(
+                            ProductResult(
                                 code = mealToEdit.id,
                                 productName = mealToEdit.name,
                                 nutriments = derivedNutriments,
                                 servingQuantity = kotlinx.serialization.json.JsonPrimitive(portion)
-                                ),
-                                mealToEdit.mealType
                             )
-                        },
-                        onDeleteMeal = { mealToDelete ->
-                            viewModel.deleteMeal(mealToDelete.id)
-                            pendingDeletedMeal = mealToDelete
-                        },
-                        pendingConfirm = confirmSlotForThisSection
-                    )
-                }
+                        )
+                    },
+                    onDeleteMeal = { mealToDelete ->
+                        viewModel.deleteMeal(mealToDelete.id)
+                        pendingDeletedMeal = mealToDelete
+                    }
+                )
 
                 Spacer(modifier = Modifier.height(80.dp))
             }
         }
     }
 
-    if (isBottomSheetOpen) {
+    if (isSheetOpen) {
         val sheetState = androidx.compose.material3.rememberModalBottomSheetState(
             skipPartiallyExpanded = true
         )
         androidx.compose.material3.ModalBottomSheet(
-            onDismissRequest = { activeBottomSheetMealType = null },
+            onDismissRequest = { isSheetOpen = false },
             sheetState = sheetState,
             containerColor = DarkCardSurface,
             dragHandle = { androidx.compose.material3.BottomSheetDefaults.DragHandle(color = BorderDefault) },
@@ -900,9 +838,8 @@ fun FoodHomeScreen(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                val mealTypeDisplay = activeBottomSheetMealType?.replaceFirstChar { it.uppercase() } ?: "Meal"
                 Text(
-                    text = "Log $mealTypeDisplay",
+                    text = "Log food",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextForeground
@@ -915,7 +852,7 @@ fun FoodHomeScreen(
                         barcodeNotFound = false
                     },
                     onCameraClick = {
-                        activeBottomSheetMealType = null
+                        isSheetOpen = false
                         showBarcodeScanner = true
                     },
                     modifier = Modifier.fillMaxWidth()
@@ -948,36 +885,28 @@ fun FoodHomeScreen(
                         isSearchingOff = isSearchingOff,
                         searchHasExecuted = searchHasExecuted,
                         onSelectMenuItem = { item ->
-                            val targetMeal = activeBottomSheetMealType ?: viewModel.mealTypeInput
-                            viewModel.logRestaurantItem(item, targetMeal)
-                            expandedSections = expandedSections + targetMeal.lowercase()
-                            activeBottomSheetMealType = null
+                            viewModel.logRestaurantItem(item, viewModel.mealTypeInput)
+                            isSheetOpen = false
                             searchQuery = ""
                         },
                         onSelectPreset = { preset ->
-                            val targetMeal = activeBottomSheetMealType ?: viewModel.mealTypeInput
-                            showConfirm(preset.toProductResult(), targetMeal)
-                            activeBottomSheetMealType = null
+                            showConfirm(preset.toProductResult())
+                            isSheetOpen = false
                             searchQuery = ""
                         },
                         onSelectFavourite = { fav ->
-                            val targetMeal = activeBottomSheetMealType ?: viewModel.mealTypeInput
-                            viewModel.logFavourite(fav)
-                            expandedSections = expandedSections + targetMeal.lowercase()
-                            activeBottomSheetMealType = null
+                            viewModel.logFavourite(fav, viewModel.mealTypeInput)
+                            isSheetOpen = false
                             searchQuery = ""
                         },
                         onSelectRecipe = { recipe ->
-                            val targetMeal = activeBottomSheetMealType ?: viewModel.mealTypeInput
-                            viewModel.logRecipePortion(recipe)
-                            expandedSections = expandedSections + targetMeal.lowercase()
-                            activeBottomSheetMealType = null
+                            viewModel.logRecipePortion(recipe, viewModel.mealTypeInput)
+                            isSheetOpen = false
                             searchQuery = ""
                         },
                         onSelectOffProduct = { product ->
-                            val targetMeal = activeBottomSheetMealType ?: viewModel.mealTypeInput
-                            showConfirm(product, targetMeal)
-                            activeBottomSheetMealType = null
+                            showConfirm(product)
+                            isSheetOpen = false
                         },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1014,7 +943,6 @@ fun FoodHomeScreen(
                                         detail = food.portionLabel,
                                         generic = food.isGeneric,
                                         onClick = {
-                                            val targetMeal = activeBottomSheetMealType ?: viewModel.mealTypeInput
                                             showConfirm(
                                                 MealPreset(
                                                     name = food.name,
@@ -1026,10 +954,9 @@ fun FoodHomeScreen(
                                                     portionGrams = food.portionGrams,
                                                     portionLabel = food.portionLabel,
                                                     displayName = food.displayName
-                                                ).toProductResult(),
-                                                targetMeal
+                                                ).toProductResult()
                                             )
-                                            activeBottomSheetMealType = null
+                                            isSheetOpen = false
                                         }
                                     )
                                 }
@@ -1158,38 +1085,38 @@ private fun AlcoholMiniRow(
     }
 }
 
+/**
+ * The day's food, one list in time order.
+ *
+ * Replaces MealSectionCard (four cards: Breakfast / Lunch / Dinner / Snacks) on
+ * 2026-12-18. Sam: "we were going to do away with that and move to a more Macro
+ * Factor style weren't we?" Their shape is one 24-hour timeline, and the reason
+ * is the same one that put the foods at the top of search: every decision the
+ * logger asks for is a log that sometimes does not happen.
+ *
+ * The rows keep their swipe-left actions (Edit / Delete), so the one interaction
+ * that could not come from a plain card stays.
+ */
 @Composable
-private fun MealSectionCard(
-    sectionTitle: String,
-    accent: Color,
-    isExpanded: Boolean,
-    totalKcal: Int,
-    totalProtein: Int,
-    totalCarbs: Int,
-    totalFat: Int,
+private fun MealTimelineCard(
+    title: String,
     meals: List<LoggedMeal>,
     shownKcal: Map<String, Int> = emptyMap(),
-    onToggleExpand: () -> Unit,
     onAddClick: () -> Unit,
     onEditMeal: (LoggedMeal) -> Unit,
     onDeleteMeal: (LoggedMeal) -> Unit,
-    // Rendered at the top of the expanded body. This is where the confirm card
-    // goes when the item is being added to THIS section, so it lands under the
-    // section header the user just tapped instead of jumping to the page top.
-    pendingConfirm: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val localMeals = meals.filter { it.isLocal }
     val otherAppMeals = meals.filter { !it.isLocal }
     var isOtherAppsExpanded by remember { mutableStateOf(false) }
+    val surface = domainSurface(TealHighlight)
+    val accent = TealHighlight
 
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = AppCardShape,
-        // One hue per meal slot: Breakfast, Lunch, Dinner and Snacks are four
-        // stacked lists that were previously identical grey blocks. The hue is
-        // the only thing that has to differ - the layout already matches.
-        colors = CardDefaults.cardColors(containerColor = domainSurface(accent)),
+        colors = CardDefaults.cardColors(containerColor = surface),
         border = BorderStroke(1.dp, BorderDefault)
     ) {
         Column(
@@ -1198,167 +1125,103 @@ private fun MealSectionCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Section Header
-            //
-            // Two lines, 2026-12-16: the title and the kcal pill on line one,
-            // the macro split on line two. Before this, title + kcal + P + C + F
-            // were all on one Row, and a day with 4 items squeezed the macro
-            // chips into a wrapped pile beside the title (visible in Sam's
-            // 15 Dec screenshot).
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onToggleExpand() },
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(
-                            text = sectionTitle,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = accent
-                        )
-
-                        // e.g. the "733 kcal" pill beside the slot name
-                        if (totalKcal > 0) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(accent.copy(alpha = 0.16f))
-                                    .padding(horizontal = 8.dp, vertical = 3.dp)
-                            ) {
-                                Text(
-                                    text = "$totalKcal kcal",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = accent
-                                )
-                            }
-                        }
-                    }
-
-                    // "P: 25g · C: 79g · F: 34g" - a macro with nothing in it is
-                    // left out rather than printed as 0g, the same rule the old
-                    // inline chips followed.
-                    val macroParts = listOfNotNull(
-                        if (totalProtein > 0) "P: ${totalProtein}g" else null,
-                        if (totalCarbs > 0) "C: ${totalCarbs}g" else null,
-                        if (totalFat > 0) "F: ${totalFat}g" else null,
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = title,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = accent
                     )
-                    if (totalKcal > 0 && macroParts.isNotEmpty()) {
-                        Text(
-                            text = macroParts.joinToString("  \u00b7  "),
-                            fontSize = 13.sp,
-                            color = TextMuted
-                        )
+                    val countText = when (meals.size) {
+                        0 -> null
+                        1 -> "1 item"
+                        else -> "${meals.size} items"
+                    }
+                    if (countText != null) {
+                        Text(text = countText, fontSize = 13.sp, color = TextMuted)
                     }
                 }
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                // "+" to add to the day. Bare glyph on the card, no filled circle
+                // (2026-12-16, run 252): a grey disc behind a plus is a button that
+                // looks like a badge.
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .clickable { onAddClick() },
+                    contentAlignment = Alignment.Center
                 ) {
-                    // "+" button to add meal to this section. Bare glyph on the
-                    // card, no filled circle (2026-12-16, run 252): the mock has
-                    // it as a plain teal plus, and a grey disc behind a plus is
-                    // a button that looks like a badge.
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .clip(CircleShape)
-                            .clickable { onAddClick() },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("+", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TealHighlight)
-                    }
-
-                    // Chevron expand/collapse
-                    Text(
-                        text = if (isExpanded) "▴" else "▾",
-                        fontSize = 12.sp,
-                        color = TextMuted
-                    )
+                    Text("+", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TealHighlight)
                 }
             }
 
-            // Expanded Meal Items inside
-            if (isExpanded) {
-                // Before the empty-state branch: the card must appear even when
-                // the section has nothing in it yet, which is the common case for
-                // adding a first item to Snacks.
-                pendingConfirm?.invoke()
+            if (localMeals.isEmpty() && otherAppMeals.isEmpty()) {
+                Text(
+                    text = "Nothing logged yet",
+                    fontSize = 12.sp,
+                    color = TextMuted,
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+            } else {
+                // Rows sit straight on the card, split by hairlines; no box inside
+                // a box (2026-12-16). rowSurface is the card's own colour - the
+                // swipe foreground needs an opaque fill so the Edit/Delete buttons
+                // stay hidden behind it.
+                val rowSurface = surface
+                Column {
+                    localMeals.forEachIndexed { index, meal ->
+                        if (index > 0) {
+                            HorizontalDivider(
+                                color = BorderDefault,
+                                thickness = 1.dp,
+                                modifier = Modifier.padding(vertical = 2.dp)
+                            )
+                        }
+                        SwipeableMealRow(
+                            meal = meal,
+                            surface = rowSurface,
+                            shownKcal = shownKcal[meal.id],
+                            onEditClick = { onEditMeal(meal) },
+                            onDeleteClick = { onDeleteMeal(meal) }
+                        )
+                    }
 
-                if (localMeals.isEmpty() && otherAppMeals.isEmpty()) {
-                    Text(
-                        text = "No $sectionTitle logged yet",
-                        fontSize = 12.sp,
-                        color = TextMuted,
-                        modifier = Modifier.padding(vertical = 4.dp)
-                    )
-                } else {
-                    // Rows sit straight on the meal card, split by hairlines; no
-                    // box inside a box (2026-12-16). rowSurface is the card's own
-                    // colour - the swipe foreground needs an opaque fill so the
-                    // Edit/Delete buttons stay hidden behind it.
-                    val rowSurface = domainSurface(accent)
-                    Column {
-                        // LOCAL MEALS: swipe-left to reveal actions
-                        localMeals.forEachIndexed { index, meal ->
-                            if (index > 0) {
+                    // HC-SOURCED ENTRIES: hidden by default with a disclosure line
+                    if (otherAppMeals.isNotEmpty()) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { isOtherAppsExpanded = !isOtherAppsExpanded }
+                                .padding(vertical = 6.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "${otherAppMeals.size} ${if (otherAppMeals.size == 1) "item" else "items"} from other apps (included in totals)",
+                                fontSize = 12.sp,
+                                color = TextMuted
+                            )
+                            Text(
+                                text = if (isOtherAppsExpanded) "\u25B4" else "\u25BE",
+                                fontSize = 12.sp,
+                                color = TextMuted
+                            )
+                        }
+
+                        if (isOtherAppsExpanded) {
+                            otherAppMeals.forEach { hcMeal ->
                                 HorizontalDivider(
                                     color = BorderDefault,
                                     thickness = 1.dp,
                                     modifier = Modifier.padding(vertical = 2.dp)
                                 )
-                            }
-                            SwipeableMealRow(
-                                meal = meal,
-                                surface = rowSurface,
-                                shownKcal = shownKcal[meal.id],
-                                onEditClick = { onEditMeal(meal) },
-                                onDeleteClick = { onDeleteMeal(meal) }
-                            )
-                        }
-
-                        // HC-SOURCED ENTRIES: Hidden by default with disclosure one-liner
-                        if (otherAppMeals.isNotEmpty()) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { isOtherAppsExpanded = !isOtherAppsExpanded }
-                                    .padding(vertical = 6.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = "${otherAppMeals.size} ${if (otherAppMeals.size == 1) "item" else "items"} from other apps (included in totals)",
-                                    fontSize = 12.sp,
-                                    color = TextMuted
-                                )
-                                Text(
-                                    text = if (isOtherAppsExpanded) "▴" else "▾",
-                                    fontSize = 12.sp,
-                                    color = TextMuted
-                                )
-                            }
-
-                            if (isOtherAppsExpanded) {
-                                otherAppMeals.forEach { hcMeal ->
-                                    HorizontalDivider(
-                                        color = BorderDefault,
-                                        thickness = 1.dp,
-                                        modifier = Modifier.padding(vertical = 2.dp)
-                                    )
-                                    ReadonlyMealRow(meal = hcMeal, surface = rowSurface, shownKcal = shownKcal[hcMeal.id])
-                                }
+                                ReadonlyMealRow(meal = hcMeal, surface = rowSurface, shownKcal = shownKcal[hcMeal.id])
                             }
                         }
                     }
@@ -1483,71 +1346,65 @@ private fun MealItemContent(
     val timeFormat = SimpleDateFormat("HH:mm", Locale.US)
     val timeStr = timeFormat.format(Date(meal.timestamp))
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // Line 1: the food. Line 2: portion and time. 2026-12-16: the serving
-        // used to sit inline after the name with a leading dot ("9 pieces" +
-        // "391 kcal" on the right ran together as "9 pieces391 kcal" in Sam's
-        // 15 Dec screenshot); the portion has its own line now, which is also
-        // where MFP puts it.
-        Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    text = meal.name.ifBlank { "Meal" },
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextForeground,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false)
-                )
-                if (tag != null) {
-                    Text(
-                        text = tag,
-                        fontSize = 11.sp,
-                        color = TextMuted,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(DarkCardSurface)
-                            .padding(horizontal = 4.dp, vertical = 1.dp)
-                    )
-                }
-            }
-            val subLine = listOfNotNull(
-                meal.portionLabel?.takeIf { it.isNotBlank() },
-                timeStr
-            ).joinToString("  \u00b7  ")
+    // The same shape as a search result card (Sam, 2026-12-18):
+    //
+    //     Chicken Caesar Wrap
+    //     12:30 · 100 g · 24g P            356 kcal
+    //
+    // The name owns the first line; the time leads the second because this is a
+    // timeline now, and the meal-slot it used to sit beside is no longer shown.
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
             Text(
-                text = subLine,
+                text = foodDisplayName(meal.name.ifBlank { "Meal" }),
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = TextForeground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+            if (isGenericFoodName(meal.name)) {
+                GenericBadge()
+            }
+            if (tag != null) {
+                Text(
+                    text = tag,
+                    fontSize = 11.sp,
+                    color = TextMuted,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(DarkCardSurface)
+                        .padding(horizontal = 4.dp, vertical = 1.dp)
+                )
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = listOfNotNull(
+                    timeStr,
+                    meal.portionLabel?.takeIf { it.isNotBlank() },
+                    meal.protein?.let { "${it.toInt()}g P" }
+                ).joinToString("  \u00b7  "),
+                modifier = Modifier.weight(1f),
                 fontSize = 13.sp,
                 color = TextMuted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-        }
-
-        Column(horizontalAlignment = Alignment.End) {
             Text(
                 text = "${shownKcal ?: meal.kcal.roundToInt()} kcal",
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
-                color = TextForeground
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = TextForeground,
+                maxLines = 1
             )
-            meal.protein?.let {
-                Text(
-                    text = "${it.toInt()}g P",
-                    fontSize = 13.sp,
-                    // The protein hue, not the page teal: the My Day protein
-                    // tile is MacroProtein and this is the same word.
-                    color = MacroProtein
-                )
-            }
         }
     }
 }
@@ -1585,7 +1442,6 @@ private fun SearchBarField(
 @Composable
 fun ConfirmProductCard(
     product: ProductResult,
-    defaultMealType: String,
     onConfirm: (LoggedMeal) -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
@@ -1606,7 +1462,11 @@ fun ConfirmProductCard(
         val initialPreset = presets.firstOrNull { abs(it.amount - servingQuantity) < 0.1 }
         mutableStateOf(initialPreset?.portionLabel ?: "${formatAmount(servingQuantity)} $defaultUnit")
     }
-    var selectedMealType by remember { mutableStateOf(defaultMealType) }
+    // The meal type is no longer chosen. It is derived from the clock at the
+    // moment of logging, which is all Health Connect's mealType is worth: the
+    // four buckets are gone from the UI (2026-12-18), the field stays because
+    // Daily's dedupe compares it.
+    val loggedMealType = remember { guessMealType(java.time.LocalTime.now().hour) }
 
     val enteredAmount = amountText.toDoubleOrNull() ?: 0.0
     val resolvedGramsOrMl = resolvePortionAmount(enteredAmount, selectedUnit, servingQuantity)
@@ -1910,37 +1770,6 @@ fun ConfirmProductCard(
                 }
             }
 
-            // Meal Type Selector Chips
-            val mealTypes = listOf("breakfast", "lunch", "dinner", "snacks")
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                mealTypes.forEach { type ->
-                    val isSelected = selectedMealType.equals(type, ignoreCase = true)
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (isSelected) TealHighlight else SecondaryFill)
-                            .border(
-                                BorderStroke(1.dp, if (isSelected) TealHighlight else BorderDefault),
-                                RoundedCornerShape(8.dp)
-                            )
-                            .clickable { selectedMealType = type }
-                            .padding(vertical = 6.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = type.replaceFirstChar { it.uppercase() },
-                            fontSize = 12.sp,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            color = if (isSelected) Color.Black else TextForeground
-                        )
-                    }
-                }
-            }
-
             // Action buttons
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1968,7 +1797,7 @@ fun ConfirmProductCard(
                                 carbs = manualCarbs.toDoubleOrNull(),
                                 fat = manualFat.toDoubleOrNull(),
                                 timestamp = timestamp,
-                                mealType = selectedMealType,
+                                mealType = loggedMealType,
                                 isLocal = true,
                                 dayKey = dayKey,
                                 portionGrams = null,
@@ -1996,7 +1825,7 @@ fun ConfirmProductCard(
                                 carbs = scaled.carbs,
                                 fat = scaled.fat,
                                 timestamp = timestamp,
-                                mealType = selectedMealType,
+                                mealType = loggedMealType,
                                 isLocal = true,
                                 dayKey = dayKey,
                                 portionGrams = resolvedGramsOrMl,
