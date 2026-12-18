@@ -10,6 +10,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # GitHub Release upload (downloadable without a login)
     steps:
       - uses: actions/checkout@v4
 
@@ -40,3 +42,24 @@ jobs:
         with:
           name: scatterfit-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      # A GitHub Release is the download route (2026-12-18). The Rool Android
+      # app cannot read a 63 MB APK into its heap, and gofile put downloads
+      # behind a paid membership. release assets on this PUBLIC repo need no
+      # login. Two assets per run:
+      #   ScatterFit.run_<N>.apk - the versioned name
+      #   ScatterFit.apk         - stable name, so
+      #     https://github.com/SammySlick/scatterfit-native/releases/latest/download/ScatterFit.apk
+      #     always fetches the newest build
+      - name: Publish release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V="v0.1.${{ github.run_number }}"
+          cp app/build/outputs/apk/debug/app-debug.apk ScatterFit-$V.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ScatterFit.apk
+          gh release create "$V" "ScatterFit-$V.apk" "ScatterFit.apk" \
+            --title "ScatterFit 0.1.${{ github.run_number }} (run ${{ github.run_number }})" \
+            --target "${{ github.sha }}" \
+            --notes "Debug APK, arm64-v8a. Commit ${{ github.sha }}."
