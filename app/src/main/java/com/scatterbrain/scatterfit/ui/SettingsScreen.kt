@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.scatterbrain.scatterfit.BuildConfig
 import com.scatterbrain.scatterfit.core.goalLabel
 import com.scatterbrain.scatterfit.data.GoalHistoryStorage
 import com.scatterbrain.scatterfit.data.SettingsStorage
@@ -343,6 +344,10 @@ fun SettingsScreen(
                         ) {
                             SettingRow(label = "Signed in", value = "(local)")
                             SettingRow(label = "Sync", value = "Health Connect")
+                            // Sam, 2026-12-18: after a sideload "hasn't changed?" - there was no
+                            // way to tell which build was on the phone without digging into
+                            // Android Settings. Version = 0.1.<CI run number>.
+                            SettingRow(label = "Version", value = BuildConfig.VERSION_NAME)
                         }
                     }
                 }

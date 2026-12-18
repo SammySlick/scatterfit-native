@@ -66,6 +66,8 @@ android {
     }
     buildFeatures {
         compose = true
+        // VERSION_NAME for the Settings screen's Version row (BuildConfig).
+        buildConfig = true
     }
 }
 
