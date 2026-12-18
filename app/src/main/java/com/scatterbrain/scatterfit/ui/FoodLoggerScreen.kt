@@ -733,71 +733,20 @@ fun FoodLoggerScreen(
                                 meal.protein?.let { macroParts.add("P: ${it.toInt()}g") }
                                 meal.carbs?.let { macroParts.add("C: ${it.toInt()}g") }
                                 meal.fat?.let { macroParts.add("F: ${it.toInt()}g") }
-                                val macroSummary = macroParts.joinToString(" · ")
-
-                                Card(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(8.dp),
-                                    colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-                                    border = BorderStroke(1.dp, BorderDefault)
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(12.dp),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.weight(1f),
-                                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                                        ) {
-                                            Row(
-                                                verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                            ) {
-                                                Text(
-                                                    text = meal.name.ifBlank { "Meal" },
-                                                    fontSize = 13.sp,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = TextForeground,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis
-                                                )
-                                                if (!meal.portionLabel.isNullOrBlank()) {
-                                                    Text(
-                                                        text = "· ${meal.portionLabel}",
-                                                        fontSize = 12.sp,
-                                                        color = TextMuted,
-                                                        maxLines = 1
-                                                    )
-                                                }
-                                                Text(
-                                                    text = timeStr,
-                                                    fontSize = 12.sp,
-                                                    color = TextMuted
-                                                )
-                                            }
-                                            Row(
-                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                Text(
-                                                    text = "%,d kcal".format(meal.kcal.toInt()),
-                                                    fontSize = 12.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = TealHighlight
-                                                )
-                                                if (macroSummary.isNotEmpty()) {
-                                                    Text(
-                                                        text = macroSummary,
-                                                        fontSize = 12.sp,
-                                                        color = TextMuted
-                                                    )
-                                                }
-                                            }
-                                        }
-
+                                // Same card as search (Sam, 2026-12-17): the name owns
+                                // the first line, the time, portion and macros sit under
+                                // it, and the calories are pinned to the right edge.
+                                val detailLine = listOfNotNull(
+                                    timeStr,
+                                    meal.portionLabel?.takeIf { it.isNotBlank() },
+                                    macroParts.joinToString(" · ").takeIf { it.isNotEmpty() }
+                                ).joinToString(" · ")
+                                FoodEntryCard(
+                                    name = foodDisplayName(meal.name.ifBlank { "Meal" }),
+                                    kcal = "%,d kcal".format(meal.kcal.toInt()),
+                                    detail = detailLine,
+                                    generic = isGenericFoodName(meal.name),
+                                    trailing = {
                                         IconButton(
                                             onClick = { viewModel.deleteMeal(meal.id) },
                                             modifier = Modifier.size(28.dp)
@@ -810,7 +759,7 @@ fun FoodLoggerScreen(
                                             )
                                         }
                                     }
-                                }
+                                )
                             }
                         }
                     }

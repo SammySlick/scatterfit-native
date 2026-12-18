@@ -1049,85 +1049,15 @@ fun FoodHomeScreen(
     }
 
 /**
- * One search or recents entry, as one card - MyFitnessPal's shape (Sam, 2026-12-17).
- *
- * The name owns the whole first line and the numbers sit under it, so a long name
- * ("Vieve Strawberry Rhubarb Protein") is no longer cut short to make room for a
- * kcal figure that a second line reads just as well.
+ * Serving, brand and protein for a result card's second line, in that order:
+ * "100 g · Waitrose · 24g P" (Sam, 2026-12-17). The portion comes first because
+ * it is what changes the number;
+ * the brand is the least important of the three.
  */
-@Composable
-private fun FoodEntryCard(
-    name: String,
-    kcal: String?,
-    detail: String? = null,
-    generic: Boolean = false,
-    onClick: () -> Unit,
-) {
-    val secondLine = listOfNotNull(
-        kcal?.takeIf { it.isNotBlank() },
-        detail?.takeIf { it.isNotBlank() },
-    ).joinToString(" · ")
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
-        border = BorderStroke(1.dp, BorderDefault)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 9.dp),
-            verticalArrangement = Arrangement.spacedBy(1.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = name,
-                    modifier = Modifier.weight(1f, fill = false),
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = TextForeground,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (generic) GenericBadge(Modifier.padding(start = 6.dp))
-            }
-            if (secondLine.isNotBlank()) {
-                Text(
-                    text = secondLine,
-                    fontSize = 12.sp,
-                    color = TextMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-    }
-}
-
-/**
- * A library entry is not a brand. It used to be saved as "Chicken breast (Generic)";
- * the small cyan tag says the same thing without spending the name on it.
- */
-@Composable
-private fun GenericBadge(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(4.dp))
-            .background(TealHighlight.copy(alpha = 0.16f))
-            .border(BorderStroke(1.dp, TealHighlight.copy(alpha = 0.55f)), RoundedCornerShape(4.dp))
-            .padding(horizontal = 5.dp, vertical = 1.dp)
-    ) {
-        Text("GENERIC", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = TealHighlight)
-    }
-}
-
-/** Brand, serving and protein for a result card's second line. */
 private fun foodDetailLine(brand: String? = null, serving: String? = null, protein: Double? = null): String? =
     listOfNotNull(
-        brand?.takeIf { it.isNotBlank() },
         serving?.takeIf { it.isNotBlank() },
+        brand?.takeIf { it.isNotBlank() },
         protein?.let { String.format(Locale.US, "%.1f", it) + "g P" }
     ).joinToString(" · ").takeIf { it.isNotBlank() }
 
