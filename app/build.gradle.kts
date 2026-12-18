@@ -19,6 +19,20 @@ android {
         // CI builds = 100000 + run number, always outrank local 100000 builds (INSTALL_FAILED_VERSION_DOWNGRADE fix)
         versionCode = 100000 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
         versionName = "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "local")
+
+        // arm64-v8a only. The APK carried ML Kit barcode-scanning's native
+        // libraries for four ABIs (arm64, armeabi-v7a, x86, x86_64): 21.6MB, of
+        // which the phone uses 5.0MB. Sam's phone is arm64, and 15.3MB of every
+        // download was libraries it can never load.
+        //
+        // Found 2026-12-18: downloading a build in the Rool Android app failed
+        // with "'writeFile' failed with: Failed to allocate a 63559976 byte
+        // allocation ... 29MB until OOM" - the client buffers the whole file in
+        // memory and 63.5MB does not fit its 256MB heap. Dropping the other
+        // three ABIs is the fix on this side.
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     signingConfigs {
