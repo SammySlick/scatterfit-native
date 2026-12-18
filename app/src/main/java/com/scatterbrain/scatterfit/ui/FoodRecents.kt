@@ -152,8 +152,7 @@ fun splitFoodBrand(raw: String): FoodNameParts {
 
 /** The food, without the brand. */
 val LoggedMeal.foodTitle: String
-    get() = brand?.takeIf { it.isNotBlank() }
-        ?: (if (isLocal) splitFoodBrand(name).name else name.trim())
+    get() = if (brand?.isNotBlank() == true || !isLocal) name.trim() else splitFoodBrand(name).name
 
 /** The maker: a field since 2026-12-18, inside the name before that. */
 val LoggedMeal.foodBrand: String?
