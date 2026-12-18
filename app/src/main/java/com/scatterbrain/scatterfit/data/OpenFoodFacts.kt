@@ -1084,7 +1084,7 @@ object OpenFoodFactsClient {
 
     /** The brand tags the taxonomy knows for what was typed ("m&s" -> xx:marks-spencers). */
     private fun brandAutocompleteIds(token: String): List<String> {
-        val url = "$AUTOCOMPLETE_URL?taxonomy_names=brands&q=${URLEncoder.encode(token, "UTF-8")}&size=3"
+        val url = "$BRAND_AUTOCOMPLETE_URL?taxonomy_names=brands&q=${URLEncoder.encode(token, "UTF-8")}&size=3"
         val text = try { executeGet(url) } catch (_: OffUnavailableException) { null } ?: return emptyList()
         return parseBrandAutocomplete(text).take(2)
     }
