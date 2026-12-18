@@ -145,7 +145,11 @@ fun deriveMealPresets(meals: List<LoggedMeal>, limit: Int = 8): List<MealPreset>
         .take(limit)
         .map {
             MealPreset(
-                name = it.name,
+                // foodTitle/foodBrand rather than the raw fields: an old row may carry
+                // the brand in its name, or the literal "Preset" in its brand field,
+                // and a preset has to hold the clean pair or re-logging it writes both
+                // shapes back ("Ciabatta (Waitrose)" with brand Waitrose).
+                name = it.foodTitle,
                 kcal = it.kcal,
                 protein = it.protein,
                 carbs = it.carbs,
@@ -154,11 +158,7 @@ fun deriveMealPresets(meals: List<LoggedMeal>, limit: Int = 8): List<MealPreset>
                 portionGrams = it.portionGrams,
                 portionLabel = it.portionLabel,
                 displayName = it.displayName,
-                // Only an explicit brand: an old entry has the brand inside its name
-                // ("Ciabatta (Waitrose)") and splitting it here would hand a preset
-                // both shapes at once, so the confirm card would read
-                // "Ciabatta (Waitrose) (Waitrose)".
-                brand = it.brand,
+                brand = it.foodBrand,
                 note = it.note,
             )
         }

@@ -150,14 +150,68 @@ fun splitFoodBrand(raw: String): FoodNameParts {
     return FoodNameParts(s, null)
 }
 
+/**
+ * "Preset" is not a maker.
+ *
+ * MealPreset.toProductResult wrote brands = "Preset" until 2026-12-18, so every
+ * re-logged preset was saved with Preset in the brand field - and it showed on the
+ * card as one ("Vieve ... Protein Water / 85 kcal - 500 ml - Preset"). Worse, a
+ * non-blank brand told foodTitle to leave the name alone, so the bracketed brand
+ * the preset had copied in stayed in the title and the row sat next to its own
+ * product. Dropping the placeholder hands the name back to splitFoodBrand, which
+ * merges the two rows.
+ */
+fun isPlaceholderBrand(raw: String?): Boolean {
+    val b = raw?.trim()?.lowercase() ?: return false
+    return b == "preset" || b == GENERIC_BRAND.lowercase()
+}
+
+/**
+ * An Open Food Facts name often carries its own brand ("Waitrose Free range eggs")
+ * and the brand field carries it too, so the card said it twice. Move a leading
+ * brand off the name when it is the same word, whole: "Waitrose" comes off
+ * "Waitrose Free range eggs", never off "Waitroseland".
+ */
+fun stripLeadingBrand(name: String, brand: String?): String {
+    val n = name.trim()
+    val b = brand?.trim().orEmpty()
+    if (b.isEmpty() || !n.startsWith(b, ignoreCase = true)) return n
+    val rest = n.substring(b.length)
+    if (rest.isEmpty()) return n
+    val sep = rest.first()
+    if (!(sep.isWhitespace() || sep == ',' || sep == '-' || sep == '\u2013' || sep == '\u2014' || sep == '\u00b7')) return n
+    val trimmed = rest.trimStart { it.isWhitespace() || it == ',' || it == '-' || it == '\u2013' || it == '\u2014' || it == '\u00b7' }.trim()
+    return trimmed.ifEmpty { n }
+}
+
+/**
+ * Open Food Facts brand tags are lowercase slugs - "morrisons", "vieve" - and that
+ * looked like a typo next to "Nando's". Only an all-lowercase brand is touched, so a
+ * brand that already has its own capitals ("Isle Of Wight Tomatoes") is left alone.
+ */
+fun displayBrand(raw: String): String {
+    val b = raw.trim()
+    if (b != b.lowercase()) return b
+    return b.split(" ").joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
+}
+
 /** The food, without the brand. */
 val LoggedMeal.foodTitle: String
-    get() = if (brand?.isNotBlank() == true || !isLocal) name.trim() else splitFoodBrand(name).name
+    get() {
+        val stored = brand?.takeIf { it.isNotBlank() && !isPlaceholderBrand(it) }
+        if (stored != null) return stripLeadingBrand(name, stored)
+        if (!isLocal) return name.trim()
+        val parts = splitFoodBrand(name)
+        return stripLeadingBrand(parts.name, parts.brand)
+    }
 
 /** The maker: a field since 2026-12-18, inside the name before that. */
 val LoggedMeal.foodBrand: String?
-    get() = brand?.takeIf { it.isNotBlank() }
-        ?: (if (isLocal) splitFoodBrand(name).brand else null)
+    get() {
+        val stored = brand?.takeIf { it.isNotBlank() && !isPlaceholderBrand(it) }
+        val raw = stored ?: (if (isLocal) splitFoodBrand(name).brand else null)
+        return raw?.takeIf { it.isNotBlank() }?.let { displayBrand(it) }
+    }
 
 /** "Chorizo", " chorizo ", "CHORIZO" are one food, not three. */
 fun normaliseFoodName(raw: String): String =

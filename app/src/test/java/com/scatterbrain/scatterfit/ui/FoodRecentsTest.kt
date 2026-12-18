@@ -181,6 +181,70 @@ class FoodRecentsTest {
     }
 
     @Test
+    fun `a brand that leads the product name is not repeated in the title`() {
+        // "Waitrose Free range eggs" arrived with the brand at the front AND in the
+        // brand field, so the card said Waitrose twice (Sam, 2026-12-18).
+        val meal = LoggedMeal(name = "Waitrose Free range eggs", brand = "Waitrose", kcal = 160.0)
+        assertEquals("Free range eggs", meal.foodTitle)
+        assertEquals("Waitrose", meal.foodBrand)
+    }
+
+    @Test
+    fun `a brand is only taken off the front when it is the whole word`() {
+        assertEquals("Waitroseland eggs", stripLeadingBrand("Waitroseland eggs", "Waitrose"))
+        // Nothing left to name: the name stays as it was
+        assertEquals("Waitrose", stripLeadingBrand("Waitrose", "Waitrose"))
+    }
+
+    @Test
+    fun `Preset is a placeholder, not a brand`() {
+        // MealPreset.toProductResult wrote brands = "Preset" until 2026-12-18, and
+        // that showed on the card as a maker. It also stopped the name being split.
+        val meal = LoggedMeal(
+            name = "Chocolate protein shake (For Goodness Shakes)",
+            brand = "Preset",
+            kcal = 311.0,
+        )
+        assertEquals("Chocolate protein shake", meal.foodTitle)
+        assertEquals("For Goodness Shakes", meal.foodBrand)
+    }
+
+    @Test
+    fun `a preset and its product rank as one food`() {
+        // The two Vieve rows in Recents on 2026-12-18: one re-logged preset with
+        // "Preset" as its brand, one scanned product. Same food, two rows.
+        val preset = LoggedMeal(
+            name = "Vieve Strawberry Rhubarb Protein Water (vieve)",
+            brand = "Preset",
+            kcal = 85.0,
+            timestamp = now - day,
+            dayKey = "2026-12-17",
+        )
+        val scanned = LoggedMeal(
+            name = "Vieve Strawberry Rhubarb Protein Water",
+            brand = "vieve",
+            kcal = 85.0,
+            timestamp = now - 2 * day,
+            dayKey = "2026-12-16",
+        )
+        val recents = rankRecentFoods(listOf(preset, scanned), now)
+        assertEquals(1, recents.size)
+        assertEquals(2, recents.first().uses)
+        assertEquals("Strawberry Rhubarb Protein Water", recents.first().name)
+        assertEquals("Vieve", recents.first().brand)
+    }
+
+    @Test
+    fun `a lowercase brand reads as a name`() {
+        // OFF brand tags are lowercase slugs: "morrisons" next to "Nando's"
+        assertEquals("Morrisons", displayBrand("morrisons"))
+        assertEquals("Vieve", displayBrand("vieve"))
+        // A brand with capitals of its own is left alone
+        assertEquals("Isle Of Wight Tomatoes", displayBrand("Isle Of Wight Tomatoes"))
+        assertEquals("Nando's", displayBrand("Nando's"))
+    }
+
+    @Test
     fun `a plain food has neither brand nor brackets to trim`() {
         val meal = LoggedMeal(name = "Apple", kcal = 80.0)
         assertEquals("Apple", meal.foodTitle)

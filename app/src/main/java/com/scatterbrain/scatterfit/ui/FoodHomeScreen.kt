@@ -1603,13 +1603,13 @@ fun ConfirmProductCard(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = product.productName ?: "Product",
+                            text = stripLeadingBrand(product.productName ?: "Product", product.brands),
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextForeground
                         )
                         product.brands?.takeIf { it.isNotBlank() && !product.isGeneric }?.let {
-                            Text(text = it, fontSize = 12.sp, color = TextMuted)
+                            Text(text = displayBrand(it), fontSize = 12.sp, color = TextMuted)
                         }
                         if (product.isGeneric) GenericBadge(Modifier.padding(top = 2.dp))
                         val servingInfo = remember(product, defaultUnit, servingQuantity) {
@@ -1831,8 +1831,11 @@ fun ConfirmProductCard(
                                 // The food on its own; the brand is its own field now
                                 // (Sam, 2026-12-18). displayName is kept for search, so
                                 // typing "waitrose" still finds the Ciabatta.
-                                name = product.productName?.takeIf { it.isNotBlank() } ?: "Unknown Product",
-                                brand = product.brands?.takeIf { it.isNotBlank() && !product.isGeneric },
+                                name = stripLeadingBrand(
+                                    product.productName?.takeIf { it.isNotBlank() } ?: "Unknown Product",
+                                    product.brands
+                                ),
+                                brand = product.brands?.takeIf { it.isNotBlank() && !product.isGeneric }?.let { displayBrand(it) },
                                 kcal = scaled.kcal,
                                 protein = scaled.protein,
                                 carbs = scaled.carbs,
@@ -1997,7 +2000,10 @@ private fun LiveFoodSearchResults(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     genericSearchResults.forEach { product: ProductResult ->
                         FoodEntryCard(
-                            name = product.productName ?: "Product",
+                            // OFF names often start with their own brand ("Waitrose
+                            // Free range eggs"); the brand is on the second line, so
+                            // it comes off the name here.
+                            name = stripLeadingBrand(product.productName ?: "Product", product.brands),
                             kcal = "${product.kcalPerServing} kcal",
                             detail = foodDetailLine(
                                 serving = product.servingSize ?: product.servingQuantityGrams?.let { "${it.toInt()}g" },
@@ -2045,10 +2051,10 @@ private fun LiveFoodSearchResults(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     displayOffResults.forEach { product ->
                         FoodEntryCard(
-                            name = product.productName ?: "Product",
+                            name = stripLeadingBrand(product.productName ?: "Product", product.brands),
                             kcal = "${product.kcalPerServing} kcal",
                             detail = foodDetailLine(
-                                brand = product.brands?.takeIf { !product.isGeneric },
+                                brand = product.brands?.takeIf { !product.isGeneric }?.let { displayBrand(it) },
                                 serving = product.servingSize ?: product.servingQuantityGrams?.let { "${it.toInt()}g" },
                                 protein = product.proteinPerServing
                             ),
